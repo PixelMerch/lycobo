@@ -9,8 +9,4 @@ In Doubao, select **Local computer** and have the user choose a folder once and 
 
 The connector keeps the long-lived key. Give short-lived upload tickets only to the local helper’s standard input. Omit credentials and local paths from chat, task descriptions, and logs. If the schedule cannot access the local computer or the connector does not list `prepare_reference_uploads`, explain that it needs local execution or a connector refresh.
 
-## Submission receipt
-
-Read the JSON from the tool’s text item in `content`. A task `id` confirms that Lycobo accepted the submission. Save `id`, `publicId`, and `historyUrl`. Reply briefly with “Submitted · Task WS8TZGMH5,” using the actual task number and linking it to `historyUrl`. For multiple sets, give the accepted count and list each set’s name and task number. Explain any submissions that were not accepted separately. If Lycobo reports a different aspect ratio from the request, include the actual ratio.
-
-End the run after handling submissions by default. Start a local download for a task only when the user explicitly asks for automatic downloads.
+Follow the [main skill](../SKILL.md) for submission and receipts.

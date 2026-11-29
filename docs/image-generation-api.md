@@ -57,7 +57,7 @@ curl --fail-with-body https://lycobo.com/api/v1/enterprise/image-api/generations
 
 从「技能与密钥」按当前界面语言下载技能。中文为 `lycobo-image.zip`，英文为 `lycobo-image-en.zip`。技能包适用于支持技能导入和 Streamable HTTP MCP 的 Agent。单张和套图在用户未指定分辨率时默认 1.5K。
 
-连接成功后，豆包从 Lycobo MCP 服务读取工具列表。MCP 鉴权失败返回 HTTP 401，响应直接包含 `code`、`message`、`requestId` 和 `error`。`error` 说明是缺少 `Authorization`、格式不正确，还是生图 Key 未通过验证。后者统一提示检查 Key 是否无效、过期或已撤销。
+连接成功后，豆包从 Lycobo MCP 服务读取工具列表。导入 Skill 后，在执行任务的电脑上启用 Lycobo 连接器。手机发起任务时，检查所选执行电脑上的连接器状态。云端电脑缺少 Lycobo 工具时，选择已配置连接器的本地电脑。若当前任务找不到 `generate_image_set`，检查连接器是否启用，必要时重新连接并刷新工具列表。MCP 鉴权失败返回 HTTP 401，响应直接包含 `code`、`message`、`requestId` 和 `error`。`error` 说明是缺少 `Authorization`、格式不正确，还是生图 Key 未通过验证。后者统一提示检查 Key 是否无效、过期或已撤销。
 
 维护技能时，同步更新 `apps/web/public/integrations/` 下中英文 `lycobo-image/SKILL.md`、`references/` 和对应压缩包。两种语言共用中文目录的 `scripts/reference_files.py` 与 `scripts/download_task.py`。主说明仅保留提交和回执，参考图和下载按需读取。技能标识保持 `lycobo-image`。
 
