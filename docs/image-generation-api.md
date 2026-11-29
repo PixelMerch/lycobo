@@ -64,7 +64,7 @@ curl --fail-with-body https://lycobo.com/api/v1/enterprise/image-api/generations
 #### 任务完成后自动下载
 
 - 用户明确要求并选定本机目录时，Agent 调用 `prepare_task_downloads`，一次为至多 20 个任务领取一个下载凭证。只授权任务作者。凭证可跨重启使用，最长七天。撤销或更换生图 Key、停用企业账号后，已有凭证无法签发新的原图地址。
-- 本机脚本经标准输入接收凭证，以 `Authorization: Bearer <downloadToken>` 调用 `POST /api/v1/enterprise/image-api/task-downloads`，请求体为该凭证下仍待处理的 `{taskIds}`。排队或生成中的任务只返回状态，达到终态的任务一次返回已完成原图的短期地址。根据 `retryAfterSeconds` 查询同批剩余任务，两个小时后降为五分钟一次。普通提交和无待办的本机进程不查询。
+- 本机脚本经标准输入接收凭证，以 `Authorization: Bearer <downloadToken>` 调用 `POST /api/v1/enterprise/image-api/task-downloads`，请求体为该凭证下仍待处理的 `{taskIds}`。任务查询和原图请求均使用 `Lycobo-Task-Downloader/1.0` 标识客户端。排队或生成中的任务只返回状态，达到终态的任务一次返回已完成原图的短期地址。根据 `retryAfterSeconds` 查询同批剩余任务，两个小时后降为五分钟一次。普通提交和无待办的本机进程不查询。
 - 下载在用户指定目录按套保存，在当前电脑用户下最多三路并行。macOS 注册当前用户登录恢复，队列存于用户私有目录，已保存文件在恢复或重试时跳过。不能登记登录恢复时，本次下载仍可启动，重新打开本机脚本可继续保存的队列。授权目录路径与长期生图 Key 不交给下载接口。
 
 #### 定时任务的本地参考图

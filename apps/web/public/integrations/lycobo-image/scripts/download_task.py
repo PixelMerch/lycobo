@@ -20,6 +20,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from uuid import UUID
 
 DOWNLOAD_PATH = "/api/v1/enterprise/image-api/task-downloads"
+DOWNLOAD_USER_AGENT = "Lycobo-Task-Downloader/1.0"
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 MAX_BATCH = 20
 MAX_PARALLEL = 3
@@ -177,6 +178,8 @@ def batch_manifest(jobs):
     request = Request(first["downloadUrl"], method="POST",
         data=json.dumps({"taskIds": [job["taskId"] for job in jobs]}).encode("utf-8"),
         headers={
+            # 标识 Lycobo 下载客户端，避免边缘把 urllib 默认请求识别为异常流量。
+            "User-Agent": DOWNLOAD_USER_AGENT,
             "Authorization": "Bearer " + first["downloadToken"],
             "Content-Type": "application/json",
         },
@@ -206,8 +209,9 @@ def save_image(entry, folder, media_origin):
         raise DownloadError("INVALID_MEDIA_DESTINATION")
     if destination.is_file():
         return
+    request = Request(entry["url"], headers={"User-Agent": DOWNLOAD_USER_AGENT})
     opener = build_opener(NoRedirect())
-    with opener.open(entry["url"], timeout=45) as response:
+    with opener.open(request, timeout=45) as response:
         if response.headers.get_content_type() != "image/png":
             raise DownloadError("INVALID_IMAGE_CONTENT")
         length = int(response.headers.get("Content-Length", "0"))
