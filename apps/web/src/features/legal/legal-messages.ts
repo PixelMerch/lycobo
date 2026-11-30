@@ -1,4 +1,4 @@
-import { defineMessages } from "../../i18n/messages";
+import { defineMessages } from "../../i18n/message-catalog";
 
 /** 法律文本页面与页脚共用的文案：文本名称、切换导航与日期说明。 */
 export const legalMessages = defineMessages({

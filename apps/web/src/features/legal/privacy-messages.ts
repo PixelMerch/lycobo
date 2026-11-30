@@ -1,4 +1,4 @@
-import { defineMessages } from "../../i18n/messages";
+import { defineMessages } from "../../i18n/message-catalog";
 import { siteSupportEmail } from "../site/site-contact";
 import type { LegalDocument } from "./legal-document";
 

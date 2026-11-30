@@ -4,3 +4,46 @@
   inset: 0;
   background: #0b0b0b;
 }
+
+.public-page-fallback {
+  min-height: 100vh;
+  padding: clamp(24px, 6vw, 72px) max(24px, calc((100% - 720px) / 2));
+  background: #0b0b0b;
+  color: #f5f5f5;
+  font:
+    1rem / 1.65 system-ui,
+    sans-serif;
+}
+
+.public-page-fallback h1 {
+  margin-block: 16px;
+  font-size: 2rem;
+  font-weight: 650;
+}
+
+.public-page-fallback h2 {
+  margin-block: 24px 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.public-page-fallback p,
+.public-page-fallback li {
+  margin-block-end: 12px;
+}
+
+.public-page-fallback ul {
+  padding-inline-start: 24px;
+  list-style: disc;
+}
+
+.public-page-fallback nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.public-page-fallback a {
+  color: inherit;
+  text-decoration: underline;
+}

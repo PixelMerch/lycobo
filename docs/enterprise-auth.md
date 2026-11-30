@@ -128,6 +128,10 @@ Siteverify 在 Workers 中使用 `redirect: "manual"` 并拒绝 3xx，确保请�
 - Supabase Redirect URLs 应允许 `https://lycobo.com/api/v1/auth/oauth/callback`。Google Cloud OAuth 测试状态下，仅测试名单内的账号可使用 Google 登录。
 - Turnstile 线上组件须允许主站主机名，Workers 的邮件限流使用 Cloudflare 提供的连接 IP，缺失该地址时拒绝发码与校验。
 
+## Google 品牌验证
+
+- Google Cloud 品牌设置使用 `https://lycobo.com/`、`https://lycobo.com/en/privacy` 和 `https://lycobo.com/en/terms`，并在 Search Console 验证 `lycobo.com` 域名。保留用于验证所有权的 Cloudflare TXT 记录。
+- Vite 构建时为首页和英文隐私政策生成静态 HTML。英文隐私政策和应用内政策共用文案。发布后用未登录 HTTP 请求核对两个验证地址直接返回正文，首页须含 Lycobo 名称、用途和隐私政策链接。
 
 ## 昵称
 
