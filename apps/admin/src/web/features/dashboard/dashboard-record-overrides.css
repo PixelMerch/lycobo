@@ -1,0 +1,234 @@
+/* ---------------------------------------------------------------------------
+ * Vben pass: flat white cards, 40px table chrome, 32px fields, 8px buttons.
+ * ------------------------------------------------------------------------- */
+.admin-shell .dashboard-card,
+.admin-shell .demo-metric,
+.admin-shell .statistics-card,
+.admin-shell .recent-tasks,
+.admin-shell .demo-table,
+.admin-shell .list-search,
+.admin-shell .permission-matrix {
+  border-radius: 6px;
+  box-shadow: none;
+}
+.admin-shell .dashboard-card,
+.admin-shell .demo-metric,
+.admin-shell .statistics-card {
+  padding: 16px;
+}
+.admin-shell .list-search {
+  border: 0;
+  padding: 12px 16px;
+}
+.admin-shell .records-toolbar {
+  margin-bottom: 12px;
+}
+/* Flat table on the card surface, as in Vben. */
+.admin-shell .demo-table {
+  background: var(--surface);
+  padding: 0;
+}
+.admin-shell .demo-table .table__header {
+  background: var(--surface-secondary);
+}
+.admin-shell .demo-table .table__column {
+  height: 40px;
+  padding-inline: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.admin-shell .demo-table .table__cell {
+  height: 52px;
+  padding: 8px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.admin-shell .demo-table .table__body tr:first-child td:first-child,
+.admin-shell .demo-table .table__body tr:first-child td:last-child,
+.admin-shell .demo-table .table__body tr:last-child td:first-child,
+.admin-shell .demo-table .table__body tr:last-child td:last-child {
+  border-radius: 0;
+}
+/* 32px fields with a 1px stroke. */
+.admin-shell .button {
+  border-radius: 8px;
+}
+.admin-shell :is(.input, .select__trigger) {
+  border-radius: 8px;
+}
+.admin-shell .record-search .input,
+.admin-shell .management-search .input {
+  height: 32px;
+  min-height: 32px;
+  padding-inline: 34px 12px;
+  font-size: 12px;
+}
+.admin-shell .role-filter .select__trigger,
+.admin-shell .status-filter .select__trigger,
+.admin-shell .period-select .select__trigger {
+  height: 32px;
+  font-size: 12px;
+}
+.admin-shell .header-login-link {
+  min-height: 30px;
+  border-radius: 8px;
+}
+.admin-shell .mobile-menu-trigger {
+  border-radius: 6px;
+}
+
+/* Rounded pass: HeroUI-style pills on top of the Vben layout. */
+.admin-shell .button,
+.admin-shell .header-login-link,
+.admin-shell .sidebar-toggle,
+.admin-shell .sidebar-login,
+[data-collapsed="true"] .nav-item {
+  border-radius: 999px;
+}
+.admin-shell :is(.input, .select__trigger),
+.admin-shell .record-search .input,
+.admin-shell .management-search .input,
+.admin-shell .page-size-select .select__trigger {
+  border-radius: 999px;
+}
+.admin-shell .records-pagination .button,
+.admin-shell .page-number {
+  border-radius: 999px;
+}
+.admin-shell .chart-period {
+  border-radius: 999px;
+}
+.admin-shell .dashboard-card,
+.admin-shell .demo-metric,
+.admin-shell .statistics-card,
+.admin-shell .recent-tasks,
+.admin-shell .demo-table,
+.admin-shell .list-search,
+.admin-shell .permission-matrix {
+  border-radius: 12px;
+}
+
+/* Compact, centred page-size menu (the popover is portalled). */
+.page-size-popover .list-box {
+  padding: 4px;
+  gap: 0;
+}
+.page-size-popover .list-box-item {
+  position: relative;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 26px 0 8px;
+  font-size: 12px;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+}
+.page-size-popover .list-box-item__indicator {
+  display: none;
+}
+.page-size-popover .list-box-item[aria-selected="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Vben-style list card: header + collapsible search + table + pager. */
+.list-card {
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: clip;
+}
+[data-theme="dark"] .list-card {
+  border: 1px solid var(--border);
+}
+.list-card .demo-table {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.list-card .records-pagination {
+  margin-top: 0;
+  padding: 12px 16px;
+}
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.list-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.list-header h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.list-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.list-notice {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.list-card .list-search {
+  margin: 0 16px 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-secondary);
+}
+.list-tabs {
+  padding: 0 16px 12px;
+}
+.list-tabs .tabs__list {
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+}
+.list-tabs .tabs__tab {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.list-header-actions .button[aria-expanded="true"] {
+  background: var(--admin-selected);
+  color: var(--foreground);
+}
+
+[data-theme="dark"] .admin-shell .dashboard-card,
+[data-theme="dark"] .admin-shell .demo-metric,
+[data-theme="dark"] .admin-shell .statistics-card,
+[data-theme="dark"] .admin-shell .recent-tasks,
+[data-theme="dark"] .admin-shell .demo-table,
+[data-theme="dark"] .admin-shell .list-search,
+[data-theme="dark"] .admin-shell .permission-matrix {
+  border: 1px solid var(--border);
+}
+
+.admin-shell .records-heading h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.admin-shell .dashboard-tabs .tabs__list,
+.admin-shell .dashboard-tabs .tabs__tab,
+.admin-shell .dashboard-tabs .tabs__indicator {
+  border-radius: 999px;
+}

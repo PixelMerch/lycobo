@@ -28,7 +28,7 @@
     "prepare": "node scripts/setup-hooks.mjs",
     "test:integration": "pnpm --filter @lycoboai/worker test:integration && pnpm --filter @lycoboai/worker test:images && pnpm --filter @lycoboai/api test:auth && pnpm --filter @lycoboai/api test:events",
     "cf:types": "wrangler types worker-configuration.d.ts --env-interface CloudflareEnv --include-runtime=false --strict-vars=false",
-    "cf:build": "pnpm cf:build:web && pnpm cf:build:images",
+    "cf:build": "pnpm cf:build:web && pnpm cf:build:images && pnpm cf:build:admin",
     "dev:cloudflare": "wrangler dev",
     "test:cloudflare": "node scripts/check-cloudflare-runtime.mjs",
     "cf:build:web": "wrangler deploy --config wrangler.jsonc --dry-run --outdir dist-cloudflare/web",
@@ -36,7 +36,10 @@
     "dev:cloudflare:images": "wrangler dev --config wrangler.images.jsonc",
     "cf:check:config": "node --env-file-if-exists=.env.cloudflare scripts/check-cloudflare-config.mjs",
     "docs:check": "node scripts/check-docs.mjs",
-    "ai:context": "node scripts/ai-context.mjs"
+    "ai:context": "node scripts/ai-context.mjs",
+    "build:admin": "pnpm --filter @lycoboai/admin build",
+    "cf:build:admin": "wrangler deploy --config wrangler.admin.jsonc --dry-run --outdir dist-cloudflare/admin",
+    "cf:types:admin": "wrangler types types/admin/worker-configuration.d.ts --config wrangler.admin.jsonc --env-interface AdminEnv --include-runtime=false --strict-vars=false"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.4",

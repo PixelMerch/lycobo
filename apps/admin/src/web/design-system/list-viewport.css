@@ -1,0 +1,87 @@
+/* System lists own the remaining viewport; only the official table scrolls.
+ * Flex sizing uses actual header/filter heights, including collapsed filters,
+ * hidden tabs, top navigation and maximized content. Mobile keeps page flow. */
+@media (min-width: 768px) {
+  .admin-main:has(> .dashboard-content[data-scroll-layout="table"]) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .admin-main:has(> .dashboard-content[data-scroll-layout="table"])
+    > :is(.admin-header, .admin-tabs, .top-navigation) {
+    flex-shrink: 0;
+  }
+  .admin-shell .dashboard-content[data-scroll-layout="table"] {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .dashboard-content[data-scroll-layout="table"] > .page-enter,
+  .dashboard-content[data-scroll-layout="table"] .system-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .dashboard-content[data-scroll-layout="table"] .system-page > .disclosure__content,
+  .dashboard-content[data-scroll-layout="table"]
+    .system-list
+    > :is(.system-list-header, .records-pagination) {
+    flex-shrink: 0;
+  }
+  .dashboard-content[data-scroll-layout="table"] .system-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .dashboard-content[data-scroll-layout="table"] .access-table-wrap {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    padding-inline-end: 0;
+  }
+  .dashboard-content[data-scroll-layout="table"] .table__scroll-container {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--admin-scrollbar-thumb) transparent;
+    background: transparent;
+  }
+  .dashboard-content[data-scroll-layout="table"] .table__scroll-container::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  .dashboard-content[data-scroll-layout="table"] .table__scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .dashboard-content[data-scroll-layout="table"] .table__scroll-container::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--admin-scrollbar-thumb);
+    background-clip: padding-box;
+  }
+  .dashboard-content[data-scroll-layout="table"]
+    .table__scroll-container::-webkit-scrollbar-thumb:hover {
+    background-color: var(--admin-scrollbar-thumb-hover);
+  }
+  @supports selector(::-webkit-scrollbar) {
+    .dashboard-content[data-scroll-layout="table"] .table__scroll-container {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+  }
+  .dashboard-content[data-scroll-layout="table"]
+    .access-table-wrap:has(.table__body[data-empty="true"])
+    .table__scroll-container {
+    background: var(--surface);
+  }
+  .dashboard-content[data-scroll-layout="table"] .table__header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface-secondary);
+  }
+}

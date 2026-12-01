@@ -1,0 +1,177 @@
+@media (max-width: 1199px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-middle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .dashboard-content {
+    padding: 16px 20px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --admin-header-height: 60px;
+    --admin-tabs-height: 52px;
+  }
+  .admin-sidebar {
+    display: none;
+  }
+  .admin-main {
+    margin-left: 0;
+  }
+  .mobile-menu-trigger {
+    display: inline-flex;
+  }
+  .header-heading,
+  .header-actions {
+    gap: 2px;
+  }
+  .header-breadcrumb {
+    gap: 4px;
+  }
+  .header-crumb-current {
+    max-width: 40vw;
+  }
+  .header-crumb,
+  .header-crumb-separator,
+  .header-crumb-current svg,
+  .header-refresh,
+  .header-fullscreen,
+  .header-search-label,
+  .header-search-kbd,
+  .header-account-name {
+    display: none;
+  }
+  .header-account {
+    padding: 0;
+  }
+  .header-search-trigger {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+    flex: 0 0 44px;
+  }
+  .admin-tabs {
+    padding-inline: 8px;
+  }
+  .admin-tab {
+    height: 44px;
+    padding: 0 2px 0 10px;
+    font-size: 13px;
+  }
+  .admin-tab-close {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .header-icon-button,
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+  }
+  .dashboard-content {
+    padding: 16px;
+  }
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .page-heading h1 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .page-heading p {
+    max-width: 260px;
+    font-size: 12px;
+  }
+  .page-heading .button {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+  .overview-toolbar {
+    margin-top: 24px;
+  }
+  .metrics-grid {
+    gap: 12px;
+  }
+  .dashboard-card {
+    padding: 16px;
+  }
+  .metric-card :where(.card__content) > span {
+    flex-wrap: wrap;
+  }
+  .dashboard-middle {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .recent-tasks {
+    padding: 16px 16px 0;
+  }
+  .dashboard-footer {
+    flex-direction: column;
+  }
+  .nav-item,
+  :where(.button) {
+    min-height: 44px;
+  }
+  .mobile-navigation-header .button {
+    min-width: 44px;
+  }
+}
+@media (pointer: coarse) {
+  :root {
+    --admin-tabs-height: 52px;
+  }
+  .nav-item,
+  :where(.button) {
+    min-height: 44px;
+  }
+  .header-icon-button,
+  .theme-toggle,
+  .admin-tabs-action {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .admin-tab {
+    height: 44px;
+  }
+  .admin-tab-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    transition-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  [data-collapsed="true"] .admin-navigation {
+    padding-inline: 5px;
+  }
+  [data-collapsed="true"] .nav-item,
+  [data-collapsed="true"] .sidebar-login {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}

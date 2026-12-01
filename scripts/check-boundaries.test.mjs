@@ -124,3 +124,18 @@ it("preserves route registration, service sharing and local app integration test
     ),
   ).toEqual([]);
 });
+
+it("keeps the admin frontend and customer site outside the admin server boundary", () => {
+  expect(
+    sourceBoundaryProblems(
+      "apps/admin/src/web/features/users.ts",
+      'import { createDatabase } from "../../server/database";',
+    ),
+  ).toContain("SERVER_DEPENDENCY_IN_BROWSER");
+  expect(
+    sourceBoundaryProblems(
+      "apps/web/src/features/account/client.ts",
+      'import { modelManagement } from "@lycoboai/admin";',
+    ),
+  ).toContain("UNAUTHORIZED_CROSS_APP_IMPORT");
+});

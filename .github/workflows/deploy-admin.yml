@@ -1,0 +1,55 @@
+name: Deploy Admin
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: cloudflare-admin-production
+    concurrency:
+      group: deploy-cloudflare-admin-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Verify main CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ci_result="$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --branch main --event push --limit 1 --json conclusion --jq '.[0].conclusion // ""')"
+          if [[ "$ci_result" != success ]]; then
+            echo "::error::The checked out commit needs a successful main CI run."
+            exit 1
+          fi
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:admin
+      - name: Deploy admin Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          MODEL_CREDENTIAL_SECRET: ${{ secrets.MODEL_CREDENTIAL_SECRET }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$MODEL_CREDENTIAL_SECRET" ]]; then
+            echo "::error::Admin deployment secrets are missing."
+            exit 1
+          fi
+          secrets_file="$(mktemp "$RUNNER_TEMP/lycobo-admin.XXXXXXXX.json")"
+          trap 'rm -f "$secrets_file"' EXIT
+          jq -nce '{MODEL_CREDENTIAL_SECRET: env.MODEL_CREDENTIAL_SECRET}' > "$secrets_file"
+          pnpm exec wrangler deploy --config wrangler.admin.jsonc --message "$GITHUB_SHA" --secrets-file "$secrets_file"
+      - name: Verify admin health
+        run: curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 15 https://admin.lycobo.com/api/health/ready

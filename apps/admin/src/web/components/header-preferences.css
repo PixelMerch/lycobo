@@ -1,0 +1,133 @@
+.header-language {
+  display: flex;
+  align-items: center;
+}
+.appearance-colors.toggle-button-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  background: transparent;
+  gap: 16px 8px;
+  padding: 16px 0 4px;
+}
+.appearance-colors.toggle-button-group .toggle-button {
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 76px;
+  padding: 6px;
+  background: transparent;
+  font-size: 12px;
+  gap: 8px;
+  color: var(--muted);
+  box-shadow: none;
+}
+.accent-option.accent-default {
+  --swatch-color: #001bf5;
+  --swatch-gradient: linear-gradient(145deg, #87d7e7, #001bf5);
+}
+.accent-option.accent-sky {
+  --swatch-color: #008df7;
+  --swatch-gradient: linear-gradient(145deg, #87e9e9, #008df7);
+}
+.accent-option.accent-lavender {
+  --swatch-color: #ad18f2;
+  --swatch-gradient: linear-gradient(145deg, #f2a0fb, #ad18f2);
+}
+.accent-option.accent-mint {
+  --swatch-color: #23a886;
+  --swatch-gradient: linear-gradient(145deg, #70e8cf, #23a886);
+}
+.accent-option.accent-netflix {
+  --swatch-color: #e50914;
+  --swatch-gradient: linear-gradient(145deg, #ff8b9c, #e50914);
+}
+.accent-option.accent-uber {
+  --swatch-color: #1d1d1d;
+  --swatch-gradient: linear-gradient(145deg, #929292, #1d1d1d);
+}
+.accent-option.accent-spotify {
+  --swatch-color: #007b53;
+  --swatch-gradient: linear-gradient(145deg, #7cf0c9, #007b53);
+}
+.accent-option.accent-coinbase {
+  --swatch-color: #283aa8;
+  --swatch-gradient: linear-gradient(145deg, #69a1ff, #283aa8);
+}
+.accent-option.accent-airbnb {
+  --swatch-color: #ff3854;
+  --swatch-gradient: linear-gradient(145deg, #f2a7b4, #ff3854);
+}
+.accent-option.accent-discord {
+  --swatch-color: #4417d9;
+  --swatch-gradient: linear-gradient(145deg, #9281ff, #4417d9);
+}
+.accent-option.accent-rabbit {
+  --swatch-color: #ff5200;
+  --swatch-gradient: linear-gradient(145deg, #f6d48c, #ff5200);
+}
+.accent-swatch {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--swatch-gradient);
+  color: white;
+}
+.accent-swatch svg {
+  visibility: hidden;
+}
+.accent-option[data-selected="true"] .accent-swatch {
+  outline: 2px solid var(--swatch-color);
+  outline-offset: 3px;
+}
+
+.appearance-colors .accent-option[data-hovered="true"] {
+  background: var(--admin-hover);
+}
+.preferences-drawer .drawer__dialog {
+  width: min(380px, 100vw);
+  padding: 0;
+  background: var(--overlay);
+}
+.preferences-drawer .drawer__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+.preferences-drawer .drawer__body {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+  padding: 24px;
+  overflow-y: auto;
+}
+.preferences-drawer h3 {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.preferences-drawer p {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+@media (max-width: 767px) {
+  .header-language {
+    display: none;
+  }
+}
+
+.preferences-language.button {
+  width: 100%;
+  justify-content: flex-start;
+}
+.preferences-language.button > svg:last-child {
+  margin-left: auto;
+}

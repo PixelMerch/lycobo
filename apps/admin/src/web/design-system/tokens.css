@@ -1,0 +1,128 @@
+/* finesse · register=product · A=soft-neutral+azure · B=600/400 · C=calm-shell+dense-lists · D=feedback-only · E=layered-surfaces · SOUL=5 SPECTACLE=2 DENSITY=7 */
+:root,
+[data-theme="light"] {
+  /* HeroUI palette, Vben layout metrics. */
+  --background: #f6f7f9;
+  --surface: #fefeff;
+  --surface-secondary: #eeeef1;
+  --surface-tertiary: #eaeaeb;
+  --foreground: #202126;
+  --muted: #71717a;
+  --accent: #0485f7;
+  --accent-foreground: #fcfcfc;
+  --default: #ebebec;
+  --default-foreground: #18181b;
+  --border: #e5e6eb;
+  --separator: #edeef2;
+  --segment: #ffffff;
+  --segment-foreground: var(--foreground);
+  --overlay: #ffffff;
+  --overlay-foreground: var(--foreground);
+  --field-background: #fefeff;
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border-width: 1px;
+  --field-border: #dddee0;
+  --field-border-hover: #c9c9cf;
+  --field-border-focus: var(--accent);
+  --field-hover: #f7f7f8;
+  --field-focus: #fefeff;
+  --field-shadow: 0 0 0 0 transparent;
+  --admin-checkbox-border: #b4b4bb;
+  --admin-scrollbar-thumb: #c1c1c1;
+  --admin-scrollbar-thumb-hover: #a8a8a8;
+  --admin-row-hover: #f7f7f8;
+  --admin-row-selected: #e9e9ea;
+  --admin-row-selected-hover: #e4e4e7;
+  --admin-sidebar: var(--surface);
+  --admin-header: var(--surface);
+  --admin-border: var(--separator);
+  --admin-hover: rgb(0 0 0 / 4%);
+  --admin-selected: #e9e9ed;
+  --admin-selected-text: var(--foreground);
+  --admin-soft: var(--surface-secondary);
+  --admin-shadow: 0 0 0 0 transparent;
+  --admin-card-radius: 16px;
+  --admin-chart-grid: #e4e4e7;
+  --admin-chart-secondary: #4aa3ff;
+  --admin-sidebar-width: 240px;
+  --admin-header-height: 60px;
+  --admin-tabs-height: 40px;
+  --admin-content-max: none;
+  --admin-shell-gutter: 16px;
+  --admin-header-gutter: 16px;
+  --admin-table-row-height: 50px;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", "Noto Sans",
+    sans-serif;
+  --radius-control: 8px;
+  --radius-panel: 16px;
+  --radius-table: 4px;
+  --radius-workspace-tab: 4px;
+  --radius-drawer: 20px;
+  --control-height: 36px;
+  --button-height: 32px;
+  --shadow-panel: 0 2px 5px rgb(24 30 50 / 3%);
+  --shadow-selection: 0 1px 4px rgb(25 29 44 / 10%);
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --background: #101114;
+  --surface: #18181b;
+  --surface-secondary: #232325;
+  --surface-tertiary: #262728;
+  --foreground: #fcfcfc;
+  --muted: #9f9fa9;
+  --accent: #0485f7;
+  --accent-foreground: #fcfcfc;
+  --default: #27272a;
+  --default-foreground: #fcfcfc;
+  --border: #28282c;
+  --separator: #212124;
+  --segment: #3f3f46;
+  --segment-foreground: var(--foreground);
+  --overlay: #18181b;
+  --overlay-foreground: var(--foreground);
+  --field-background: #232325;
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border-width: 1px;
+  --field-border: #28282c;
+  --field-border-hover: #3f3f46;
+  --field-border-focus: var(--accent);
+  --field-hover: #28282b;
+  --field-focus: #232325;
+  --field-shadow: 0 0 0 0 transparent;
+  --admin-checkbox-border: #62626a;
+  --admin-scrollbar-thumb: #555559;
+  --admin-scrollbar-thumb-hover: #717176;
+  --admin-row-hover: #1f1f22;
+  --admin-row-selected: #27272a;
+  --admin-row-selected-hover: #2f2f33;
+  --admin-sidebar: var(--surface);
+  --admin-header: var(--surface);
+  --admin-border: var(--separator);
+  --admin-hover: rgb(255 255 255 / 5%);
+  --admin-selected: #202023;
+  --admin-selected-text: var(--foreground);
+  --admin-soft: var(--surface);
+  --admin-shadow: 0 0 0 0 transparent;
+  --admin-card-radius: 16px;
+  --admin-chart-grid: #212124;
+  --admin-chart-secondary: #5aa9ff;
+  --shadow-panel: 0 2px 8px rgb(0 0 0 / 10%);
+  --shadow-selection: 0 1px 4px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+
+:root {
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, black);
+  --accent-pressed: color-mix(in srgb, var(--accent) 76%, black);
+  --accent-soft: color-mix(in oklab, var(--accent) 15%, transparent);
+  --accent-soft-foreground: color-mix(in oklab, var(--accent) 70%, var(--foreground) 30%);
+  --focus: var(--accent);
+}
+
+[data-theme="dark"] {
+  --accent-soft-foreground: color-mix(in oklab, var(--accent) 80%, var(--foreground) 30%);
+}

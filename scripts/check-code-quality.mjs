@@ -23,8 +23,14 @@ const testFile = /\.(?:test|spec)\.|^tests\//;
 /** Table definitions grow with the data model, so the size limit does not apply. */
 const sizeExempt = new Set(["packages/db/src/schema.ts"]);
 const entryPoints = new Set([
+  "apps/admin/src/server/cloudflare.ts",
+  "apps/admin/src/server/server.ts",
+  "apps/admin/src/web/main.tsx",
   "apps/api/src/index.ts",
   "apps/api/src/cloudflare.ts",
+  "apps/site/src/cloudflare.ts",
+  "apps/site/src/pages/robots.txt.ts",
+  "apps/site/src/pages/sitemap.xml.ts",
   "apps/worker/src/cloudflare.ts",
   "apps/assets/src/index.ts",
   "apps/web/src/main.tsx",

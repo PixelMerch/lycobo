@@ -1,0 +1,237 @@
+/* Official HeroUI components, with a single geometry and state vocabulary. */
+.button {
+  font-weight: 500;
+}
+.input,
+.select__trigger,
+.textarea,
+.text-area {
+  border-radius: var(--radius-control);
+  font-size: 14px;
+}
+/* Fields use their existing 1px border as the focus indicator, not a stacked ring.
+ * Grouped controls own the border; their inner editable elements remain borderless. */
+:root
+  :is(
+    .input,
+    .textarea,
+    .select__trigger,
+    .input-group,
+    .search-field__group,
+    .number-field__group,
+    .date-input-group
+  ):is(
+    :focus,
+    :focus-within,
+    [data-focused="true"],
+    [data-focus-visible="true"],
+    [data-focus-within="true"]
+  ) {
+  border-width: 1px;
+  border-color: var(--field-border-focus);
+  box-shadow: none;
+  outline: none;
+}
+:root
+  :is(
+    .input,
+    .textarea,
+    .select__trigger,
+    .input-group,
+    .search-field__group,
+    .number-field__group,
+    .date-input-group
+  ):is([data-invalid="true"], [aria-invalid="true"]) {
+  border-width: 1px;
+  border-color: var(--danger);
+  box-shadow: none;
+  outline: none;
+}
+.toggle-button-group {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px;
+  gap: 3px;
+  align-items: center;
+  background: var(--surface-secondary);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+}
+.toggle-button-group .toggle-button {
+  --toggle-button-bg: transparent;
+  --toggle-button-bg-hover: var(--admin-hover);
+  --toggle-button-bg-pressed: var(--admin-hover);
+  --toggle-button-bg-selected: var(--surface);
+  --toggle-button-bg-selected-hover: var(--surface);
+  --toggle-button-bg-selected-pressed: var(--surface);
+  --toggle-button-fg-selected: var(--foreground);
+  min-width: 72px;
+  height: 30px;
+  min-height: 30px;
+  padding-inline: 16px;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-size: 13px;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+.toggle-button-group .toggle-button:first-child,
+.toggle-button-group .toggle-button:last-child {
+  border-radius: var(--radius-control);
+}
+.toggle-button-group .toggle-button[data-selected="true"] {
+  box-shadow: var(--shadow-selection);
+}
+@media (pointer: coarse) {
+  .toggle-button-group .toggle-button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle-button-group .toggle-button {
+    transition: none;
+  }
+}
+
+.button.button--primary {
+  --button-bg: var(--accent);
+  --button-bg-hover: var(--accent-hover);
+  --button-bg-pressed: var(--accent-pressed);
+  --button-fg: var(--accent-foreground);
+}
+.button.button--secondary {
+  --button-fg: var(--foreground);
+  --button-bg-hover: color-mix(in srgb, var(--default) 88%, var(--foreground));
+  --button-bg-pressed: color-mix(in srgb, var(--default) 80%, var(--foreground));
+}
+
+.appearance-mode.toggle-button-group {
+  height: 32px;
+  min-height: 32px;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 999px;
+}
+.appearance-mode.toggle-button-group .toggle-button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 999px;
+}
+.appearance-mode.toggle-button-group .toggle-button[data-selected="true"] {
+  color: var(--foreground);
+}
+
+@media (pointer: coarse) {
+  .appearance-mode.toggle-button-group {
+    height: auto;
+    min-height: 48px;
+  }
+  .appearance-mode.toggle-button-group .toggle-button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+.button.button--primary[data-pressed="true"] {
+  background-color: var(--accent-pressed);
+}
+
+/* Table operations use the same compact official icon-button geometry. */
+.admin-shell .button.table-action {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+  border-radius: var(--radius-control);
+  color: var(--foreground);
+}
+.admin-shell .button.table-action[data-hovered="true"] {
+  background: var(--admin-hover);
+  color: var(--accent);
+}
+.admin-shell .button.table-action.access-danger[data-hovered="true"] {
+  color: var(--danger);
+}
+@media (pointer: coarse) {
+  .admin-shell .button.table-action {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+.disabled-table-action {
+  display: inline-flex;
+  border-radius: var(--radius-control);
+}
+
+/* Ordinary actions share density; navigation, avatar and icon geometry stay separate. */
+:root main .button:not(.button--icon-only),
+:root :is(.modal__footer, .drawer__footer, .access-drawer-footer) .button {
+  height: var(--button-height);
+  min-height: var(--button-height);
+}
+.radius-choices.toggle-button-group {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+}
+.radius-choices.toggle-button-group .toggle-button {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding-inline: 4px;
+  border: 1px solid var(--field-border);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--foreground);
+}
+.radius-choices.toggle-button-group .toggle-button:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.radius-choices.toggle-button-group .toggle-button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.radius-choices.toggle-button-group .toggle-button[data-selected="true"] {
+  background: var(--foreground);
+  color: var(--surface);
+  box-shadow: none;
+}
+@media (pointer: coarse) {
+  :root main .button:not(.button--icon-only),
+  :root :is(.modal__footer, .drawer__footer, .access-drawer-footer) .button,
+  .radius-choices.toggle-button-group .toggle-button {
+    min-height: 44px;
+  }
+}
+
+/* Pagination numbers and arrows share a square box at every radius. */
+:root .records-pagination-pages {
+  gap: 8px;
+}
+:root .records-pagination-pages > .button {
+  width: 26px;
+  min-width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+  flex-shrink: 0;
+}
+@media (pointer: coarse) {
+  :root .records-pagination-pages > .button {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}

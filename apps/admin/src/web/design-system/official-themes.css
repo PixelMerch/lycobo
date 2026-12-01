@@ -1,0 +1,225 @@
+/* HeroUI accent and contrast pairs, inspected from https://heroui.com/ on 2026-10-27.
+ * Design theme selection changes emphasis only. Neutral surfaces stay in tokens.css.
+ */
+:root[data-design-theme="default"][data-theme="light"] {
+  --accent: lab(54.5335% 3.31545 -66.5298);
+  --accent-foreground: lab(98.9676% -0.0000298023 -0.0000119209);
+  --focus: lab(54.5335% 3.31545 -66.5298);
+}
+:root[data-design-theme="default"][data-theme="dark"] {
+  --accent: lab(54.5335% 3.31545 -66.5298);
+  --accent-foreground: lab(98.9676% -0.0000298023 -0.0000119209);
+  --focus: lab(54.5335% 3.31545 -66.5298);
+}
+:root[data-design-theme="sky"][data-theme="light"] {
+  --accent: #7dd3fc;
+  --accent-foreground: #030d12;
+  --focus: #7dd3fc;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="sky"][data-theme="dark"] {
+  --accent: #7dd3fc;
+  --accent-foreground: #030d12;
+  --focus: #7dd3fc;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="lavender"][data-theme="light"] {
+  --accent: #c084fc;
+  --accent-foreground: #0e0815;
+  --focus: #c084fc;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="lavender"][data-theme="dark"] {
+  --accent: #c084fc;
+  --accent-foreground: #0e0815;
+  --focus: #c084fc;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="mint"][data-theme="light"] {
+  --accent: #86efac;
+  --accent-foreground: #030e06;
+  --focus: #86efac;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="mint"][data-theme="dark"] {
+  --accent: #86efac;
+  --accent-foreground: #030e06;
+  --focus: #86efac;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="netflix"][data-theme="light"] {
+  --accent: #e50914;
+  --accent-foreground: #fcfcfc;
+  --focus: #e50914;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="netflix"][data-theme="dark"] {
+  --accent: #e50914;
+  --accent-foreground: #fcfcfc;
+  --focus: #e50914;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="uber"][data-theme="light"] {
+  --accent: #000;
+  --accent-foreground: #fcfcfc;
+  --focus: #000;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="uber"][data-theme="dark"] {
+  --accent: #fafafa;
+  --accent-foreground: #0b0b0b;
+  --focus: #fafafa;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="spotify"][data-theme="light"] {
+  --accent: #1ed760;
+  --accent-foreground: #030f05;
+  --focus: #1ed760;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="spotify"][data-theme="dark"] {
+  --accent: #1ed760;
+  --accent-foreground: #030f05;
+  --focus: #1ed760;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="coinbase"][data-theme="light"] {
+  --accent: #4f44e0;
+  --accent-foreground: #fcfcfc;
+  --focus: #4f44e0;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="coinbase"][data-theme="dark"] {
+  --accent: #4f44e0;
+  --accent-foreground: #fcfcfc;
+  --focus: #4f44e0;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="airbnb"][data-theme="light"] {
+  --accent: #ff5a5f;
+  --accent-foreground: #fcfcfc;
+  --focus: #ff5a5f;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="airbnb"][data-theme="dark"] {
+  --accent: #ff5a5f;
+  --accent-foreground: #fcfcfc;
+  --focus: #ff5a5f;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="discord"][data-theme="light"] {
+  --accent: #5865f2;
+  --accent-foreground: #fcfcfc;
+  --focus: #5865f2;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="discord"][data-theme="dark"] {
+  --accent: #5865f2;
+  --accent-foreground: #fcfcfc;
+  --focus: #5865f2;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="rabbit"][data-theme="light"] {
+  --accent: #f60;
+  --accent-foreground: #150703;
+  --focus: #f60;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme="rabbit"][data-theme="dark"] {
+  --accent: #f60;
+  --accent-foreground: #150703;
+  --focus: #f60;
+  --chart-1: oklch(from var(--accent) calc(l - 0.24) c h);
+  --chart-2: oklch(from var(--accent) calc(l - 0.12) c h);
+  --chart-3: var(--accent);
+  --chart-4: oklch(from var(--accent) calc(l + 0.12) c h);
+  --chart-5: oklch(from var(--accent) calc(l + 0.24) c h);
+}
+:root[data-design-theme] {
+  --field-border-focus: var(--accent);
+  --field-border-hover: color-mix(in srgb, var(--field-border) 75%, var(--foreground));
+  --field-hover: var(--field-background);
+  --field-focus: var(--field-background);
+  --admin-selected: color-mix(in srgb, var(--foreground) 7%, var(--surface));
+  --admin-hover: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --admin-row-hover: color-mix(in srgb, var(--foreground) 3%, var(--surface));
+  --admin-row-selected: color-mix(in srgb, var(--foreground) 7%, var(--surface));
+  --admin-row-selected-hover: color-mix(in srgb, var(--foreground) 10%, var(--surface));
+  --admin-chart-secondary: color-mix(in srgb, var(--accent) 60%, var(--surface));
+}
