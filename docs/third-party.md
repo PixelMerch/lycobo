@@ -25,9 +25,11 @@
 
 ## 首页展示素材与历史参考
 
-2026-11-25 首页 Hero 的相机棚拍、琥珀精华瓶套图和模特眼镜广告由同级 `gen-image` CLI 生成，使用本项目生成的皮包棚拍作为布光参考。配图发布格式为 WebP，发布于 R2 的 `site-20261125/landing/hero/`。图片用于功能示例。
+Astro 首页的视频广告概念图由同级 `gen-image` CLI 生成并转换为 WebP，存放于 `apps/site/public/home/video-ad-concept.webp`，用于预告即将推出的带货视频广告。
 
-首页功能区、工作台导览、商品图片灵感与底部创作横幅使用 `gen-image` CLI 生成的 WebP，发布于 R2 的 `site-20261125/landing/examples/`。同商品和床品的不同视角使用本项目已生成的商品图作参考。工作台采用 React 组合示例图和双语文字，按 Lycobo 已有功能展示。
+2026-11-29 新分支 `feat/claid-landing-redesign` 参考 `claid.ai` 视觉结构重构首页，全部 16 张展示图（原图白底小卡、自然光棚拍、街拍穿搭、家纺铺床、微距材质与运动鞋广告）均由同级 `gen-image` CLI 生成并转为 WebP，存放于 `apps/web/public/landing/claid/`。同款商品的原图与场景图使用参考图模式生成以保持形态一致，图片仅用于功能示例。
+
+2026-11-25 历史暗色首页素材发布于 R2 的 `site-20261125/landing/`。
 
 登录页图片发布于 R2 的 `site-20261125/auth/`。暖光模特图以用户提供的截图为布光参考，猫咪油画为原创，两张都由同级 `gen-image` CLI 生成。梵高 1889 年《星空》使用 Wikimedia Commons 标记为公有领域的 Google Arts & Culture 数字复本，转换为 WebP 后在页面内裁切。[Wikimedia Commons 文件与授权](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg)
 
@@ -40,6 +42,16 @@
 Lycobo 使用由 C 形与圆点组成的图形标志和独立绘制的几何字标。c／o／b 共用圆角矩形构造。登录页、浏览器图标、安装图标与通知图标使用同一 C 形标志。Logo 使用自有向量轮廓，正文使用上述普惠体自托管切片。已发出的验证码邮件使用的旧图片地址由静态资源规则返回新图标。
 
 ## React Bits 许可原文
+
+Astro 首页首屏与商品／家纺展板的鼠标透镜改编自 [React Bits Dot Field](https://www.reactbits.dev/backgrounds/dot-field)。官网构建产物随附 [许可声明](../apps/site/public/home/dot-field-notice.txt)。
+
+Astro 首屏的素材滑轨参考 [React Bits Flex Carousel](https://reactbits.dev/components/flex-carousel) 的横向过渡与边缘收拢效果，使用 Astro、CSS 和浏览器原生事件实现。
+
+首屏下方的电商标志滚动参考 [React Bits Logo Loop](https://www.reactbits.dev/animations/logo-loop) 的无缝循环，在 Astro 中用 CSS 实现。标志保存在 [平台素材目录](../apps/site/public/home/platforms)，用于识别电商平台，商标归各品牌所有。来源如下。
+
+- TikTok Shop 使用 [LogoTeka 的深底版本](https://logo-teka.com/es/tiktok-shop/)。
+- Amazon、Temu、Walmart、Shopee、Etsy、Lazada 使用 Wikimedia Commons 文件页保存的版本。[Amazon](https://commons.wikimedia.org/wiki/File:Amazon_logo.svg) · [Temu](https://commons.wikimedia.org/wiki/File:Temu_logo.svg) · [Walmart](https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025;_Alt).svg) · [Shopee](https://commons.wikimedia.org/wiki/File:Shopee.svg) · [Etsy](https://commons.wikimedia.org/wiki/File:Etsy_logo.svg) · [Lazada](https://commons.wikimedia.org/wiki/File:Lazada_(2019).svg)
+- Shopify、eBay、AliExpress 使用 [SVGL 素材库快照](https://github.com/pheralb/svgl/tree/d11faf16e695c805b87920c496a1746401e23e4b/static/library)。
 
 ```text
 MIT + Commons Clause License Condition v1.0
