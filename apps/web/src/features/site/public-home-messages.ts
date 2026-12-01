@@ -1,6 +1,6 @@
 import { defineMessages } from "../../i18n/message-catalog";
 
-/** 首页静态首屏用语，说明 Lycobo 提供的电商图片制作功能。 */
+/** 公开页静态回退用语，供构建期预渲染页与品牌校验使用。 */
 export const publicHomeMessages = defineMessages({
   "zh-CN": {
     title: "Lycobo｜AI 商品图片制作",

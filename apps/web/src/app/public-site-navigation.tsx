@@ -1,9 +1,8 @@
-import { Button, Disclosure, Dropdown } from "@heroui/react";
+import { Disclosure, Dropdown, Link } from "@heroui/react";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useState } from "react";
 import { RouteLink } from "../components/router-link";
 import { UiIcon } from "../components/ui-icon";
-import { landingPricingPath } from "../features/home/landing/landing-pricing-navigation";
 import { inspirationLibraryPath } from "../features/inspiration/inspiration-path";
 import {
   type WorkspaceToolCategory,
@@ -11,23 +10,18 @@ import {
 } from "../features/workspace/workspace-tool-categories";
 import { workspaceToolMessages } from "../features/workspace/workspace-tool-messages";
 import { toolIcons } from "../features/workspace/workspace-tool-symbol";
+import { useLocale } from "../i18n/locale-store";
 import { useMessages } from "../i18n/messages";
 import { useAppNavigate } from "../i18n/use-localized-navigation";
 import { dashboardToolPaths } from "../lib/dashboard-paths";
+import { publicSiteUrl } from "../lib/public-site-url";
 import { useHoverMenu } from "../lib/use-hover-menu";
 import { shellMessages } from "./shell-messages";
 
-/** 公共顶栏显示工具目录、价格及首页的 FAQ 入口。 */
-export function PublicSiteNavigation({
-  onNavigate,
-  onFaq,
-  onPricing,
-}: {
-  onNavigate?: () => void;
-  onFaq?: (() => void) | undefined;
-  onPricing?: (() => void) | undefined;
-}) {
+/** 公共顶栏显示工具目录，以及指向公开官网的价格和 FAQ 入口。 */
+export function PublicSiteNavigation({ onNavigate }: { onNavigate?: () => void }) {
   const t = useMessages(shellMessages);
+  const locale = useLocale();
   const linkEvents = onNavigate ? { onClick: onNavigate } : {};
   return (
     <nav
@@ -44,28 +38,12 @@ export function PublicSiteNavigation({
       <RouteLink nav end to={inspirationLibraryPath} className="nav-row" {...linkEvents}>
         {t.inspiration}
       </RouteLink>
-      <RouteLink
-        to={landingPricingPath}
-        className="nav-row"
-        onClick={() => {
-          onPricing?.();
-          onNavigate?.();
-        }}
-      >
+      <Link href={publicSiteUrl(locale, "#pricing")} className="nav-row" {...linkEvents}>
         {t.pricing}
-      </RouteLink>
-      {onFaq && (
-        <Button
-          variant="ghost"
-          className="nav-row public-site-section"
-          onPress={() => {
-            onNavigate?.();
-            onFaq();
-          }}
-        >
-          {t.faq}
-        </Button>
-      )}
+      </Link>
+      <Link href={publicSiteUrl(locale, "#questions")} className="nav-row" {...linkEvents}>
+        {t.faq}
+      </Link>
     </nav>
   );
 }

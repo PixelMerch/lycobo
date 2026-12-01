@@ -1,12 +1,7 @@
 import { Dropdown } from "@heroui/react";
 import { IconChevronDown } from "@tabler/icons-react";
 import { UiIcon } from "../components/ui-icon";
-import {
-  commercePath,
-  commerceToolFromSearch,
-  commerceToolHref,
-  commerceTools,
-} from "../features/commerce/commerce-tools";
+import { commerceTools } from "../features/commerce/commerce-tools";
 import { workspaceToolMessages } from "../features/workspace/workspace-tool-messages";
 import { toolIcons } from "../features/workspace/workspace-tool-symbol";
 import { useMessages } from "../i18n/messages";
@@ -14,20 +9,19 @@ import { useAppLocation, useAppNavigate } from "../i18n/use-localized-navigation
 import { useHoverMenu } from "../lib/use-hover-menu";
 import { shellMessages } from "./shell-messages";
 
-/** 顶部电商菜单只列出可用的电商工具。 */
+/** 顶部电商菜单列出可用的电商创作工具。 */
 export function CommerceNavMenu({ homeGlass }: { homeGlass: boolean }) {
-  const { pathname, search } = useAppLocation();
+  const { pathname } = useAppLocation();
   const navigate = useAppNavigate();
   const menu = useHoverMenu();
   const t = useMessages(shellMessages);
   const toolText = useMessages(workspaceToolMessages);
-  const active = pathname === commercePath;
-  const selected = commerceToolFromSearch(search).id;
+  const active = commerceTools.some((tool) => tool.href === pathname);
 
   function openEntry(key: string | number) {
     menu.close();
     const tool = commerceTools.find(({ id }) => id === key);
-    if (tool) void navigate(commerceToolHref(tool.id));
+    if (tool) void navigate(tool.href);
   }
 
   return (
@@ -63,7 +57,7 @@ export function CommerceNavMenu({ homeGlass }: { homeGlass: boolean }) {
               id={tool.id}
               textValue={tool.id === "replica" ? t.replica : toolText.tools[tool.id].name}
               className="topbar-menu-item"
-              data-current={(active && selected === tool.id) || undefined}
+              data-current={pathname === tool.href || undefined}
             >
               <UiIcon icon={toolIcons[tool.id]} size="navigation" />
               <span>{tool.id === "replica" ? t.replica : toolText.tools[tool.id].name}</span>

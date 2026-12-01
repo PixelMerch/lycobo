@@ -6,7 +6,7 @@ import {
   dashboardToolPaths,
   freeCanvasPath,
 } from "../../lib/dashboard-paths";
-import { landingPricingPath } from "../home/landing/landing-pricing-navigation";
+import { publicSiteUrl } from "../../lib/public-site-url";
 import { inspirationLibraryPath } from "../inspiration/inspiration-path";
 import { legalPaths } from "../legal/legal-document";
 import { workspaceToolMessages } from "../workspace/workspace-tool-messages";
@@ -14,11 +14,10 @@ import { siteFooterMessages } from "./site-footer-messages";
 
 const toolIds = ["create", "variation", "textile", "replica"] as const;
 
-/** 非首页的页脚通过带锚点的主页地址进入常见问题。 */
-export const siteFooterFaqPath = "/#faq";
+export type SiteFooterLink = { label: string; path: string } | { label: string; href: string };
 
-/** 首页、灵感库和协议页使用同一组双语入口。 */
-export function siteFooterGroups(locale: Locale) {
+/** 灵感库、创作指南和协议页使用同一组双语页脚入口，价格与 FAQ 指向公开官网。 */
+export function siteFooterGroups(locale: Locale): { title: string; links: SiteFooterLink[] }[] {
   const t = siteFooterMessages[locale];
   const shell = shellMessages[locale];
   const { tools } = workspaceToolMessages[locale];
@@ -39,8 +38,8 @@ export function siteFooterGroups(locale: Locale) {
       title: t.resources,
       links: [
         { path: inspirationLibraryPath, label: shell.inspiration },
-        { path: landingPricingPath, label: shell.pricing },
-        { path: siteFooterFaqPath, label: t.faq },
+        { href: publicSiteUrl(locale, "#pricing"), label: shell.pricing },
+        { href: publicSiteUrl(locale, "#questions"), label: t.faq },
       ],
     },
     {

@@ -11,6 +11,7 @@ import { parseLocale } from "../../i18n/locale";
 import { localizedPath } from "../../i18n/locale-path";
 import { useLocale } from "../../i18n/locale-store";
 import { currentMessages, useMessages } from "../../i18n/messages";
+import { publicSiteUrl } from "../../lib/public-site-url";
 import { toast } from "../../lib/toast";
 import { type LegalDocumentId, legalPaths } from "../legal/legal-document";
 import { legalMessages } from "../legal/legal-messages";
@@ -41,7 +42,7 @@ export function LoginPage() {
       />
     );
   const closeLogin = () => {
-    void navigate(localizedPath("/", locale), { replace: true });
+    window.location.replace(publicSiteUrl(locale));
   };
   return (
     <main

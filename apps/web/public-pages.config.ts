@@ -1,8 +1,8 @@
 import type { Plugin } from "vite";
-import { publicHomeMessages } from "./src/features/home/public-home-messages";
 import { type LegalBlock, legalPaths, legalSectionId } from "./src/features/legal/legal-document";
 import { legalMessages } from "./src/features/legal/legal-messages";
 import { privacyMessages } from "./src/features/legal/privacy-messages";
+import { publicHomeMessages } from "./src/features/site/public-home-messages";
 import type { Locale } from "./src/i18n/locale";
 
 function escapeHtml(value: string) {
