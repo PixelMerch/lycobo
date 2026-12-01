@@ -1,0 +1,76 @@
+---
+import { homeCopy, homeImages } from "../home-content";
+import { appLink, features, type SiteLocale } from "../site-pages";
+import SplitWords from "./split-words.astro";
+
+/** 首页“原图到主图”演示：按参考原图 → 商品主图 + 细节图平铺呈现，主图支持悬停前后对比。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const home = homeCopy[locale];
+const steps = [home.before, home.after, home.photoDetail];
+---
+<section class="home-photo-proof" aria-labelledby="home-photo-title">
+  <h2 id="home-photo-title" data-blur-words><SplitWords text={home.photoTitle} locale={locale} /></h2>
+  <p class="home-photo-intro">{home.photoIntro}</p>
+  <div class="home-photo-board" data-photo-board data-spotlight>
+    <figure class="home-photo-frame home-photo-source" data-photo-frame>
+      <div class="home-photo-media">
+        <img src={homeImages.bagRaw} alt={home.photoAlts[0]} width="1280" height="960" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="home-photo-caption">
+        <span class="home-photo-step">01</span>
+        <span class="home-photo-label">{steps[0]}</span>
+      </figcaption>
+    </figure>
+
+    <span class="home-photo-connector home-photo-arrow" aria-hidden="true">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10h12m-4.5-4.5L16 10l-4.5 4.5" />
+      </svg>
+    </span>
+
+    <figure class="home-photo-frame home-photo-main" data-photo-frame>
+      <div class="home-photo-media" data-photo-scan>
+        <img src={homeImages.bagGallery} alt={home.photoAlts[1]} width="1280" height="960" loading="lazy" decoding="async" />
+        <img class="home-photo-before" src={homeImages.bagRaw} alt="" width="1280" height="960" loading="lazy" decoding="async" />
+        <span class="home-photo-scanline" aria-hidden="true">
+          <span class="home-photo-handle">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 6.5 4 10l3.5 3.5M12.5 6.5 16 10l-3.5 3.5" />
+            </svg>
+          </span>
+        </span>
+      </div>
+      <figcaption class="home-photo-caption">
+        <span class="home-photo-step">02</span>
+        <span class="home-photo-label">{steps[1]}</span>
+        <span class="home-photo-compare-hint" aria-hidden="true">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 6.5 3.5 10 7 13.5M13 6.5 16.5 10 13 13.5" />
+          </svg>
+        </span>
+      </figcaption>
+    </figure>
+
+    <span class="home-photo-connector home-photo-plus" aria-hidden="true">
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M10 4.5v11M4.5 10h11" />
+      </svg>
+    </span>
+
+    <figure class="home-photo-frame home-photo-detail" data-photo-frame>
+      <div class="home-photo-media">
+        <img src={homeImages.bagMacro} alt={home.photoAlts[2]} width="960" height="960" loading="lazy" decoding="async" />
+      </div>
+      <figcaption class="home-photo-caption">
+        <span class="home-photo-step">03</span>
+        <span class="home-photo-label">{steps[2]}</span>
+      </figcaption>
+    </figure>
+  </div>
+  <a class="home-action home-action-shine" href={appLink(locale, features["product-main-image"].tool)} data-fade-up>
+    {home.actions[0]} <span aria-hidden="true">→</span>
+  </a>
+</section>

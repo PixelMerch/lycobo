@@ -1,0 +1,149 @@
+---
+import { heroSlides, homeCopy } from "../home-content";
+import { appLink, features, type SiteLocale } from "../site-pages";
+import "../styles/home-hero.css";
+import DotField from "./dot-field.astro";
+
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const t = homeCopy[locale];
+const commerceTool = appLink(locale, features["product-main-image"].tool);
+---
+<section class="home-hero" aria-label={t.slideLabels} data-home-hero data-active-slide="commerce">
+  <DotField />
+  <div class="home-hero-stage">
+    <div class="home-hero-tabs" role="tablist" aria-label={t.slideLabels}>
+      {heroSlides.map(({ key }, index) => (
+        <button type="button" role="tab" id={`home-hero-tab-${key}`} aria-controls={`home-hero-panel-${key}`} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1} disabled>
+          {t.hero[key].label}
+        </button>
+      ))}
+    </div>
+    <div class="home-hero-copy">
+      {heroSlides.map(({ key }, index) => {
+        const Heading = key === "commerce" ? "h1" : "h2";
+        const content = t.hero[key];
+        return (
+          <div class="home-hero-panel" id={`home-hero-panel-${key}`} role="tabpanel" aria-labelledby={`home-hero-tab-${key}`} data-slide={key} hidden={index !== 0}>
+            <Heading id={key === "commerce" ? "page-title" : undefined} class="home-hero-heading">{content.headline}</Heading>
+            <p class="home-hero-intro">{content.intro}</p>
+            {key === "commerce"
+              ? <a class="home-hero-primary" href={commerceTool}>{t.actions[0]} <span aria-hidden="true">→</span></a>
+              : <p class="home-hero-status">{t.comingSoon}</p>}
+          </div>
+        );
+      })}
+    </div>
+    <div class="home-hero-gallery" data-hero-gallery>
+      <div class="home-hero-reel">
+        {heroSlides.map(({ key, images }, index) => (
+          <div class="home-hero-visual" data-hero-visual={key} aria-hidden={index !== 0 ? "true" : undefined}>
+            <div class="home-hero-art">
+              {images.map(({ src, width, height }, assetIndex) => (
+                <figure>
+                  <img src={src} alt={t.hero[key].imageAlts[assetIndex]} width={width} height={height} decoding="async" fetchpriority={index === 0 && assetIndex === 0 ? "high" : "low"} draggable="false" />
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /** 只跟随横向拖动，纵向手势继续滚动页面。 */
+  function bindHeroSwipe(gallery: HTMLElement, swipe: (direction: number) => void) {
+    let start: { id: number; x: number; y: number } | undefined;
+
+    function reset() {
+      if (!start) return;
+      start = undefined;
+      gallery.removeAttribute("data-pointer-down");
+      gallery.removeAttribute("data-dragging");
+      gallery.style.removeProperty("--home-hero-drag");
+    }
+
+    gallery.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      gallery.setAttribute("data-pointer-down", "");
+      gallery.setPointerCapture(event.pointerId);
+    });
+    gallery.addEventListener("pointermove", (event) => {
+      if (start?.id !== event.pointerId) return;
+      const x = event.clientX - start.x;
+      if (Math.abs(x) < Math.max(6, Math.abs(event.clientY - start.y))) return;
+      const distance = Math.max(-130, Math.min(130, x * 0.75));
+      gallery.setAttribute("data-dragging", "");
+      gallery.style.setProperty("--home-hero-drag", `${distance}px`);
+    });
+    gallery.addEventListener("pointerup", (event) => {
+      if (start?.id !== event.pointerId) return;
+      const x = event.clientX - start.x;
+      const horizontal = Math.abs(x) >= Math.max(45, Math.abs(event.clientY - start.y) * 1.25);
+      reset();
+      if (horizontal) swipe(x < 0 ? 1 : -1);
+    });
+    gallery.addEventListener("lostpointercapture", reset);
+  }
+
+  /** 首屏默认停留在电商图片，只在用户点击、键盘或横滑时切换类别，避免首屏先展示未上线功能。 */
+  function activateHero(hero: HTMLElement) {
+    const tabs = [...hero.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...hero.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const visuals = [...hero.querySelectorAll<HTMLElement>("[data-hero-visual]")];
+    const gallery = hero.querySelector<HTMLElement>("[data-hero-gallery]");
+    if (tabs.length < 2 || tabs.length !== panels.length) return;
+    let current = 0;
+
+    function select(index: number) {
+      const panel = panels[index];
+      if (!panel) return;
+      current = index;
+      for (const [tabIndex, tab] of tabs.entries()) {
+        const selected = index === tabIndex;
+        tab.ariaSelected = String(selected);
+        tab.tabIndex = selected ? 0 : -1;
+      }
+      for (const [panelIndex, item] of panels.entries()) {
+        item.hidden = index !== panelIndex;
+        visuals[panelIndex]?.setAttribute("aria-hidden", String(index !== panelIndex));
+      }
+      hero.dataset.activeSlide = panel.dataset.slide;
+    }
+
+    if (gallery) {
+      bindHeroSwipe(gallery, (direction) => {
+        const next = current + direction;
+        if (next >= 0 && next < tabs.length) select(next);
+      });
+    }
+
+    const keyboardMoves: Readonly<Record<string, (index: number) => number>> = {
+      ArrowLeft: (index) => (index + tabs.length - 1) % tabs.length,
+      ArrowRight: (index) => (index + 1) % tabs.length,
+      Home: () => 0,
+      End: () => tabs.length - 1,
+    };
+
+    for (const [index, tab] of tabs.entries()) {
+      tab.disabled = false;
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        const move = keyboardMoves[event.key];
+        if (!move) return;
+        event.preventDefault();
+        const next = move(index);
+        select(next);
+        tabs[next]?.focus();
+      });
+    }
+  }
+
+  const hero = document.querySelector<HTMLElement>("[data-home-hero]");
+  if (hero) activateHero(hero);
+</script>

@@ -1,0 +1,144 @@
+/* 首页收尾行动区：流光边框、点阵背景和视差缩略图。 */
+@property --home-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.home-finish {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  width: min(1200px, calc(100% - 24px));
+  min-height: clamp(360px, 52vh, 500px);
+  margin: clamp(8px, 1.5vw, 16px) auto clamp(40px, 5vw, 60px);
+  padding: 48px 24px;
+  box-sizing: border-box;
+  overflow: clip;
+  border-radius: 32px;
+  background: radial-gradient(ellipse 75% 65% at 50% 112%, #4f6d14, #1a2014 62%, #111 100%);
+  text-align: center;
+}
+.home-finish::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background:
+    conic-gradient(
+      from var(--home-beam-angle),
+      transparent 0 68%,
+      #cbfd6f 84%,
+      #9aefd7 92%,
+      transparent 100%
+    ),
+    linear-gradient(#ffffff1c, #ffffff1c);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.home-finish-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(#ffffff26 1px, transparent 1.5px) 0 0 / 24px 24px;
+  mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000, transparent 80%);
+}
+.home-finish-floats {
+  display: none;
+}
+.home-finish h2 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(40px, 5.8vw, 84px);
+  font-weight: 620;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.home-finish p {
+  max-width: 46ch;
+  margin: 0;
+  color: #c4cdba;
+  font-size: clamp(15px, 1.25vw, 18px);
+  text-wrap: pretty;
+}
+.home-finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.home-finish-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 18px;
+  border: 1px solid #ffffff2e;
+  border-radius: 12px;
+  background: #ffffff0a;
+  font-size: 14px;
+  font-weight: 620;
+  text-decoration: none;
+  transition: background-color 250ms ease;
+}
+.home-finish-secondary:hover {
+  background: #ffffff17;
+}
+@media (min-width: 1100px) {
+  .home-finish-floats {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+  .home-finish-floats img {
+    position: absolute;
+    width: clamp(108px, 9vw, 136px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid #ffffff2b;
+    border-radius: 20px;
+    box-shadow: 0 28px 56px -18px #000e;
+    opacity: 0.88;
+  }
+  .home-finish-floats img:nth-child(1) {
+    top: 11%;
+    left: 4%;
+    rotate: -8deg;
+  }
+  .home-finish-floats img:nth-child(2) {
+    top: 9%;
+    right: 4%;
+    rotate: 7deg;
+  }
+  .home-finish-floats img:nth-child(3) {
+    bottom: 10%;
+    left: 7%;
+    rotate: 6deg;
+  }
+  .home-finish-floats img:nth-child(4) {
+    right: 7%;
+    bottom: 12%;
+    rotate: -6deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-finish::before {
+    animation: home-beam 7s linear infinite;
+  }
+}
+@keyframes home-beam {
+  to {
+    --home-beam-angle: 360deg;
+  }
+}

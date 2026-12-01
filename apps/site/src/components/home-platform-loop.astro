@@ -1,0 +1,183 @@
+---
+import { homeCopy } from "../home-content";
+import type { SiteLocale } from "../site-pages";
+
+interface Props {
+  locale: SiteLocale;
+}
+const home = homeCopy[Astro.props.locale];
+const label = home.platforms;
+const logos = [
+  ["tiktok-shop", "TikTok Shop"],
+  ["amazon", "Amazon"],
+  ["temu", "Temu"],
+  ["shopify", "Shopify"],
+  ["walmart", "Walmart"],
+  ["shopee", "Shopee"],
+  ["ebay", "eBay"],
+  ["etsy", "Etsy"],
+  ["aliexpress", "AliExpress"],
+  ["lazada", "Lazada"],
+] as const;
+---
+<div class="platform-loop" data-platform-loop>
+  <p class="platform-loop-title">{home.platformsTitle}</p>
+  {[false, true].map((reverse) => (
+    <div class:list={["platform-loop-window", { "platform-loop-reverse": reverse }]} aria-hidden={reverse ? "true" : undefined}>
+      <div class="platform-loop-track">
+        {[false, true].map((duplicate) => (
+          <ul class:list={["platform-loop-list", { "platform-loop-copy": duplicate }]}
+            aria-label={duplicate || reverse ? undefined : label} aria-hidden={duplicate ? "true" : undefined}>
+            {(reverse ? [...logos].reverse() : logos).map(([file, name]) => (
+              <li><img src={`/home/platforms/${file}.svg`} alt={duplicate || reverse ? "" : name} decoding="async" /></li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .platform-loop {
+    --logo-gap: clamp(32px, 4.6vw, 68px);
+    --logo-height: clamp(16px, 2vw, 23px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    box-sizing: border-box;
+    gap: 6px;
+    padding-block: clamp(28px, 3.6vw, 44px);
+    border-bottom: 1px solid #2b2b2b;
+  }
+
+  .platform-loop-title {
+    margin: 0 0 10px;
+    color: #8f988b;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .platform-loop-reverse {
+    display: none;
+  }
+
+  .platform-loop-window {
+    width: min(100%, 1440px);
+    margin-inline: auto;
+  }
+
+  .platform-loop-track,
+  .platform-loop-list {
+    display: flex;
+  }
+
+  .platform-loop-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: var(--logo-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .platform-loop-list li {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  img {
+    display: block;
+    opacity: 0.72;
+    transition: opacity 250ms ease;
+    width: auto;
+    height: var(--logo-height);
+    object-fit: contain;
+    filter: brightness(0) invert(0.86);
+  }
+
+  li:hover img {
+    opacity: 1;
+  }
+
+  img:is([src$="/tiktok-shop.svg"], [src$="/shopify.svg"]) {
+    filter: grayscale(1);
+  }
+
+  img[src$="/temu.svg"] {
+    /* 纯大写字标没有图标或下探部分，按字高匹配其它平台。 */
+    height: calc(var(--logo-height) * 0.7);
+  }
+
+  .platform-loop-copy {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .platform-loop-window {
+      overflow-x: auto;
+    }
+
+    .platform-loop-track {
+      width: max-content;
+    }
+
+    .platform-loop-list {
+      flex: none;
+      flex-wrap: nowrap;
+      /* 拷贝组相接处的空白与组内 Logo 间距一致。 */
+      padding-inline-end: var(--logo-gap);
+    }
+
+    .platform-loop[data-ready] .platform-loop-window {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    }
+
+    .platform-loop[data-ready] .platform-loop-track {
+      animation: platform-loop-scroll 42s linear infinite paused;
+    }
+
+    .platform-loop[data-ready] .platform-loop-copy {
+      display: flex;
+    }
+
+    .platform-loop[data-ready] .platform-loop-reverse {
+      display: block;
+    }
+
+    .platform-loop[data-in-view] .platform-loop-track {
+      animation-play-state: running;
+    }
+
+    .platform-loop[data-ready] .platform-loop-reverse .platform-loop-track {
+      animation-direction: reverse;
+      animation-duration: 52s;
+    }
+  }
+
+  @keyframes platform-loop-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>
+
+<script>
+  /** 平台标志在视口内连续滚动，离屏时停止绘制。 */
+  function activatePlatformLoop(loop: HTMLElement) {
+    if (typeof IntersectionObserver !== "function") return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      loop.toggleAttribute("data-in-view", Boolean(entry?.isIntersecting));
+    });
+    observer.observe(loop);
+    loop.setAttribute("data-ready", "");
+  }
+
+  const loop = document.querySelector<HTMLElement>("[data-platform-loop]");
+  if (loop) activatePlatformLoop(loop);
+</script>

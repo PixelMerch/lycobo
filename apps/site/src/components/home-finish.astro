@@ -1,0 +1,28 @@
+---
+import { homeCopy, homeImages } from "../home-content";
+import { appLink, copy, type SiteLocale } from "../site-pages";
+import SplitWords from "./split-words.astro";
+
+/** 首页收尾行动区：主按钮进入工作台，示例缩略图随滚动轻微视差。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const home = homeCopy[locale];
+const t = copy[locale];
+const floats = [homeImages.serum, homeImages.sneaker, homeImages.overshirt, homeImages.bagGallery];
+---
+<section class="home-finish" aria-labelledby="home-finish-title" data-spotlight>
+  <div class="home-finish-grid" aria-hidden="true"></div>
+  <div class="home-finish-floats" aria-hidden="true">
+    {floats.map((src, index) => (
+      <img src={src} alt="" width="200" height="200" loading="lazy" decoding="async" data-float={index} />
+    ))}
+  </div>
+  <h2 id="home-finish-title" data-blur-words><SplitWords text={home.closingTitle} locale={locale} /></h2>
+  <p>{home.closingIntro}</p>
+  <div class="home-finish-actions" data-fade-up>
+    <a class="home-action home-action-shine" href={appLink(locale)}>{t.start} <span aria-hidden="true">→</span></a>
+    <a class="home-finish-secondary" href="#pricing">{t.pricing}</a>
+  </div>
+</section>

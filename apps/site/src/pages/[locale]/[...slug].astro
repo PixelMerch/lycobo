@@ -1,0 +1,14 @@
+---
+import SitePage from "../../components/site-page.astro";
+import { locales, pageSlugs } from "../../site-pages";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    [undefined, ...pageSlugs].map((slug) => ({
+      params: { locale, slug },
+      props: { locale, slug },
+    })),
+  );
+}
+---
+<SitePage {...Astro.props} />

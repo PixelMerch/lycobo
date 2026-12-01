@@ -1,0 +1,32 @@
+---
+import { homeCopy } from "../home-content";
+import { appLink, copy, type SiteLocale, sitePath } from "../site-pages";
+import "../styles/home-faq.css";
+import SplitWords from "./split-words.astro";
+
+/** 首页常见问题：复用官网问答文案，用原生 details 展开并保留页内搜索。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const t = copy[locale];
+const home = homeCopy[locale];
+---
+<section class="home-faq" id="questions" aria-labelledby="home-faq-title">
+  <div class="home-faq-aside">
+    <h2 id="home-faq-title" data-blur-words><SplitWords text={t.faq} locale={locale} /></h2>
+    <p>{t.faqDescription}</p>
+    <div class="home-faq-links">
+      <a href={sitePath(locale, "faq")}>{home.faqMore} <span aria-hidden="true">↗</span></a>
+      <a href={appLink(locale, "/docs")}>{home.header.guide} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="home-faq-list">
+    {t.questions.map(([question, answer], index) => (
+      <details data-fade-up open={index === 0}>
+        <summary><span class="home-faq-index">{String(index + 1).padStart(2, "0")}</span>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

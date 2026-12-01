@@ -1,0 +1,133 @@
+---
+import {
+  appLink,
+  copy,
+  featureSlugs,
+  features,
+  pageDetails,
+  policies,
+  policySlugs,
+  regularPacks,
+  type SiteLocale,
+  type SiteSlug,
+  sitePath,
+} from "../site-pages";
+import HomeFooter from "./home-footer.astro";
+import HomeHeader from "./home-header.astro";
+import HomeHero from "./home-hero.astro";
+import HomeMotion from "./home-motion.astro";
+import HomeScroll from "./home-scroll.astro";
+import HomeShowcase from "./home-showcase.astro";
+import PolicyBody from "./policy-body.astro";
+import "../styles/site.css";
+import "../styles/home-page.css";
+import "../styles/home-chrome.css";
+
+interface Props {
+  locale: SiteLocale;
+  slug?: SiteSlug;
+}
+const { locale, slug } = Astro.props;
+const t = copy[locale];
+const otherLocale = locale === "en" ? "zh-CN" : "en";
+const [title, description] = pageDetails(locale, slug);
+const absolute = (path: string) => new URL(path, Astro.site);
+const canonical = absolute(sitePath(locale, slug));
+const english = absolute(sitePath("en", slug));
+const chinese = absolute(sitePath("zh-CN", slug));
+const defaultUrl = slug ? english : absolute("/");
+const imageBase = "https://static.lycobo.com/site-20261125";
+const feature = featureSlugs.find((key) => key === slug);
+const ogImage = feature
+  ? imageBase + features[feature].image
+  : absolute("/home/01-stone-anorak-model.webp").href;
+const policy = policySlugs.find((key) => key === slug);
+const policyId = policy === "refund-policy" ? "refunds" : policy;
+const showPricing = slug === "pricing";
+const showFaq = slug === "faq";
+const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
+const numbers = new Intl.NumberFormat(locale);
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={slug ? "#121212" : "#cbfd6f"} />
+    <title>{title} | Lycobo</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={english} />
+    <link rel="alternate" hreflang="zh-CN" href={chinese} />
+    <link rel="alternate" hreflang="x-default" href={defaultUrl} />
+    <link rel="icon" href="/brand/lycobo-focus-favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="Lycobo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class:list={{ "home-page": !slug }}>
+    {!slug ? <HomeHeader locale={locale} /> : <header class="site-header">
+      <a href={sitePath(locale)} aria-label="Lycobo"><img class="wordmark" src="/brand/lycobo-landing.svg" alt="Lycobo" width="112" height="24" /></a>
+      <nav aria-label={t.navigation}>
+        <a href={`${sitePath(locale)}#tools`}>{t.tools}</a>
+        <a href={sitePath(locale, "pricing")}>{t.pricing}</a>
+        <a href={sitePath(locale, "faq")}>FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a href={sitePath(otherLocale, slug)} hreflang={otherLocale} lang={otherLocale}>{t.language}</a>
+        <a href={appLink(locale, `/login?returnTo=${encodeURIComponent(`/${locale}/dashboard`)}`)}>{t.signIn}</a>
+      </div>
+    </header>}
+    <main id="main-content" tabindex="-1" class:list={[{ "policy-content": policy, "site-home": !slug }]}>
+      {!slug ? <Fragment>
+        <HomeHero locale={locale} />
+        <HomeShowcase locale={locale} />
+        <HomeScroll />
+        <HomeMotion />
+      </Fragment> : <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">{title}</h1>
+        <p>{description}</p>
+        {feature && <a class="button" href={appLink(locale, features[feature].tool)}>{t.start}</a>}
+      </section>}
+      {feature && <figure class="feature-image">
+        <img src={imageBase + features[feature].image} alt={title} width="960" height="540" decoding="async" />
+        <figcaption>{t.examples}</figcaption>
+      </figure>}
+      {showPricing && <section id="pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title">{t.regularPrices}</h2>
+        <ul class="credit-packs">
+          {regularPacks.map(({ key, credits, amount }) => (
+            <li data-pack={key}>
+              <strong>{numbers.format(credits)} {t.credits}</strong>
+              <span>{currency.format(amount / 100)}</span>
+            </li>
+          ))}
+        </ul>
+        <p>{t.checkoutNote}</p>
+        <a class="button" href={appLink(locale)}>{t.topUp}</a>
+      </section>}
+      {showFaq && <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">{t.faq}</h2>
+        {t.questions.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>}
+      {policy && policyId && <PolicyBody id={policyId} document={policies[policy][locale]} locale={locale} />}
+    </main>
+    {!slug ? <HomeFooter locale={locale} /> : <footer>
+      <a href={sitePath(locale)}>Lycobo</a>
+      <nav aria-label={t.legal.navigation}>
+        <a href={sitePath(locale, "terms")}>{t.legal.names.terms}</a>
+        <a href={sitePath(locale, "privacy")}>{t.legal.names.privacy}</a>
+        <a href={sitePath(locale, "refund-policy")}>{t.legal.names.refunds}</a>
+      </nav>
+    </footer>}
+  </body>
+</html>

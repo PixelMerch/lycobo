@@ -1,0 +1,41 @@
+---
+import { homeCopy, homeExamples, homeImages } from "../home-content";
+import type { SiteLocale } from "../site-pages";
+import "../styles/home-gallery.css";
+import SplitWords from "./split-words.astro";
+
+/** 首页示例墙：两行反向滚动的成品图，悬停显示品类，有原图的示例可对比原图。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const home = homeCopy[locale];
+const originals: Partial<Record<number, string>> = { 7: homeImages.bagRaw, 9: homeImages.espressoRaw };
+---
+<section class="home-example-wall" id="examples" aria-labelledby="home-examples-title" data-home-gallery>
+  <h2 id="home-examples-title" data-blur-words><SplitWords text={home.galleryTitle} locale={locale} /></h2>
+  <div class="home-example-grid">
+    {[0, 5].map((offset) => (
+      <div class="home-example-row">
+        {[0, 1].map((copyIndex) => (
+          <div class="home-example-group" aria-hidden={copyIndex > 0 ? "true" : undefined}>
+            {homeExamples.map((_, index) => {
+              const photo = (offset + index) % homeExamples.length;
+              const original = originals[photo];
+              return (
+                <figure class:list={["home-example-card", { "home-example-pair": original }]}>
+                  <img src={homeExamples[photo]} alt={copyIndex ? "" : home.galleryAlts[photo]} width="260" height="336" loading="lazy" decoding="async" />
+                  {original && <img class="home-example-original" src={original} alt="" width="260" height="336" loading="lazy" decoding="async" />}
+                  <figcaption>
+                    <span>{home.galleryTags[photo]}</span>
+                    {original && <span class="home-example-badge">{home.galleryOriginal}</span>}
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,1363 @@
+<svg width="940" height="864" viewBox="0 0 940 864" fill="none" xmlns="http://www.w3.org/2000/svg">
+<title>Dot texture</title>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 2)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 2)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 2)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 1.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 1.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 1.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 1.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 1.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 1)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 1)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 1)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 1)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 0.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 0.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 0.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 0.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 0.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 0)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 0)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 0)" fill="black"/>
+<circle cx="483" cy="3" r="3" fill="black"/>
+<circle cx="509" cy="3" r="3" fill="black"/>
+<circle cx="535" cy="3" r="3" fill="black"/>
+<circle cx="560.5" cy="3" r="2.5" fill="black"/>
+<circle cx="585.5" cy="3" r="2.5" fill="black"/>
+<circle cx="610.5" cy="3" r="2.5" fill="black"/>
+<circle cx="635.5" cy="3" r="2.5" fill="black"/>
+<circle cx="660.5" cy="3" r="2.5" fill="black"/>
+<circle cx="685" cy="3" r="2" fill="black"/>
+<circle cx="709" cy="3" r="2" fill="black"/>
+<circle cx="733" cy="3" r="2" fill="black"/>
+<circle cx="757" cy="3" r="2" fill="black"/>
+<circle cx="780.5" cy="3" r="1.5" fill="black"/>
+<circle cx="803.5" cy="3" r="1.5" fill="black"/>
+<circle cx="826.5" cy="3" r="1.5" fill="black"/>
+<circle cx="849.5" cy="3" r="1.5" fill="black"/>
+<circle cx="872.5" cy="3" r="1.5" fill="black"/>
+<circle cx="895" cy="3" r="1" fill="black"/>
+<circle cx="917" cy="3" r="1" fill="black"/>
+<circle cx="939" cy="3" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 28)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 28)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 28)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 27.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 27.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 27.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 27.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 27.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 27)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 27)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 27)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 27)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 26.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 26.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 26.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 26.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 26.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 26)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 26)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 26)" fill="black"/>
+<circle cx="483" cy="29" r="3" fill="black"/>
+<circle cx="509" cy="29" r="3" fill="black"/>
+<circle cx="535" cy="29" r="3" fill="black"/>
+<circle cx="560.5" cy="29" r="2.5" fill="black"/>
+<circle cx="585.5" cy="29" r="2.5" fill="black"/>
+<circle cx="610.5" cy="29" r="2.5" fill="black"/>
+<circle cx="635.5" cy="29" r="2.5" fill="black"/>
+<circle cx="660.5" cy="29" r="2.5" fill="black"/>
+<circle cx="685" cy="29" r="2" fill="black"/>
+<circle cx="709" cy="29" r="2" fill="black"/>
+<circle cx="733" cy="29" r="2" fill="black"/>
+<circle cx="757" cy="29" r="2" fill="black"/>
+<circle cx="780.5" cy="29" r="1.5" fill="black"/>
+<circle cx="803.5" cy="29" r="1.5" fill="black"/>
+<circle cx="826.5" cy="29" r="1.5" fill="black"/>
+<circle cx="849.5" cy="29" r="1.5" fill="black"/>
+<circle cx="872.5" cy="29" r="1.5" fill="black"/>
+<circle cx="895" cy="29" r="1" fill="black"/>
+<circle cx="917" cy="29" r="1" fill="black"/>
+<circle cx="939" cy="29" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 54)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 54)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 54)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 53.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 53.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 53.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 53.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 53.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 53)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 53)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 53)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 53)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 52.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 52.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 52.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 52.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 52.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 52)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 52)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 52)" fill="black"/>
+<circle cx="483" cy="55" r="3" fill="black"/>
+<circle cx="509" cy="55" r="3" fill="black"/>
+<circle cx="535" cy="55" r="3" fill="black"/>
+<circle cx="560.5" cy="55" r="2.5" fill="black"/>
+<circle cx="585.5" cy="55" r="2.5" fill="black"/>
+<circle cx="610.5" cy="55" r="2.5" fill="black"/>
+<circle cx="635.5" cy="55" r="2.5" fill="black"/>
+<circle cx="660.5" cy="55" r="2.5" fill="black"/>
+<circle cx="685" cy="55" r="2" fill="black"/>
+<circle cx="709" cy="55" r="2" fill="black"/>
+<circle cx="733" cy="55" r="2" fill="black"/>
+<circle cx="757" cy="55" r="2" fill="black"/>
+<circle cx="780.5" cy="55" r="1.5" fill="black"/>
+<circle cx="803.5" cy="55" r="1.5" fill="black"/>
+<circle cx="826.5" cy="55" r="1.5" fill="black"/>
+<circle cx="849.5" cy="55" r="1.5" fill="black"/>
+<circle cx="872.5" cy="55" r="1.5" fill="black"/>
+<circle cx="895" cy="55" r="1" fill="black"/>
+<circle cx="917" cy="55" r="1" fill="black"/>
+<circle cx="939" cy="55" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 80)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 80)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 80)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 79.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 79.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 79.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 79.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 79.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 79)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 79)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 79)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 79)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 78.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 78.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 78.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 78.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 78.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 78)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 78)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 78)" fill="black"/>
+<circle cx="483" cy="81" r="3" fill="black"/>
+<circle cx="509" cy="81" r="3" fill="black"/>
+<circle cx="535" cy="81" r="3" fill="black"/>
+<circle cx="560.5" cy="81" r="2.5" fill="black"/>
+<circle cx="585.5" cy="81" r="2.5" fill="black"/>
+<circle cx="610.5" cy="81" r="2.5" fill="black"/>
+<circle cx="635.5" cy="81" r="2.5" fill="black"/>
+<circle cx="660.5" cy="81" r="2.5" fill="black"/>
+<circle cx="685" cy="81" r="2" fill="black"/>
+<circle cx="709" cy="81" r="2" fill="black"/>
+<circle cx="733" cy="81" r="2" fill="black"/>
+<circle cx="757" cy="81" r="2" fill="black"/>
+<circle cx="780.5" cy="81" r="1.5" fill="black"/>
+<circle cx="803.5" cy="81" r="1.5" fill="black"/>
+<circle cx="826.5" cy="81" r="1.5" fill="black"/>
+<circle cx="849.5" cy="81" r="1.5" fill="black"/>
+<circle cx="872.5" cy="81" r="1.5" fill="black"/>
+<circle cx="895" cy="81" r="1" fill="black"/>
+<circle cx="917" cy="81" r="1" fill="black"/>
+<circle cx="939" cy="81" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 106)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 106)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 106)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 105.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 105.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 105.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 105.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 105.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 105)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 105)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 105)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 105)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 104.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 104.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 104.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 104.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 104.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 104)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 104)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 104)" fill="black"/>
+<circle cx="483" cy="107" r="3" fill="black"/>
+<circle cx="509" cy="107" r="3" fill="black"/>
+<circle cx="535" cy="107" r="3" fill="black"/>
+<circle cx="560.5" cy="107" r="2.5" fill="black"/>
+<circle cx="585.5" cy="107" r="2.5" fill="black"/>
+<circle cx="610.5" cy="107" r="2.5" fill="black"/>
+<circle cx="635.5" cy="107" r="2.5" fill="black"/>
+<circle cx="660.5" cy="107" r="2.5" fill="black"/>
+<circle cx="685" cy="107" r="2" fill="black"/>
+<circle cx="709" cy="107" r="2" fill="black"/>
+<circle cx="733" cy="107" r="2" fill="black"/>
+<circle cx="757" cy="107" r="2" fill="black"/>
+<circle cx="780.5" cy="107" r="1.5" fill="black"/>
+<circle cx="803.5" cy="107" r="1.5" fill="black"/>
+<circle cx="826.5" cy="107" r="1.5" fill="black"/>
+<circle cx="849.5" cy="107" r="1.5" fill="black"/>
+<circle cx="872.5" cy="107" r="1.5" fill="black"/>
+<circle cx="895" cy="107" r="1" fill="black"/>
+<circle cx="917" cy="107" r="1" fill="black"/>
+<circle cx="939" cy="107" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 132)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 132)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 132)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 131.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 131.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 131.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 131.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 131.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 131)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 131)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 131)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 131)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 130.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 130.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 130.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 130.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 130.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 130)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 130)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 130)" fill="black"/>
+<circle cx="483" cy="133" r="3" fill="black"/>
+<circle cx="509" cy="133" r="3" fill="black"/>
+<circle cx="535" cy="133" r="3" fill="black"/>
+<circle cx="560.5" cy="133" r="2.5" fill="black"/>
+<circle cx="585.5" cy="133" r="2.5" fill="black"/>
+<circle cx="610.5" cy="133" r="2.5" fill="black"/>
+<circle cx="635.5" cy="133" r="2.5" fill="black"/>
+<circle cx="660.5" cy="133" r="2.5" fill="black"/>
+<circle cx="685" cy="133" r="2" fill="black"/>
+<circle cx="709" cy="133" r="2" fill="black"/>
+<circle cx="733" cy="133" r="2" fill="black"/>
+<circle cx="757" cy="133" r="2" fill="black"/>
+<circle cx="780.5" cy="133" r="1.5" fill="black"/>
+<circle cx="803.5" cy="133" r="1.5" fill="black"/>
+<circle cx="826.5" cy="133" r="1.5" fill="black"/>
+<circle cx="849.5" cy="133" r="1.5" fill="black"/>
+<circle cx="872.5" cy="133" r="1.5" fill="black"/>
+<circle cx="895" cy="133" r="1" fill="black"/>
+<circle cx="917" cy="133" r="1" fill="black"/>
+<circle cx="939" cy="133" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 158)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 158)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 158)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 157.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 157.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 157.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 157.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 157.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 157)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 157)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 157)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 157)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 156.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 156.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 156.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 156.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 156.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 156)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 156)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 156)" fill="black"/>
+<circle cx="483" cy="159" r="3" fill="black"/>
+<circle cx="509" cy="159" r="3" fill="black"/>
+<circle cx="535" cy="159" r="3" fill="black"/>
+<circle cx="560.5" cy="159" r="2.5" fill="black"/>
+<circle cx="585.5" cy="159" r="2.5" fill="black"/>
+<circle cx="610.5" cy="159" r="2.5" fill="black"/>
+<circle cx="635.5" cy="159" r="2.5" fill="black"/>
+<circle cx="660.5" cy="159" r="2.5" fill="black"/>
+<circle cx="685" cy="159" r="2" fill="black"/>
+<circle cx="709" cy="159" r="2" fill="black"/>
+<circle cx="733" cy="159" r="2" fill="black"/>
+<circle cx="757" cy="159" r="2" fill="black"/>
+<circle cx="780.5" cy="159" r="1.5" fill="black"/>
+<circle cx="803.5" cy="159" r="1.5" fill="black"/>
+<circle cx="826.5" cy="159" r="1.5" fill="black"/>
+<circle cx="849.5" cy="159" r="1.5" fill="black"/>
+<circle cx="872.5" cy="159" r="1.5" fill="black"/>
+<circle cx="895" cy="159" r="1" fill="black"/>
+<circle cx="917" cy="159" r="1" fill="black"/>
+<circle cx="939" cy="159" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 184)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 184)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 184)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 183.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 183.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 183.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 183.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 183.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 183)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 183)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 183)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 183)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 182.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 182.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 182.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 182.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 182.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 182)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 182)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 182)" fill="black"/>
+<circle cx="483" cy="185" r="3" fill="black"/>
+<circle cx="509" cy="185" r="3" fill="black"/>
+<circle cx="535" cy="185" r="3" fill="black"/>
+<circle cx="560.5" cy="185" r="2.5" fill="black"/>
+<circle cx="585.5" cy="185" r="2.5" fill="black"/>
+<circle cx="610.5" cy="185" r="2.5" fill="black"/>
+<circle cx="635.5" cy="185" r="2.5" fill="black"/>
+<circle cx="660.5" cy="185" r="2.5" fill="black"/>
+<circle cx="685" cy="185" r="2" fill="black"/>
+<circle cx="709" cy="185" r="2" fill="black"/>
+<circle cx="733" cy="185" r="2" fill="black"/>
+<circle cx="757" cy="185" r="2" fill="black"/>
+<circle cx="780.5" cy="185" r="1.5" fill="black"/>
+<circle cx="803.5" cy="185" r="1.5" fill="black"/>
+<circle cx="826.5" cy="185" r="1.5" fill="black"/>
+<circle cx="849.5" cy="185" r="1.5" fill="black"/>
+<circle cx="872.5" cy="185" r="1.5" fill="black"/>
+<circle cx="895" cy="185" r="1" fill="black"/>
+<circle cx="917" cy="185" r="1" fill="black"/>
+<circle cx="939" cy="185" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 210)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 210)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 210)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 209.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 209.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 209.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 209.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 209.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 209)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 209)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 209)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 209)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 208.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 208.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 208.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 208.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 208.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 208)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 208)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 208)" fill="black"/>
+<circle cx="483" cy="211" r="3" fill="black"/>
+<circle cx="509" cy="211" r="3" fill="black"/>
+<circle cx="535" cy="211" r="3" fill="black"/>
+<circle cx="560.5" cy="211" r="2.5" fill="black"/>
+<circle cx="585.5" cy="211" r="2.5" fill="black"/>
+<circle cx="610.5" cy="211" r="2.5" fill="black"/>
+<circle cx="635.5" cy="211" r="2.5" fill="black"/>
+<circle cx="660.5" cy="211" r="2.5" fill="black"/>
+<circle cx="685" cy="211" r="2" fill="black"/>
+<circle cx="709" cy="211" r="2" fill="black"/>
+<circle cx="733" cy="211" r="2" fill="black"/>
+<circle cx="757" cy="211" r="2" fill="black"/>
+<circle cx="780.5" cy="211" r="1.5" fill="black"/>
+<circle cx="803.5" cy="211" r="1.5" fill="black"/>
+<circle cx="826.5" cy="211" r="1.5" fill="black"/>
+<circle cx="849.5" cy="211" r="1.5" fill="black"/>
+<circle cx="872.5" cy="211" r="1.5" fill="black"/>
+<circle cx="895" cy="211" r="1" fill="black"/>
+<circle cx="917" cy="211" r="1" fill="black"/>
+<circle cx="939" cy="211" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 236)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 236)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 236)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 235.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 235.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 235.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 235.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 235.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 235)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 235)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 235)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 235)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 234.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 234.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 234.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 234.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 234.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 234)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 234)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 234)" fill="black"/>
+<circle cx="483" cy="237" r="3" fill="black"/>
+<circle cx="509" cy="237" r="3" fill="black"/>
+<circle cx="535" cy="237" r="3" fill="black"/>
+<circle cx="560.5" cy="237" r="2.5" fill="black"/>
+<circle cx="585.5" cy="237" r="2.5" fill="black"/>
+<circle cx="610.5" cy="237" r="2.5" fill="black"/>
+<circle cx="635.5" cy="237" r="2.5" fill="black"/>
+<circle cx="660.5" cy="237" r="2.5" fill="black"/>
+<circle cx="685" cy="237" r="2" fill="black"/>
+<circle cx="709" cy="237" r="2" fill="black"/>
+<circle cx="733" cy="237" r="2" fill="black"/>
+<circle cx="757" cy="237" r="2" fill="black"/>
+<circle cx="780.5" cy="237" r="1.5" fill="black"/>
+<circle cx="803.5" cy="237" r="1.5" fill="black"/>
+<circle cx="826.5" cy="237" r="1.5" fill="black"/>
+<circle cx="849.5" cy="237" r="1.5" fill="black"/>
+<circle cx="872.5" cy="237" r="1.5" fill="black"/>
+<circle cx="895" cy="237" r="1" fill="black"/>
+<circle cx="917" cy="237" r="1" fill="black"/>
+<circle cx="939" cy="237" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 262)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 262)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 262)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 261.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 261.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 261.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 261.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 261.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 261)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 261)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 261)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 261)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 260.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 260.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 260.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 260.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 260.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 260)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 260)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 260)" fill="black"/>
+<circle cx="483" cy="263" r="3" fill="black"/>
+<circle cx="509" cy="263" r="3" fill="black"/>
+<circle cx="535" cy="263" r="3" fill="black"/>
+<circle cx="560.5" cy="263" r="2.5" fill="black"/>
+<circle cx="585.5" cy="263" r="2.5" fill="black"/>
+<circle cx="610.5" cy="263" r="2.5" fill="black"/>
+<circle cx="635.5" cy="263" r="2.5" fill="black"/>
+<circle cx="660.5" cy="263" r="2.5" fill="black"/>
+<circle cx="685" cy="263" r="2" fill="black"/>
+<circle cx="709" cy="263" r="2" fill="black"/>
+<circle cx="733" cy="263" r="2" fill="black"/>
+<circle cx="757" cy="263" r="2" fill="black"/>
+<circle cx="780.5" cy="263" r="1.5" fill="black"/>
+<circle cx="803.5" cy="263" r="1.5" fill="black"/>
+<circle cx="826.5" cy="263" r="1.5" fill="black"/>
+<circle cx="849.5" cy="263" r="1.5" fill="black"/>
+<circle cx="872.5" cy="263" r="1.5" fill="black"/>
+<circle cx="895" cy="263" r="1" fill="black"/>
+<circle cx="917" cy="263" r="1" fill="black"/>
+<circle cx="939" cy="263" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 288)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 288)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 288)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 287.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 287.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 287.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 287.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 287.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 287)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 287)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 287)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 287)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 286.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 286.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 286.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 286.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 286.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 286)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 286)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 286)" fill="black"/>
+<circle cx="483" cy="289" r="3" fill="black"/>
+<circle cx="509" cy="289" r="3" fill="black"/>
+<circle cx="535" cy="289" r="3" fill="black"/>
+<circle cx="560.5" cy="289" r="2.5" fill="black"/>
+<circle cx="585.5" cy="289" r="2.5" fill="black"/>
+<circle cx="610.5" cy="289" r="2.5" fill="black"/>
+<circle cx="635.5" cy="289" r="2.5" fill="black"/>
+<circle cx="660.5" cy="289" r="2.5" fill="black"/>
+<circle cx="685" cy="289" r="2" fill="black"/>
+<circle cx="709" cy="289" r="2" fill="black"/>
+<circle cx="733" cy="289" r="2" fill="black"/>
+<circle cx="757" cy="289" r="2" fill="black"/>
+<circle cx="780.5" cy="289" r="1.5" fill="black"/>
+<circle cx="803.5" cy="289" r="1.5" fill="black"/>
+<circle cx="826.5" cy="289" r="1.5" fill="black"/>
+<circle cx="849.5" cy="289" r="1.5" fill="black"/>
+<circle cx="872.5" cy="289" r="1.5" fill="black"/>
+<circle cx="895" cy="289" r="1" fill="black"/>
+<circle cx="917" cy="289" r="1" fill="black"/>
+<circle cx="939" cy="289" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 314)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 314)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 314)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 313.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 313.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 313.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 313.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 313.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 313)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 313)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 313)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 313)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 312.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 312.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 312.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 312.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 312.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 312)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 312)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 312)" fill="black"/>
+<circle cx="483" cy="315" r="3" fill="black"/>
+<circle cx="509" cy="315" r="3" fill="black"/>
+<circle cx="535" cy="315" r="3" fill="black"/>
+<circle cx="560.5" cy="315" r="2.5" fill="black"/>
+<circle cx="585.5" cy="315" r="2.5" fill="black"/>
+<circle cx="610.5" cy="315" r="2.5" fill="black"/>
+<circle cx="635.5" cy="315" r="2.5" fill="black"/>
+<circle cx="660.5" cy="315" r="2.5" fill="black"/>
+<circle cx="685" cy="315" r="2" fill="black"/>
+<circle cx="709" cy="315" r="2" fill="black"/>
+<circle cx="733" cy="315" r="2" fill="black"/>
+<circle cx="757" cy="315" r="2" fill="black"/>
+<circle cx="780.5" cy="315" r="1.5" fill="black"/>
+<circle cx="803.5" cy="315" r="1.5" fill="black"/>
+<circle cx="826.5" cy="315" r="1.5" fill="black"/>
+<circle cx="849.5" cy="315" r="1.5" fill="black"/>
+<circle cx="872.5" cy="315" r="1.5" fill="black"/>
+<circle cx="895" cy="315" r="1" fill="black"/>
+<circle cx="917" cy="315" r="1" fill="black"/>
+<circle cx="939" cy="315" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 340)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 340)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 340)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 339.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 339.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 339.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 339.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 339.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 339)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 339)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 339)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 339)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 338.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 338.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 338.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 338.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 338.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 338)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 338)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 338)" fill="black"/>
+<circle cx="483" cy="341" r="3" fill="black"/>
+<circle cx="509" cy="341" r="3" fill="black"/>
+<circle cx="535" cy="341" r="3" fill="black"/>
+<circle cx="560.5" cy="341" r="2.5" fill="black"/>
+<circle cx="585.5" cy="341" r="2.5" fill="black"/>
+<circle cx="610.5" cy="341" r="2.5" fill="black"/>
+<circle cx="635.5" cy="341" r="2.5" fill="black"/>
+<circle cx="660.5" cy="341" r="2.5" fill="black"/>
+<circle cx="685" cy="341" r="2" fill="black"/>
+<circle cx="709" cy="341" r="2" fill="black"/>
+<circle cx="733" cy="341" r="2" fill="black"/>
+<circle cx="757" cy="341" r="2" fill="black"/>
+<circle cx="780.5" cy="341" r="1.5" fill="black"/>
+<circle cx="803.5" cy="341" r="1.5" fill="black"/>
+<circle cx="826.5" cy="341" r="1.5" fill="black"/>
+<circle cx="849.5" cy="341" r="1.5" fill="black"/>
+<circle cx="872.5" cy="341" r="1.5" fill="black"/>
+<circle cx="895" cy="341" r="1" fill="black"/>
+<circle cx="917" cy="341" r="1" fill="black"/>
+<circle cx="939" cy="341" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 366)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 366)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 366)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 365.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 365.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 365.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 365.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 365.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 365)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 365)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 365)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 365)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 364.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 364.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 364.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 364.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 364.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 364)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 364)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 364)" fill="black"/>
+<circle cx="483" cy="367" r="3" fill="black"/>
+<circle cx="509" cy="367" r="3" fill="black"/>
+<circle cx="535" cy="367" r="3" fill="black"/>
+<circle cx="560.5" cy="367" r="2.5" fill="black"/>
+<circle cx="585.5" cy="367" r="2.5" fill="black"/>
+<circle cx="610.5" cy="367" r="2.5" fill="black"/>
+<circle cx="635.5" cy="367" r="2.5" fill="black"/>
+<circle cx="660.5" cy="367" r="2.5" fill="black"/>
+<circle cx="685" cy="367" r="2" fill="black"/>
+<circle cx="709" cy="367" r="2" fill="black"/>
+<circle cx="733" cy="367" r="2" fill="black"/>
+<circle cx="757" cy="367" r="2" fill="black"/>
+<circle cx="780.5" cy="367" r="1.5" fill="black"/>
+<circle cx="803.5" cy="367" r="1.5" fill="black"/>
+<circle cx="826.5" cy="367" r="1.5" fill="black"/>
+<circle cx="849.5" cy="367" r="1.5" fill="black"/>
+<circle cx="872.5" cy="367" r="1.5" fill="black"/>
+<circle cx="895" cy="367" r="1" fill="black"/>
+<circle cx="917" cy="367" r="1" fill="black"/>
+<circle cx="939" cy="367" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 392)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 392)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 392)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 391.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 391.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 391.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 391.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 391.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 391)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 391)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 391)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 391)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 390.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 390.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 390.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 390.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 390.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 390)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 390)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 390)" fill="black"/>
+<circle cx="483" cy="393" r="3" fill="black"/>
+<circle cx="509" cy="393" r="3" fill="black"/>
+<circle cx="535" cy="393" r="3" fill="black"/>
+<circle cx="560.5" cy="393" r="2.5" fill="black"/>
+<circle cx="585.5" cy="393" r="2.5" fill="black"/>
+<circle cx="610.5" cy="393" r="2.5" fill="black"/>
+<circle cx="635.5" cy="393" r="2.5" fill="black"/>
+<circle cx="660.5" cy="393" r="2.5" fill="black"/>
+<circle cx="685" cy="393" r="2" fill="black"/>
+<circle cx="709" cy="393" r="2" fill="black"/>
+<circle cx="733" cy="393" r="2" fill="black"/>
+<circle cx="757" cy="393" r="2" fill="black"/>
+<circle cx="780.5" cy="393" r="1.5" fill="black"/>
+<circle cx="803.5" cy="393" r="1.5" fill="black"/>
+<circle cx="826.5" cy="393" r="1.5" fill="black"/>
+<circle cx="849.5" cy="393" r="1.5" fill="black"/>
+<circle cx="872.5" cy="393" r="1.5" fill="black"/>
+<circle cx="895" cy="393" r="1" fill="black"/>
+<circle cx="917" cy="393" r="1" fill="black"/>
+<circle cx="939" cy="393" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 418)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 418)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 418)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 417.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 417.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 417.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 417.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 417.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 417)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 417)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 417)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 417)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 416.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 416.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 416.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 416.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 416.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 416)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 416)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 416)" fill="black"/>
+<circle cx="483" cy="419" r="3" fill="black"/>
+<circle cx="509" cy="419" r="3" fill="black"/>
+<circle cx="535" cy="419" r="3" fill="black"/>
+<circle cx="560.5" cy="419" r="2.5" fill="black"/>
+<circle cx="585.5" cy="419" r="2.5" fill="black"/>
+<circle cx="610.5" cy="419" r="2.5" fill="black"/>
+<circle cx="635.5" cy="419" r="2.5" fill="black"/>
+<circle cx="660.5" cy="419" r="2.5" fill="black"/>
+<circle cx="685" cy="419" r="2" fill="black"/>
+<circle cx="709" cy="419" r="2" fill="black"/>
+<circle cx="733" cy="419" r="2" fill="black"/>
+<circle cx="757" cy="419" r="2" fill="black"/>
+<circle cx="780.5" cy="419" r="1.5" fill="black"/>
+<circle cx="803.5" cy="419" r="1.5" fill="black"/>
+<circle cx="826.5" cy="419" r="1.5" fill="black"/>
+<circle cx="849.5" cy="419" r="1.5" fill="black"/>
+<circle cx="872.5" cy="419" r="1.5" fill="black"/>
+<circle cx="895" cy="419" r="1" fill="black"/>
+<circle cx="917" cy="419" r="1" fill="black"/>
+<circle cx="939" cy="419" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 444)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 444)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 444)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 443.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 443.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 443.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 443.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 443.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 443)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 443)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 443)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 443)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 442.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 442.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 442.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 442.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 442.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 442)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 442)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 442)" fill="black"/>
+<circle cx="483" cy="445" r="3" fill="black"/>
+<circle cx="509" cy="445" r="3" fill="black"/>
+<circle cx="535" cy="445" r="3" fill="black"/>
+<circle cx="560.5" cy="445" r="2.5" fill="black"/>
+<circle cx="585.5" cy="445" r="2.5" fill="black"/>
+<circle cx="610.5" cy="445" r="2.5" fill="black"/>
+<circle cx="635.5" cy="445" r="2.5" fill="black"/>
+<circle cx="660.5" cy="445" r="2.5" fill="black"/>
+<circle cx="685" cy="445" r="2" fill="black"/>
+<circle cx="709" cy="445" r="2" fill="black"/>
+<circle cx="733" cy="445" r="2" fill="black"/>
+<circle cx="757" cy="445" r="2" fill="black"/>
+<circle cx="780.5" cy="445" r="1.5" fill="black"/>
+<circle cx="803.5" cy="445" r="1.5" fill="black"/>
+<circle cx="826.5" cy="445" r="1.5" fill="black"/>
+<circle cx="849.5" cy="445" r="1.5" fill="black"/>
+<circle cx="872.5" cy="445" r="1.5" fill="black"/>
+<circle cx="895" cy="445" r="1" fill="black"/>
+<circle cx="917" cy="445" r="1" fill="black"/>
+<circle cx="939" cy="445" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 470)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 470)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 470)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 469.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 469.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 469.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 469.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 469.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 469)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 469)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 469)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 469)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 468.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 468.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 468.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 468.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 468.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 468)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 468)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 468)" fill="black"/>
+<circle cx="483" cy="471" r="3" fill="black"/>
+<circle cx="509" cy="471" r="3" fill="black"/>
+<circle cx="535" cy="471" r="3" fill="black"/>
+<circle cx="560.5" cy="471" r="2.5" fill="black"/>
+<circle cx="585.5" cy="471" r="2.5" fill="black"/>
+<circle cx="610.5" cy="471" r="2.5" fill="black"/>
+<circle cx="635.5" cy="471" r="2.5" fill="black"/>
+<circle cx="660.5" cy="471" r="2.5" fill="black"/>
+<circle cx="685" cy="471" r="2" fill="black"/>
+<circle cx="709" cy="471" r="2" fill="black"/>
+<circle cx="733" cy="471" r="2" fill="black"/>
+<circle cx="757" cy="471" r="2" fill="black"/>
+<circle cx="780.5" cy="471" r="1.5" fill="black"/>
+<circle cx="803.5" cy="471" r="1.5" fill="black"/>
+<circle cx="826.5" cy="471" r="1.5" fill="black"/>
+<circle cx="849.5" cy="471" r="1.5" fill="black"/>
+<circle cx="872.5" cy="471" r="1.5" fill="black"/>
+<circle cx="895" cy="471" r="1" fill="black"/>
+<circle cx="917" cy="471" r="1" fill="black"/>
+<circle cx="939" cy="471" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 496)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 496)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 496)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 495.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 495.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 495.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 495.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 495.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 495)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 495)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 495)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 495)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 494.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 494.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 494.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 494.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 494.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 494)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 494)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 494)" fill="black"/>
+<circle cx="483" cy="497" r="3" fill="black"/>
+<circle cx="509" cy="497" r="3" fill="black"/>
+<circle cx="535" cy="497" r="3" fill="black"/>
+<circle cx="560.5" cy="497" r="2.5" fill="black"/>
+<circle cx="585.5" cy="497" r="2.5" fill="black"/>
+<circle cx="610.5" cy="497" r="2.5" fill="black"/>
+<circle cx="635.5" cy="497" r="2.5" fill="black"/>
+<circle cx="660.5" cy="497" r="2.5" fill="black"/>
+<circle cx="685" cy="497" r="2" fill="black"/>
+<circle cx="709" cy="497" r="2" fill="black"/>
+<circle cx="733" cy="497" r="2" fill="black"/>
+<circle cx="757" cy="497" r="2" fill="black"/>
+<circle cx="780.5" cy="497" r="1.5" fill="black"/>
+<circle cx="803.5" cy="497" r="1.5" fill="black"/>
+<circle cx="826.5" cy="497" r="1.5" fill="black"/>
+<circle cx="849.5" cy="497" r="1.5" fill="black"/>
+<circle cx="872.5" cy="497" r="1.5" fill="black"/>
+<circle cx="895" cy="497" r="1" fill="black"/>
+<circle cx="917" cy="497" r="1" fill="black"/>
+<circle cx="939" cy="497" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 522)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 522)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 522)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 521.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 521.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 521.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 521.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 521.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 521)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 521)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 521)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 521)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 520.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 520.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 520.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 520.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 520.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 520)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 520)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 520)" fill="black"/>
+<circle cx="483" cy="523" r="3" fill="black"/>
+<circle cx="509" cy="523" r="3" fill="black"/>
+<circle cx="535" cy="523" r="3" fill="black"/>
+<circle cx="560.5" cy="523" r="2.5" fill="black"/>
+<circle cx="585.5" cy="523" r="2.5" fill="black"/>
+<circle cx="610.5" cy="523" r="2.5" fill="black"/>
+<circle cx="635.5" cy="523" r="2.5" fill="black"/>
+<circle cx="660.5" cy="523" r="2.5" fill="black"/>
+<circle cx="685" cy="523" r="2" fill="black"/>
+<circle cx="709" cy="523" r="2" fill="black"/>
+<circle cx="733" cy="523" r="2" fill="black"/>
+<circle cx="757" cy="523" r="2" fill="black"/>
+<circle cx="780.5" cy="523" r="1.5" fill="black"/>
+<circle cx="803.5" cy="523" r="1.5" fill="black"/>
+<circle cx="826.5" cy="523" r="1.5" fill="black"/>
+<circle cx="849.5" cy="523" r="1.5" fill="black"/>
+<circle cx="872.5" cy="523" r="1.5" fill="black"/>
+<circle cx="895" cy="523" r="1" fill="black"/>
+<circle cx="917" cy="523" r="1" fill="black"/>
+<circle cx="939" cy="523" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 548)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 548)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 548)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 547.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 547.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 547.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 547.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 547.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 547)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 547)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 547)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 547)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 546.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 546.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 546.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 546.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 546.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 546)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 546)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 546)" fill="black"/>
+<circle cx="483" cy="549" r="3" fill="black"/>
+<circle cx="509" cy="549" r="3" fill="black"/>
+<circle cx="535" cy="549" r="3" fill="black"/>
+<circle cx="560.5" cy="549" r="2.5" fill="black"/>
+<circle cx="585.5" cy="549" r="2.5" fill="black"/>
+<circle cx="610.5" cy="549" r="2.5" fill="black"/>
+<circle cx="635.5" cy="549" r="2.5" fill="black"/>
+<circle cx="660.5" cy="549" r="2.5" fill="black"/>
+<circle cx="685" cy="549" r="2" fill="black"/>
+<circle cx="709" cy="549" r="2" fill="black"/>
+<circle cx="733" cy="549" r="2" fill="black"/>
+<circle cx="757" cy="549" r="2" fill="black"/>
+<circle cx="780.5" cy="549" r="1.5" fill="black"/>
+<circle cx="803.5" cy="549" r="1.5" fill="black"/>
+<circle cx="826.5" cy="549" r="1.5" fill="black"/>
+<circle cx="849.5" cy="549" r="1.5" fill="black"/>
+<circle cx="872.5" cy="549" r="1.5" fill="black"/>
+<circle cx="895" cy="549" r="1" fill="black"/>
+<circle cx="917" cy="549" r="1" fill="black"/>
+<circle cx="939" cy="549" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 574)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 574)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 574)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 573.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 573.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 573.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 573.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 573.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 573)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 573)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 573)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 573)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 572.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 572.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 572.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 572.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 572.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 572)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 572)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 572)" fill="black"/>
+<circle cx="483" cy="575" r="3" fill="black"/>
+<circle cx="509" cy="575" r="3" fill="black"/>
+<circle cx="535" cy="575" r="3" fill="black"/>
+<circle cx="560.5" cy="575" r="2.5" fill="black"/>
+<circle cx="585.5" cy="575" r="2.5" fill="black"/>
+<circle cx="610.5" cy="575" r="2.5" fill="black"/>
+<circle cx="635.5" cy="575" r="2.5" fill="black"/>
+<circle cx="660.5" cy="575" r="2.5" fill="black"/>
+<circle cx="685" cy="575" r="2" fill="black"/>
+<circle cx="709" cy="575" r="2" fill="black"/>
+<circle cx="733" cy="575" r="2" fill="black"/>
+<circle cx="757" cy="575" r="2" fill="black"/>
+<circle cx="780.5" cy="575" r="1.5" fill="black"/>
+<circle cx="803.5" cy="575" r="1.5" fill="black"/>
+<circle cx="826.5" cy="575" r="1.5" fill="black"/>
+<circle cx="849.5" cy="575" r="1.5" fill="black"/>
+<circle cx="872.5" cy="575" r="1.5" fill="black"/>
+<circle cx="895" cy="575" r="1" fill="black"/>
+<circle cx="917" cy="575" r="1" fill="black"/>
+<circle cx="939" cy="575" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 600)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 600)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 600)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 599.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 599.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 599.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 599.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 599.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 599)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 599)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 599)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 599)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 598.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 598.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 598.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 598.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 598.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 598)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 598)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 598)" fill="black"/>
+<circle cx="483" cy="601" r="3" fill="black"/>
+<circle cx="509" cy="601" r="3" fill="black"/>
+<circle cx="535" cy="601" r="3" fill="black"/>
+<circle cx="560.5" cy="601" r="2.5" fill="black"/>
+<circle cx="585.5" cy="601" r="2.5" fill="black"/>
+<circle cx="610.5" cy="601" r="2.5" fill="black"/>
+<circle cx="635.5" cy="601" r="2.5" fill="black"/>
+<circle cx="660.5" cy="601" r="2.5" fill="black"/>
+<circle cx="685" cy="601" r="2" fill="black"/>
+<circle cx="709" cy="601" r="2" fill="black"/>
+<circle cx="733" cy="601" r="2" fill="black"/>
+<circle cx="757" cy="601" r="2" fill="black"/>
+<circle cx="780.5" cy="601" r="1.5" fill="black"/>
+<circle cx="803.5" cy="601" r="1.5" fill="black"/>
+<circle cx="826.5" cy="601" r="1.5" fill="black"/>
+<circle cx="849.5" cy="601" r="1.5" fill="black"/>
+<circle cx="872.5" cy="601" r="1.5" fill="black"/>
+<circle cx="895" cy="601" r="1" fill="black"/>
+<circle cx="917" cy="601" r="1" fill="black"/>
+<circle cx="939" cy="601" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 626)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 626)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 626)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 625.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 625.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 625.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 625.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 625.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 625)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 625)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 625)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 625)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 624.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 624.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 624.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 624.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 624.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 624)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 624)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 624)" fill="black"/>
+<circle cx="483" cy="627" r="3" fill="black"/>
+<circle cx="509" cy="627" r="3" fill="black"/>
+<circle cx="535" cy="627" r="3" fill="black"/>
+<circle cx="560.5" cy="627" r="2.5" fill="black"/>
+<circle cx="585.5" cy="627" r="2.5" fill="black"/>
+<circle cx="610.5" cy="627" r="2.5" fill="black"/>
+<circle cx="635.5" cy="627" r="2.5" fill="black"/>
+<circle cx="660.5" cy="627" r="2.5" fill="black"/>
+<circle cx="685" cy="627" r="2" fill="black"/>
+<circle cx="709" cy="627" r="2" fill="black"/>
+<circle cx="733" cy="627" r="2" fill="black"/>
+<circle cx="757" cy="627" r="2" fill="black"/>
+<circle cx="780.5" cy="627" r="1.5" fill="black"/>
+<circle cx="803.5" cy="627" r="1.5" fill="black"/>
+<circle cx="826.5" cy="627" r="1.5" fill="black"/>
+<circle cx="849.5" cy="627" r="1.5" fill="black"/>
+<circle cx="872.5" cy="627" r="1.5" fill="black"/>
+<circle cx="895" cy="627" r="1" fill="black"/>
+<circle cx="917" cy="627" r="1" fill="black"/>
+<circle cx="939" cy="627" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 652)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 652)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 652)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 651.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 651.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 651.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 651.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 651.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 651)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 651)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 651)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 651)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 650.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 650.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 650.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 650.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 650.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 650)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 650)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 650)" fill="black"/>
+<circle cx="483" cy="653" r="3" fill="black"/>
+<circle cx="509" cy="653" r="3" fill="black"/>
+<circle cx="535" cy="653" r="3" fill="black"/>
+<circle cx="560.5" cy="653" r="2.5" fill="black"/>
+<circle cx="585.5" cy="653" r="2.5" fill="black"/>
+<circle cx="610.5" cy="653" r="2.5" fill="black"/>
+<circle cx="635.5" cy="653" r="2.5" fill="black"/>
+<circle cx="660.5" cy="653" r="2.5" fill="black"/>
+<circle cx="685" cy="653" r="2" fill="black"/>
+<circle cx="709" cy="653" r="2" fill="black"/>
+<circle cx="733" cy="653" r="2" fill="black"/>
+<circle cx="757" cy="653" r="2" fill="black"/>
+<circle cx="780.5" cy="653" r="1.5" fill="black"/>
+<circle cx="803.5" cy="653" r="1.5" fill="black"/>
+<circle cx="826.5" cy="653" r="1.5" fill="black"/>
+<circle cx="849.5" cy="653" r="1.5" fill="black"/>
+<circle cx="872.5" cy="653" r="1.5" fill="black"/>
+<circle cx="895" cy="653" r="1" fill="black"/>
+<circle cx="917" cy="653" r="1" fill="black"/>
+<circle cx="939" cy="653" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 678)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 678)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 678)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 677.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 677.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 677.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 677.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 677.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 677)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 677)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 677)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 677)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 676.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 676.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 676.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 676.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 676.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 676)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 676)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 676)" fill="black"/>
+<circle cx="483" cy="679" r="3" fill="black"/>
+<circle cx="509" cy="679" r="3" fill="black"/>
+<circle cx="535" cy="679" r="3" fill="black"/>
+<circle cx="560.5" cy="679" r="2.5" fill="black"/>
+<circle cx="585.5" cy="679" r="2.5" fill="black"/>
+<circle cx="610.5" cy="679" r="2.5" fill="black"/>
+<circle cx="635.5" cy="679" r="2.5" fill="black"/>
+<circle cx="660.5" cy="679" r="2.5" fill="black"/>
+<circle cx="685" cy="679" r="2" fill="black"/>
+<circle cx="709" cy="679" r="2" fill="black"/>
+<circle cx="733" cy="679" r="2" fill="black"/>
+<circle cx="757" cy="679" r="2" fill="black"/>
+<circle cx="780.5" cy="679" r="1.5" fill="black"/>
+<circle cx="803.5" cy="679" r="1.5" fill="black"/>
+<circle cx="826.5" cy="679" r="1.5" fill="black"/>
+<circle cx="849.5" cy="679" r="1.5" fill="black"/>
+<circle cx="872.5" cy="679" r="1.5" fill="black"/>
+<circle cx="895" cy="679" r="1" fill="black"/>
+<circle cx="917" cy="679" r="1" fill="black"/>
+<circle cx="939" cy="679" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 704)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 704)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 704)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 703.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 703.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 703.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 703.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 703.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 703)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 703)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 703)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 703)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 702.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 702.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 702.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 702.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 702.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 702)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 702)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 702)" fill="black"/>
+<circle cx="483" cy="705" r="3" fill="black"/>
+<circle cx="509" cy="705" r="3" fill="black"/>
+<circle cx="535" cy="705" r="3" fill="black"/>
+<circle cx="560.5" cy="705" r="2.5" fill="black"/>
+<circle cx="585.5" cy="705" r="2.5" fill="black"/>
+<circle cx="610.5" cy="705" r="2.5" fill="black"/>
+<circle cx="635.5" cy="705" r="2.5" fill="black"/>
+<circle cx="660.5" cy="705" r="2.5" fill="black"/>
+<circle cx="685" cy="705" r="2" fill="black"/>
+<circle cx="709" cy="705" r="2" fill="black"/>
+<circle cx="733" cy="705" r="2" fill="black"/>
+<circle cx="757" cy="705" r="2" fill="black"/>
+<circle cx="780.5" cy="705" r="1.5" fill="black"/>
+<circle cx="803.5" cy="705" r="1.5" fill="black"/>
+<circle cx="826.5" cy="705" r="1.5" fill="black"/>
+<circle cx="849.5" cy="705" r="1.5" fill="black"/>
+<circle cx="872.5" cy="705" r="1.5" fill="black"/>
+<circle cx="895" cy="705" r="1" fill="black"/>
+<circle cx="917" cy="705" r="1" fill="black"/>
+<circle cx="939" cy="705" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 730)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 730)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 730)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 729.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 729.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 729.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 729.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 729.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 729)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 729)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 729)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 729)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 728.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 728.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 728.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 728.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 728.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 728)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 728)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 728)" fill="black"/>
+<circle cx="483" cy="731" r="3" fill="black"/>
+<circle cx="509" cy="731" r="3" fill="black"/>
+<circle cx="535" cy="731" r="3" fill="black"/>
+<circle cx="560.5" cy="731" r="2.5" fill="black"/>
+<circle cx="585.5" cy="731" r="2.5" fill="black"/>
+<circle cx="610.5" cy="731" r="2.5" fill="black"/>
+<circle cx="635.5" cy="731" r="2.5" fill="black"/>
+<circle cx="660.5" cy="731" r="2.5" fill="black"/>
+<circle cx="685" cy="731" r="2" fill="black"/>
+<circle cx="709" cy="731" r="2" fill="black"/>
+<circle cx="733" cy="731" r="2" fill="black"/>
+<circle cx="757" cy="731" r="2" fill="black"/>
+<circle cx="780.5" cy="731" r="1.5" fill="black"/>
+<circle cx="803.5" cy="731" r="1.5" fill="black"/>
+<circle cx="826.5" cy="731" r="1.5" fill="black"/>
+<circle cx="849.5" cy="731" r="1.5" fill="black"/>
+<circle cx="872.5" cy="731" r="1.5" fill="black"/>
+<circle cx="895" cy="731" r="1" fill="black"/>
+<circle cx="917" cy="731" r="1" fill="black"/>
+<circle cx="939" cy="731" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 756)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 756)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 756)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 755.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 755.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 755.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 755.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 755.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 755)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 755)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 755)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 755)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 754.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 754.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 754.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 754.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 754.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 754)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 754)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 754)" fill="black"/>
+<circle cx="483" cy="757" r="3" fill="black"/>
+<circle cx="509" cy="757" r="3" fill="black"/>
+<circle cx="535" cy="757" r="3" fill="black"/>
+<circle cx="560.5" cy="757" r="2.5" fill="black"/>
+<circle cx="585.5" cy="757" r="2.5" fill="black"/>
+<circle cx="610.5" cy="757" r="2.5" fill="black"/>
+<circle cx="635.5" cy="757" r="2.5" fill="black"/>
+<circle cx="660.5" cy="757" r="2.5" fill="black"/>
+<circle cx="685" cy="757" r="2" fill="black"/>
+<circle cx="709" cy="757" r="2" fill="black"/>
+<circle cx="733" cy="757" r="2" fill="black"/>
+<circle cx="757" cy="757" r="2" fill="black"/>
+<circle cx="780.5" cy="757" r="1.5" fill="black"/>
+<circle cx="803.5" cy="757" r="1.5" fill="black"/>
+<circle cx="826.5" cy="757" r="1.5" fill="black"/>
+<circle cx="849.5" cy="757" r="1.5" fill="black"/>
+<circle cx="872.5" cy="757" r="1.5" fill="black"/>
+<circle cx="895" cy="757" r="1" fill="black"/>
+<circle cx="917" cy="757" r="1" fill="black"/>
+<circle cx="939" cy="757" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 782)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 782)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 782)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 781.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 781.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 781.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 781.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 781.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 781)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 781)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 781)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 781)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 780.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 780.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 780.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 780.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 780.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 780)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 780)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 780)" fill="black"/>
+<circle cx="483" cy="783" r="3" fill="black"/>
+<circle cx="509" cy="783" r="3" fill="black"/>
+<circle cx="535" cy="783" r="3" fill="black"/>
+<circle cx="560.5" cy="783" r="2.5" fill="black"/>
+<circle cx="585.5" cy="783" r="2.5" fill="black"/>
+<circle cx="610.5" cy="783" r="2.5" fill="black"/>
+<circle cx="635.5" cy="783" r="2.5" fill="black"/>
+<circle cx="660.5" cy="783" r="2.5" fill="black"/>
+<circle cx="685" cy="783" r="2" fill="black"/>
+<circle cx="709" cy="783" r="2" fill="black"/>
+<circle cx="733" cy="783" r="2" fill="black"/>
+<circle cx="757" cy="783" r="2" fill="black"/>
+<circle cx="780.5" cy="783" r="1.5" fill="black"/>
+<circle cx="803.5" cy="783" r="1.5" fill="black"/>
+<circle cx="826.5" cy="783" r="1.5" fill="black"/>
+<circle cx="849.5" cy="783" r="1.5" fill="black"/>
+<circle cx="872.5" cy="783" r="1.5" fill="black"/>
+<circle cx="895" cy="783" r="1" fill="black"/>
+<circle cx="917" cy="783" r="1" fill="black"/>
+<circle cx="939" cy="783" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 808)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 808)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 808)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 807.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 807.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 807.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 807.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 807.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 807)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 807)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 807)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 807)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 806.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 806.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 806.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 806.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 806.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 806)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 806)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 806)" fill="black"/>
+<circle cx="483" cy="809" r="3" fill="black"/>
+<circle cx="509" cy="809" r="3" fill="black"/>
+<circle cx="535" cy="809" r="3" fill="black"/>
+<circle cx="560.5" cy="809" r="2.5" fill="black"/>
+<circle cx="585.5" cy="809" r="2.5" fill="black"/>
+<circle cx="610.5" cy="809" r="2.5" fill="black"/>
+<circle cx="635.5" cy="809" r="2.5" fill="black"/>
+<circle cx="660.5" cy="809" r="2.5" fill="black"/>
+<circle cx="685" cy="809" r="2" fill="black"/>
+<circle cx="709" cy="809" r="2" fill="black"/>
+<circle cx="733" cy="809" r="2" fill="black"/>
+<circle cx="757" cy="809" r="2" fill="black"/>
+<circle cx="780.5" cy="809" r="1.5" fill="black"/>
+<circle cx="803.5" cy="809" r="1.5" fill="black"/>
+<circle cx="826.5" cy="809" r="1.5" fill="black"/>
+<circle cx="849.5" cy="809" r="1.5" fill="black"/>
+<circle cx="872.5" cy="809" r="1.5" fill="black"/>
+<circle cx="895" cy="809" r="1" fill="black"/>
+<circle cx="917" cy="809" r="1" fill="black"/>
+<circle cx="939" cy="809" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 834)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 834)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 834)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 833.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 833.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 833.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 833.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 833.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 833)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 833)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 833)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 833)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 832.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 832.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 832.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 832.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 832.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 832)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 832)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 832)" fill="black"/>
+<circle cx="483" cy="835" r="3" fill="black"/>
+<circle cx="509" cy="835" r="3" fill="black"/>
+<circle cx="535" cy="835" r="3" fill="black"/>
+<circle cx="560.5" cy="835" r="2.5" fill="black"/>
+<circle cx="585.5" cy="835" r="2.5" fill="black"/>
+<circle cx="610.5" cy="835" r="2.5" fill="black"/>
+<circle cx="635.5" cy="835" r="2.5" fill="black"/>
+<circle cx="660.5" cy="835" r="2.5" fill="black"/>
+<circle cx="685" cy="835" r="2" fill="black"/>
+<circle cx="709" cy="835" r="2" fill="black"/>
+<circle cx="733" cy="835" r="2" fill="black"/>
+<circle cx="757" cy="835" r="2" fill="black"/>
+<circle cx="780.5" cy="835" r="1.5" fill="black"/>
+<circle cx="803.5" cy="835" r="1.5" fill="black"/>
+<circle cx="826.5" cy="835" r="1.5" fill="black"/>
+<circle cx="849.5" cy="835" r="1.5" fill="black"/>
+<circle cx="872.5" cy="835" r="1.5" fill="black"/>
+<circle cx="895" cy="835" r="1" fill="black"/>
+<circle cx="917" cy="835" r="1" fill="black"/>
+<circle cx="939" cy="835" r="1" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 2 860)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 24 860)" fill="black"/>
+<circle cx="1" cy="1" r="1" transform="matrix(-1 0 0 1 46 860)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 69 859.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 92 859.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 115 859.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 138 859.5)" fill="black"/>
+<circle cx="1.5" cy="1.5" r="1.5" transform="matrix(-1 0 0 1 161 859.5)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 185 859)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 209 859)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 233 859)" fill="black"/>
+<circle cx="2" cy="2" r="2" transform="matrix(-1 0 0 1 257 859)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 282 858.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 307 858.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 332 858.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 357 858.5)" fill="black"/>
+<circle cx="2.5" cy="2.5" r="2.5" transform="matrix(-1 0 0 1 382 858.5)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 408 858)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 434 858)" fill="black"/>
+<circle cx="3" cy="3" r="3" transform="matrix(-1 0 0 1 460 858)" fill="black"/>
+<circle cx="483" cy="861" r="3" fill="black"/>
+<circle cx="509" cy="861" r="3" fill="black"/>
+<circle cx="535" cy="861" r="3" fill="black"/>
+<circle cx="560.5" cy="861" r="2.5" fill="black"/>
+<circle cx="585.5" cy="861" r="2.5" fill="black"/>
+<circle cx="610.5" cy="861" r="2.5" fill="black"/>
+<circle cx="635.5" cy="861" r="2.5" fill="black"/>
+<circle cx="660.5" cy="861" r="2.5" fill="black"/>
+<circle cx="685" cy="861" r="2" fill="black"/>
+<circle cx="709" cy="861" r="2" fill="black"/>
+<circle cx="733" cy="861" r="2" fill="black"/>
+<circle cx="757" cy="861" r="2" fill="black"/>
+<circle cx="780.5" cy="861" r="1.5" fill="black"/>
+<circle cx="803.5" cy="861" r="1.5" fill="black"/>
+<circle cx="826.5" cy="861" r="1.5" fill="black"/>
+<circle cx="849.5" cy="861" r="1.5" fill="black"/>
+<circle cx="872.5" cy="861" r="1.5" fill="black"/>
+<circle cx="895" cy="861" r="1" fill="black"/>
+<circle cx="917" cy="861" r="1" fill="black"/>
+<circle cx="939" cy="861" r="1" fill="black"/>
+</svg>

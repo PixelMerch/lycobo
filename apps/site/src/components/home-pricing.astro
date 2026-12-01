@@ -1,0 +1,96 @@
+---
+import { creditPacks, imageUnitCredits, pricedCreditPack, publicImageResolutions } from "@lycoboai/contracts";
+import { homeCopy, pricingCopy } from "../home-content";
+import { appLink, featureSlugs, type SiteLocale } from "../site-pages";
+import SplitWords from "./split-words.astro";
+
+/** 首页价格区：五档一次性积分包，价格、张数和单张成本都按契约常规价计算。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const copy = pricingCopy[locale];
+const home = homeCopy[locale];
+const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
+const unitCurrency = new Intl.NumberFormat(locale, {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 3,
+  maximumFractionDigits: 3,
+});
+const numbers = new Intl.NumberFormat(locale);
+const packs = creditPacks.map((pack) => {
+  const { credits, amount } = pricedCreditPack(pack, false);
+  const images = Math.floor(credits / imageUnitCredits);
+  const parts = currency.formatToParts(amount / 100);
+  const integer = parts.findIndex((part) => part.type === "integer");
+  return {
+    id: pack.id,
+    credits,
+    images,
+    unit: amount / 100 / images,
+    prefix: parts.slice(0, integer).map((part) => part.value).join(""),
+    value: (amount / 100).toFixed(2),
+  };
+});
+const [trial, ...plans] = packs;
+const trialUnit = trial?.unit ?? 1;
+const savings = plans.map((plan) => Math.max(0, Math.round((1 - plan.unit / trialUnit) * 100)));
+const maxSaving = Math.max(1, ...savings);
+const badges: Partial<Record<string, string>> = { production: copy.recommended, bulk: copy.highVolume };
+const facts = [featureSlugs.length, publicImageResolutions.at(-1) ?? "", imageUnitCredits];
+const factIcons = [
+  "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M9 9h6v6H9z",
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v10m-3-7.5c0-1.1 1.3-2 3-2s3 .9 3 2-1.3 2-3 2-3 .9-3 2 1.3 2 3 2 3-.9 3-2",
+];
+---
+<section class="home-pricing" id="pricing" aria-labelledby="home-pricing-title">
+  <div class="home-pricing-glow" aria-hidden="true"><span></span><span></span></div>
+  <header class="home-pricing-head">
+    <h2 id="home-pricing-title" data-blur-words><SplitWords text={copy.title} locale={locale} /></h2>
+    <p>{copy.intro}</p>
+    <ul class="home-pricing-facts" data-fade-up>
+      {facts.map((value, index) => (
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={factIcons[index]} /></svg>
+          <strong>{value}</strong><span>{home.facts[index]}</span>
+        </li>
+      ))}
+    </ul>
+  </header>
+  <ul class="home-pricing-grid" aria-label={copy.packs} data-pricing-grid>
+    {plans.map((plan, index) => {
+      const badge = badges[plan.id];
+      const saving = savings[index] ?? 0;
+      return (
+        <li class:list={["home-plan", { "home-plan-featured": plan.id === "production" }]} data-plan={index} data-spotlight>
+          {badge && <span class="home-plan-badge">{badge}</span>}
+          <h3>{copy.names[plan.id]}</h3>
+          <p class="home-plan-desc">{copy.descriptions[plan.id]}</p>
+          <p class="home-plan-price"><span>{plan.prefix}</span><span data-count-to={plan.value}>{plan.value}</span></p>
+          <p class="home-plan-credits">{numbers.format(plan.credits)} {copy.credits}</p>
+          <ul class="home-plan-meta">
+            <li>{copy.images(numbers.format(plan.images))}</li>
+            <li>{copy.perImage(unitCurrency.format(plan.unit))}</li>
+          </ul>
+          <div class="home-plan-save">
+            <span class="home-plan-bar"><span style={{ "--save": String(saving / maxSaving) }} data-plan-bar></span></span>
+            <small>{copy.save(saving)}</small>
+          </div>
+          <a class="home-plan-action" href={appLink(locale)}>{copy.buy} <span aria-hidden="true">→</span></a>
+        </li>
+      );
+    })}
+  </ul>
+  {trial && (
+    <div class="home-pricing-trial" data-fade-up>
+      <p>
+        <strong>{copy.trialLead}</strong>
+        <span class="home-pricing-trial-detail">{copy.names.trial} · {numbers.format(trial.credits)} {copy.credits} · {trial.prefix}{trial.value} · {copy.images(numbers.format(trial.images))}</span>
+      </p>
+      <a href={appLink(locale)}>{copy.buy} <span aria-hidden="true">→</span></a>
+    </div>
+  )}
+  <p class="home-pricing-note">{copy.estimate(imageUnitCredits)}</p>
+</section>

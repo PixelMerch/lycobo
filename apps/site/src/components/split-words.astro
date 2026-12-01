@@ -1,0 +1,28 @@
+---
+/** 按语言分词输出可逐词动画的文本；标点附着在前词上避免行首孤立，空白原样保留。 */
+interface Props {
+  text: string;
+  locale: string;
+}
+const { text, locale } = Astro.props;
+const raw = Array.from(
+  new Intl.Segmenter(locale, { granularity: "word" }).segment(text),
+  ({ segment }) => segment,
+);
+const tokens: string[] = [];
+for (const segment of raw) {
+  const prev = tokens.at(-1) ?? "";
+  if (
+    (/^[，。！？、；：,.!?;:）】》”’]+$/.test(segment) ||
+      segment === "-" ||
+      prev.endsWith("-")) &&
+    tokens.length &&
+    !/^\s+$/.test(prev)
+  ) {
+    tokens[tokens.length - 1] += segment;
+  } else {
+    tokens.push(segment);
+  }
+}
+---
+{tokens.map((token) => (/^\s+$/.test(token) ? token : <span class="split-word">{token}</span>))}

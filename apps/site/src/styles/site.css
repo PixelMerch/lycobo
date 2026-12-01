@@ -1,0 +1,178 @@
+:root {
+  color-scheme: dark;
+  background: #121212;
+  color: #f2f2f2;
+  font:
+    16px / 1.5 system-ui,
+    sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #a8ff00;
+  outline-offset: 4px;
+}
+
+.site-header,
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.site-header {
+  min-height: 36px;
+}
+
+.wordmark {
+  display: block;
+  object-fit: contain;
+}
+
+footer nav,
+.site-header nav,
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+footer a,
+.site-header a {
+  text-decoration: none;
+}
+
+footer a:hover,
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+main {
+  width: min(1160px, calc(100% - 24px));
+  margin-inline: auto;
+}
+
+main.site-home {
+  width: 100%;
+}
+
+.site-home > section:not(.home-hero) {
+  width: min(1160px, calc(100% - 24px));
+  margin-inline: auto;
+}
+
+main > section,
+.feature-image {
+  margin: 0 0 56px;
+}
+
+.intro {
+  padding-top: clamp(32px, 8vw, 96px);
+}
+
+p,
+figcaption {
+  color: #ababab;
+}
+
+.intro p {
+  max-width: 65ch;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 48px);
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+h3 {
+  margin-block: 12px 6px;
+  font-size: 20px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #f2f2f2;
+  color: #121212;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.credit-packs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+}
+
+.feature-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.credit-packs {
+  padding: 0;
+  list-style: none;
+}
+
+.credit-packs li {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 8px;
+  background: #1c1c1c;
+}
+
+#faq details {
+  padding-block: 14px;
+  border-bottom: 1px solid #383838;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.policy-content {
+  max-width: 760px;
+}
+
+.policy-content > section {
+  margin-bottom: 32px;
+}
+
+.policy-content li {
+  margin-bottom: 8px;
+}
+
+footer {
+  min-height: 48px;
+  background: #1c1c1c;
+}

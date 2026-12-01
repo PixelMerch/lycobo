@@ -1,0 +1,49 @@
+---
+import { homeCopy } from "../home-content";
+import { appLink, copy, featureSlugs, features, type SiteLocale, sitePath } from "../site-pages";
+import "../styles/home-footer.css";
+
+/** 首页页脚：品牌说明、工具与资源导航、法律链接和随滚动升起的大字标。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const home = homeCopy[locale];
+const t = copy[locale];
+const otherLocale = locale === "en" ? "zh-CN" : "en";
+const year = new Date().getFullYear();
+---
+<footer class="home-footer" data-home-footer>
+  <div class="home-footer-inner">
+    <div class="home-footer-top">
+      <div class="home-footer-brand">
+        <a class="home-brand" href={sitePath(locale)} aria-label="Lycobo"><img class="wordmark" src="/brand/lycobo-landing.svg" alt="Lycobo" width="112" height="33" loading="lazy" /></a>
+        <p>{home.hero.commerce.intro}</p>
+        <a class="home-footer-start" href={appLink(locale)}>{t.start} <span aria-hidden="true">→</span></a>
+      </div>
+      <nav aria-label={home.footerTools}>
+        <h2>{home.footerTools}</h2>
+        {featureSlugs.map((key) => <a href={sitePath(locale, key)}>{features[key][locale][0]}</a>)}
+      </nav>
+      <nav aria-label={home.footerExplore}>
+        <h2>{home.footerExplore}</h2>
+        <a href="#examples">{t.examples}</a>
+        <a href="#pricing">{t.pricing}</a>
+        <a href="#questions">FAQ</a>
+      </nav>
+      <nav aria-label={t.legal.navigation}>
+        <h2>{t.legal.navigation}</h2>
+        <a href={sitePath(locale, "terms")}>{t.legal.names.terms}</a>
+        <a href={sitePath(locale, "privacy")}>{t.legal.names.privacy}</a>
+        <a href={sitePath(locale, "refund-policy")}>{t.legal.names.refunds}</a>
+      </nav>
+    </div>
+    <div class="home-footer-bottom">
+      <p>© {year} Lycobo. {home.rights}</p>
+      <a class="home-footer-locale" href={sitePath(otherLocale)} hreflang={otherLocale} lang={otherLocale}>{t.language}</a>
+    </div>
+  </div>
+  <div class="home-footer-mark" aria-hidden="true">
+    <img src="/brand/lycobo-footer-wordmark.svg" alt="" width="429" height="108" loading="lazy" data-footer-wordmark />
+  </div>
+</footer>

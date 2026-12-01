@@ -1,0 +1,28 @@
+---
+import { type LegalDocument, type LegalDocumentId, legalSectionId } from "@lycoboai/site-content";
+import { copy, type SiteLocale } from "../site-pages";
+
+interface Props {
+  id: LegalDocumentId;
+  document: LegalDocument;
+  locale: SiteLocale;
+}
+const { id, document, locale } = Astro.props;
+const legal = copy[locale].legal;
+const localHref = (href: string) =>
+  href.startsWith("/") && !href.startsWith("//") ? `/${locale}${href}` : href;
+---
+<p class="legal-date">
+  {legal.updated(document.updatedDate)}
+  {document.effectiveDate && ` · ${legal.effective(document.effectiveDate)}`}
+</p>
+{document.sections.map((section, index) => (
+  <section aria-labelledby={legalSectionId(id, index)}>
+    <h2 id={legalSectionId(id, index)}>{section.heading}</h2>
+    {section.blocks.map((block) => {
+      if (typeof block === "string") return <p>{block}</p>;
+      if ("href" in block) return <p><a href={localHref(block.href)}>{block.label}</a></p>;
+      return <ul>{block.map((line) => <li>{line}</li>)}</ul>;
+    })}
+  </section>
+))}
