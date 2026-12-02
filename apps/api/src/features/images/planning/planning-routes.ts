@@ -55,7 +55,7 @@ export function registerPromptOptimization(app: Hono<Env>, deps: ImageApiDepende
     const service = await optimizer.prepare();
     if (!service) return fail(c, "GENERATION_NOT_CONFIGURED", "提示词优化暂未开放", 503);
     const scope = c.get("principal");
-    const attempt = await service.begin(scope, key.data, input.data);
+    const attempt = await service.begin(scope, key.data, input.data, c.req.raw.signal);
     if (attempt.status === "insufficient")
       return fail(c, "INSUFFICIENT_CREDITS", "积分不足，请充值后重试", 409);
     if (attempt.status === "running" || attempt.status === "busy")

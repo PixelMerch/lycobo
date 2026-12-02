@@ -1,5 +1,9 @@
 import type { Message, MessageBatch } from "@cloudflare/workers-types";
-import { creemBillingProvider, drainGenerationCredits } from "@lycoboai/billing";
+import {
+  creemBillingProvider,
+  drainGenerationCredits,
+  recoverPromptCredits,
+} from "@lycoboai/billing";
 import { openRealtimeRepository } from "@lycoboai/db";
 import {
   dispatchImageOutbox,
@@ -117,11 +121,13 @@ export async function dispatchCloudflareImages(env: CloudflareImageEnv) {
     if (env.CLOUDFLARE_GENERATION_ENABLED === "true") {
       await runtime.repository.expireClaims();
       const key = env.CREEM_API_KEY?.trim();
-      if (
-        key?.startsWith("creem_") &&
-        (await drainGenerationCredits(creemBillingProvider(key), runtime.repository))
-      )
-        console.error("BILLING_SETTLEMENT_DEFERRED");
+      if (key?.startsWith("creem_")) {
+        const provider = creemBillingProvider(key);
+        if (await drainGenerationCredits(provider, runtime.repository))
+          console.error("BILLING_SETTLEMENT_DEFERRED");
+        if (await recoverPromptCredits(provider, runtime.repository.promptCharges))
+          console.error("PROMPT_SETTLEMENT_DEFERRED");
+      }
       await dispatchImageOutbox(runtime.repository, env.IMAGE_QUEUE);
     }
     await recoverCloudflareUploads(env.MEDIA, runtime.uploads.recover);

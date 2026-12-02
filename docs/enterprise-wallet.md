@@ -47,7 +47,7 @@ Creem 正式目录按充值页配置五档一次性积分包。活动价和常�
 
 1. 在隔离库应用 `0050_billing_adapters` 和 `0051_billing_local_bonus`。测试环境创建独立商品并配置审核型 AI generation credits 交付。API 与图片 Consumer 使用同一环境的 `CREEM_API_KEY`，本地开发只传递 `creem_test_` 测试密钥。
 2. API 配置 `BILLING_PROVIDER=creem`、`CREEM_MODERATION_ENABLED=true`、`CREEM_WEBHOOK_SECRET`，并通过 `BILLING_PRODUCTS` 映射可售商品，例如 `{"offer:trial":"prod_…"}`。Creem webhook 指向 `/api/v1/webhooks/creem`，订阅 `checkout.completed` 和 `credits.granted`。正式目录与测试目录独立。
-3. 企业结账邮箱需要先应用 `0055_enterprise_billing_email`，再由运营确认邮箱用途与主账号归属后设置。该邮箱用于支付客户记录，不作为登录凭据。Creem 自动发放套餐基础积分。验签回调匹配站内订单、预期金额、商品和买家，在同一事务中标记已付款并记录站内赠送流水，回调重放不重复赠送。提示词优化仍使用既有本地计费。
+3. 企业结账邮箱需要先应用 `0055_enterprise_billing_email`，再由运营确认邮箱用途与主账号归属后设置。该邮箱用于支付客户记录，不作为登录凭据。Creem 自动发放套餐基础积分。验签回调匹配站内订单、预期金额、商品和买家，在同一事务中标记已付款并记录站内赠送流水，回调重放不重复赠送。提示词优化每次 1 积分，优先扣工作区站内积分，余额不足时扣当前用户的购买积分。扣费与退回均按原钱包记录。
 4. 模型、参考图和余额预查并行。选定扣费钱包后审核图片生成提示词，审核通过后才持久化生成任务。使用 Creem 购买积分时，为每张图片保存独立审批和扣费意图，扣费成功后才投递任务。明确失败按原交易冲正，结果未知则保留原操作并用幂等键或交易 ID 对账。
 5. 切换新购买渠道前先核对 Creem 未消费余额。旧订单和充值记录保留，已接收的 Creem 扣费与冲正按原渠道继续，需保留原密钥和后台结算。已有站内积分继续在原账本履约。
 

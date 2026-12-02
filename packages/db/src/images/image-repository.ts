@@ -1,6 +1,7 @@
 import type { ImageGenerationInput } from "@lycoboai/contracts";
 import postgres from "postgres";
 import { modelManagementRepository } from "../models/model-management-repository";
+import { promptCharges } from "../planning/prompt-charges";
 import { promptOptimizationRepository } from "../planning/prompt-optimization-repository";
 import { variationRepository } from "../planning/variation-repository";
 import { billingRepository } from "../wallet/billing-repository";
@@ -51,6 +52,7 @@ export function openImageRepository(
     ...imageHistoryRepository(sql, settlement.expireTimedOut),
     ...imageAssetRepository(sql),
     ...imageExecutionRepository(sql, settlement, independent, tasksSince),
+    promptCharges: promptCharges(sql),
     promptOptimization: promptOptimizationRepository(async (operation, args) => {
       try {
         const [row] =

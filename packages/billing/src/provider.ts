@@ -35,6 +35,7 @@ export type CreditWalletProvider = {
   balance(accountId: string): Promise<number>;
   debit(input: {
     itemId: string;
+    purpose?: "prompt";
     accountId: string;
     approval: string;
     amount: number;

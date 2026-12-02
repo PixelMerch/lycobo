@@ -77,6 +77,13 @@ function fixture(
     },
     waitingReferenceUploads: unexpected,
     close: unexpected,
+    promptCharges: {
+      get: unexpected,
+      paid: unexpected,
+      declined: unexpected,
+      reversed: unexpected,
+      expire: unexpected,
+    },
     promptOptimization: extra.optimizer?.repository ?? { begin: unexpected, finish: unexpected },
     variation: {
       config: extra.optimizer?.config ?? unexpected,
@@ -739,6 +746,7 @@ it("persists separate per-image billing approvals and routes the task to billing
   const { create, submit } = fixture(false, false, {
     billing: {
       provider: "fixture",
+      settlePrompt: unexpected,
       generationAccount,
       balance: unexpected,
     },
@@ -766,6 +774,7 @@ it("returns insufficient credits before persisting a generation in external bill
   const { create, submit } = fixture(false, false, {
     billing: {
       provider: "fixture",
+      settlePrompt: unexpected,
       generationAccount: async () => {
         throw new BillingError("INSUFFICIENT_CREDITS");
       },
@@ -787,7 +796,12 @@ it("screens local-funded tasks before charging only the local wallet", async () 
   const wakeBilling = vi.fn(async () => {});
   const wake = vi.fn(async () => {});
   const { create, submit } = fixture(false, false, {
-    billing: { provider: "fixture", generationAccount, balance: unexpected },
+    billing: {
+      provider: "fixture",
+      settlePrompt: unexpected,
+      generationAccount,
+      balance: unexpected,
+    },
     wallet: async () => ({ balance: 4 }),
     moderate,
     wake,
@@ -807,7 +821,12 @@ it("screens local-funded tasks before charging only the local wallet", async () 
 
 it("preserves the local balance if the purchased wallet cannot be read", async () => {
   const { app } = fixture(false, false, {
-    billing: { provider: "fixture", generationAccount: unexpected, balance: unexpected },
+    billing: {
+      provider: "fixture",
+      settlePrompt: unexpected,
+      generationAccount: unexpected,
+      balance: unexpected,
+    },
     wallet: async () => ({ balance: 18 }),
   });
   const response = await app.request("/api/v1/wallet", {
