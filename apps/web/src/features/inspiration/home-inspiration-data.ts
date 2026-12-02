@@ -1,3 +1,4 @@
+import { sitePhotoExamples } from "@lycoboai/site-content";
 import type { Locale } from "../../i18n/locale";
 import { publicImageUrl } from "../../lib/public-image-url";
 import { homeInspirationMessages } from "./home-inspiration-messages";
@@ -19,6 +20,7 @@ export type HomeInspiration = InspirationSample & { title: string; prompt: strin
 // 顺序按瀑布流安排：竖、方、横交替，米白家纺穿插在彩色图之间。
 // samples/ 下的图切自 commerce-atlas.webp（内置 imagegen 生成的示例图集，见 docs/image-studio-implementation.md）。
 const inspirationSamples: InspirationSample[] = [
+  ...sitePhotoExamples,
   {
     id: "water-perfume",
     category: "product",

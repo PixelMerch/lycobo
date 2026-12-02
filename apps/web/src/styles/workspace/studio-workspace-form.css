@@ -185,7 +185,7 @@
   margin-top: auto;
 }
 .generation-submit.button {
-  --app-primary-gradient: var(--studio-accent-gradient);
+  --app-primary-gradient: var(--brand-accent-gradient);
   --generate-button-height: 44px;
   width: 100%;
   height: var(--generate-button-height);

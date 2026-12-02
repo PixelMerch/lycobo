@@ -4,7 +4,7 @@ import { defineMessages } from "../../i18n/messages";
 export const workspaceToolMessages = defineMessages({
   "zh-CN": {
     toolBar: "电商创作工具",
-    mainImageExampleAlt: "深蓝色棚拍背景里的橙色跑鞋",
+    mainImageExampleAlt: "蓝色摄影台上的香柠黄手提包",
     textileExampleAlt: "同一款红色方格被的主图、侧面、俯拍、折叠和包边细节",
     imageSetExampleAlt: "同一个紫色背包的商品主图、背负场景和拉链特写",
     styleMatchExampleAlt: "以蓝黄色音箱广告为风格参考，将橙色耳机原图做成同风格广告",
@@ -61,7 +61,7 @@ export const workspaceToolMessages = defineMessages({
   },
   en: {
     toolBar: "E-commerce tools",
-    mainImageExampleAlt: "Orange running shoe photographed against a deep blue studio backdrop",
+    mainImageExampleAlt: "Citron handbag photographed on a blue studio set",
     textileExampleAlt:
       "Five views of the same red quilt: front, side, overhead, folded, and seam detail",
     imageSetExampleAlt:

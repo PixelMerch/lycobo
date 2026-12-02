@@ -1,7 +1,6 @@
 <script>
   import { animate, inView, scroll, stagger } from "motion";
 
-  type Offset = NonNullable<Parameters<typeof scroll>[1]>["offset"];
   type Margin = NonNullable<Parameters<typeof inView>[2]>["margin"];
   const ease = [0.16, 1, 0.3, 1] as const;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,19 +45,18 @@
     }
   }
 
-  /** 大标题进入阅读区后逐词立起、上浮并去模糊，只播放一次。 */
+  /** 所有区块大标题随滚动逐词 3D 浮起并由模糊变清晰，滚到视口中段完全清晰，回滚同步复位。 */
   function bindBlurWords() {
     for (const heading of document.querySelectorAll<HTMLElement>("[data-blur-words]")) {
-      registerReveal(
-        heading,
-        () => {
-          animate(
-            heading.querySelectorAll(".split-word"),
-            { opacity: [0, 1], y: [34, 0], rotateX: [32, 0], filter: ["blur(12px)", "blur(0px)"] },
-            { duration: 0.85, delay: stagger(0.06), ease },
-          );
-        },
-        "0px 0px -4% 0px",
+      const words = heading.querySelectorAll<HTMLElement>(".split-word");
+      if (!words.length) continue;
+      scroll(
+        animate(
+          words,
+          { opacity: [0.06, 1], y: [46, 0], rotateX: [36, 0], filter: ["blur(10px)", "blur(0px)"] },
+          { duration: 0.55, delay: stagger(0.08), ease: "easeOut" },
+        ),
+        { target: heading, offset: ["start 0.95", "start 0.52"] },
       );
     }
   }
@@ -84,98 +82,19 @@
 
   /** 数字从 0 计到服务端渲染的真实值；快速滚动跳过视口时也会兜底触发。 */
   function bindCounters() {
-    for (const counter of document.querySelectorAll<HTMLElement>("[data-count-to]")) {
-      const target = Number(counter.dataset.countTo);
-      if (!Number.isFinite(target)) continue;
-      const decimals = counter.dataset.countTo?.split(".")[1]?.length ?? 0;
-      counter.textContent = (0).toFixed(decimals);
-      registerReveal(
-        counter,
-        () => {
+    for (const group of document.querySelectorAll<HTMLElement>(".home-plan-price")) {
+      const counters = Array.from(group.querySelectorAll<HTMLElement>("[data-count-to]"));
+      registerReveal(group, () => {
+        // 两个时段同步计数，活动到期时 CSS 可直接切换到正确的常规价。
+        for (const counter of counters) {
+          const target = Number(counter.dataset.countTo);
           animate(0, target, {
-            duration: 1.1,
-            ease,
-            onUpdate: (value) => { counter.textContent = value.toFixed(decimals); },
+            duration: 1.1, ease,
+            onUpdate: (value) => { counter.textContent = value.toFixed(2); },
           });
-        },
-        "0px 0px -8% 0px",
-      );
+        }
+      }, "0px 0px -8% 0px");
     }
-  }
-
-  /** 三阶段卡片随滚动依次升起入位，主图自动扫描揭示成片并支持悬停前后对比。 */
-  function bindPhotoBoard() {
-    const board = document.querySelector<HTMLElement>("[data-photo-board]");
-    if (!board) return;
-    const stacked = matchMedia("(max-width: 860px)").matches;
-    const cards: [string, Offset][] = [
-      [".home-photo-source", ["start 0.96", "start 0.56"]],
-      [".home-photo-main", ["start 0.92", "start 0.52"]],
-      [".home-photo-detail", ["start 0.88", "start 0.48"]],
-    ];
-    for (const [selector, offset] of cards) {
-      const frame = board.querySelector<HTMLElement>(selector);
-      if (!frame) continue;
-      scroll(animate(frame, { y: [36, 0], scale: [0.95, 1], opacity: [0, 1] }, { ease: "linear" }), {
-        target: stacked ? frame : board,
-        offset: stacked ? ["start 0.96", "start 0.62"] : offset,
-      });
-    }
-    if (!stacked) {
-      for (const connector of board.querySelectorAll<HTMLElement>(".home-photo-connector")) {
-        scroll(animate(connector, { scale: [0.65, 1], opacity: [0, 1] }, { ease: "linear" }), {
-          target: board,
-          offset: ["start 0.9", "start 0.52"],
-        });
-      }
-    }
-
-    const media = board.querySelector<HTMLElement>("[data-photo-scan]");
-    const before = media?.querySelector<HTMLElement>(".home-photo-before");
-    const line = media?.querySelector<HTMLElement>(".home-photo-scanline");
-    if (!media || !before || !line) return;
-    let ready = false;
-    let resetLine: ReturnType<typeof animate> | undefined;
-    let resetFade: ReturnType<typeof animate> | undefined;
-    const reveal = (percent: number) => {
-      before.style.clipPath = `inset(0 0 0 ${percent}%)`;
-      line.style.left = `${percent}%`;
-    };
-    const settleClean = () => {
-      reveal(100);
-      line.style.opacity = "0";
-      media.removeAttribute("data-scrubbing");
-    };
-    registerReveal(
-      media,
-      () => {
-        const options = { duration: 1.5, delay: 0.25, ease: [0.65, 0, 0.35, 1] as const };
-        animate(before, { clipPath: ["inset(0 0 0 0%)", "inset(0 0 0 100%)"] }, options);
-        animate(line, { left: ["0%", "100%"], opacity: [0, 1, 1, 0] }, { ...options, times: [0, 0.12, 0.84, 1] })
-          .then(() => {
-            settleClean();
-            ready = true;
-          });
-      },
-      "0px 0px -12% 0px",
-    );
-    if (!finePointer) return;
-    media.addEventListener("pointermove", (event) => {
-      if (!ready) return;
-      resetLine?.stop();
-      resetFade?.stop();
-      const bounds = media.getBoundingClientRect();
-      media.setAttribute("data-scrubbing", "");
-      line.style.opacity = "1";
-      reveal(Math.min(100, Math.max(0, ((event.clientX - bounds.left) / bounds.width) * 100)));
-    });
-    media.addEventListener("pointerleave", () => {
-      if (!ready) return;
-      const start = Number.parseFloat(line.style.left) || 100;
-      resetLine = animate(start, 100, { duration: 0.45, ease, onUpdate: reveal });
-      resetFade = animate(line, { opacity: 0 }, { duration: 0.45 });
-      resetFade.then(settleClean);
-    });
   }
 
   /** 积分包卡片带透视地随滚动飞入，单张成本条在进入视口后依次填满。 */
@@ -192,35 +111,14 @@
       );
     }
     for (const [index, bar] of grid.querySelectorAll<HTMLElement>("[data-plan-bar]").entries()) {
-      const value = Number(bar.style.getPropertyValue("--save")) || 0;
       const delay = compact ? 0.2 : 0.35 + index * 0.1;
       registerReveal(
         bar,
         () => {
-          animate(bar, { scaleX: [0, value] }, { duration: 1.1, delay, ease });
+          animate(bar, { scaleX: [0, 1] }, { duration: 1.1, delay, ease });
         },
         "0px 0px -8% 0px",
       );
-    }
-  }
-
-  /** 收尾区缩略图和页脚字标的滚动视差。 */
-  function bindParallax() {
-    const finish = document.querySelector<HTMLElement>(".home-finish");
-    for (const image of finish?.querySelectorAll<HTMLElement>("[data-float]") ?? []) {
-      const direction = Number(image.dataset.float) % 2 ? -1 : 1;
-      scroll(animate(image, { y: [48 * direction, -48 * direction] }, { ease: "linear" }), {
-        target: finish ?? undefined,
-        offset: ["start end", "end start"],
-      });
-    }
-    const footer = document.querySelector<HTMLElement>("[data-home-footer]");
-    const wordmark = footer?.querySelector<HTMLElement>("[data-footer-wordmark]");
-    if (footer && wordmark) {
-      scroll(animate(wordmark, { y: ["45%", "0%"], opacity: [0.04, 0.16] }, { ease: "linear" }), {
-        target: wordmark,
-        offset: ["start end", "end end"],
-      });
     }
   }
 
@@ -230,9 +128,7 @@
     bindBlurWords();
     bindFadeUps();
     bindCounters();
-    bindPhotoBoard();
     bindPricing();
-    bindParallax();
     window.addEventListener("scroll", scheduleSweep, { passive: true });
     window.addEventListener("hashchange", scheduleSweep);
     scheduleSweep();

@@ -1,8 +1,16 @@
-.home-page {
+@import "@lycoboai/site-content/brand-accent.css";
+
+.site-chrome {
   --home-header-height: 60px;
-  --home-lime: #cbfd6f;
-  --home-mint: #9aefd7;
-  --home-ink: #141812;
+  --home-control-height: 44px;
+  --showcase-radius: clamp(24px, 3.3vw, 48px);
+  --home-platform-caption: clamp(65px, 6vw, 81px);
+  --home-platform-row: 36px;
+  --home-hero-ground: #0c423d;
+  --home-hero-ink: #f5f7ee;
+  --home-lime: var(--brand-accent-lime);
+  --home-mint: var(--brand-accent-mint);
+  --home-ink: var(--brand-accent-ink);
   --home-primary: #334536;
   --home-primary-hover: #26372a;
   --home-primary-ink: #fbfff5;
@@ -13,32 +21,57 @@
   background: var(--home-page);
 }
 
-.home-page [id] {
+/* 首页操作统一按含边框的外高计量，多行内容可自然撑高。 */
+.site-chrome :where(a, button, summary) {
+  box-sizing: border-box;
+  min-height: var(--home-control-height);
+}
+
+.site-chrome [id] {
   scroll-margin-top: 75px;
+}
+
+.home-page .site-home {
+  background: var(--home-hero-ground);
 }
 
 .home-showcase {
   position: relative;
   z-index: 1;
-  margin-top: -26px;
   overflow: clip;
-  border-radius: 28px 28px 0 0;
   background: var(--home-page);
 }
 
-.home-action {
+.home-button-primary,
+.home-button-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 46px;
-  padding-inline: 16px;
+  gap: 8px;
+  padding-block: 0;
+  font-family: inherit;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+}
+
+.home-button-primary {
+  padding-inline: 20px;
   border-radius: 12px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.home-button-secondary {
+  padding-inline: 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-action {
   background: var(--home-lime);
   color: var(--home-ink);
-  text-decoration: none;
-  font-weight: 650;
-  font-size: 14px;
 }
 .home-action:hover {
   background: #e3ffb4;

@@ -32,6 +32,13 @@ function redirectMainImageModel({ params, request }: LoaderFunctionArgs) {
 
 const localizedRoutes: RouteObject[] = [
   {
+    path: "checkout/buy",
+    HydrateFallback: PageLoading,
+    lazy: async () => ({
+      Component: (await import("../features/account/site-checkout-page")).SiteCheckoutPage,
+    }),
+  },
+  {
     path: "checkout/return",
     HydrateFallback: PageLoading,
     lazy: async () => ({

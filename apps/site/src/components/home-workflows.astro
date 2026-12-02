@@ -1,15 +1,17 @@
 ---
-import { homeCopy, homeImages } from "../home-content";
+import { homeCopy, workflowImages } from "../home-content";
 import { appLink, copy, features, type SiteLocale } from "../site-pages";
 import "../styles/home-workflows.css";
 import DotField from "./dot-field.astro";
 import SplitWords from "./split-words.astro";
 
+/** 首页生图工作流：青柠底板随滚动铺满全宽，并在家纺部分过渡到薄荷冰蓝；卡片以图片为主体。 */
 interface Props {
   locale: SiteLocale;
 }
 const { locale } = Astro.props;
 const t = homeCopy[locale];
+const { shoe, bedding } = workflowImages;
 const common = copy[locale];
 const starter = appLink(locale, features["product-main-image"].tool);
 const sets = appLink(locale, features["product-image-set"].tool);
@@ -25,68 +27,58 @@ const textiles = appLink(locale, features["textile-variations"].tool);
     <div class="home-workflow-copy">
       <h2 id="listing-photos-title" data-blur-words><SplitWords text={t.commerceTitle} locale={locale} /></h2>
       <p>{t.commerceIntro}</p>
-      <a class="home-action home-action-shine" href={starter} data-fade-up>{common.start} <span aria-hidden="true">→</span></a>
     </div>
     <div class="home-workflow-duo">
       <article class="home-workflow-card home-workflow-compare">
-        <div class="home-workflow-preview">
-          <img src={homeImages.espressoWhite} alt={t.demoAlt[1]} width="1280" height="960" loading="lazy" decoding="async" />
-          <img class="home-workflow-before" src={homeImages.espressoRaw} alt={t.demoAlt[0]} width="1280" height="960" loading="lazy" decoding="async" />
+        <div class="home-workflow-media">
+          <img src={shoe.main} alt={t.shoeAlt.main} width="960" height="960" loading="lazy" decoding="async" />
+          <img class="home-workflow-before" src={shoe.reference} alt={t.shoeAlt.reference} width="960" height="960" loading="lazy" decoding="async" />
           <span aria-hidden="true" class="home-workflow-divider"></span>
+          <span class="home-workflow-tag home-workflow-tag-start" aria-hidden="true">{t.before}</span>
+          <span class="home-workflow-tag home-workflow-tag-end" aria-hidden="true">{t.after}</span>
         </div>
-        <div class="home-workflow-inset">
+        <div class="home-workflow-meta">
           <div>
             <h3>{t.commerceLinks[0]}</h3>
-            <p>{t.before} <span aria-hidden="true">→</span> {t.after}</p>
+            <p>{t.mainImageNote}</p>
           </div>
           <a href={starter}>{t.actions[0]} <span aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="home-workflow-card home-workflow-bag">
-        <div class="home-workflow-preview">
-          <img src={homeImages.bagGallery} alt={t.setAlt[1]} width="1280" height="960" loading="lazy" decoding="async" />
+      <article class="home-workflow-card">
+        <div class="home-workflow-media home-workflow-mosaic">
+          <img src={shoe.campaign} alt={t.shoeAlt.campaign} width="800" height="1000" loading="lazy" decoding="async" />
+          <img src={shoe.main} alt={t.shoeAlt.main} width="960" height="960" loading="lazy" decoding="async" />
+          <img src={shoe.detail} alt={t.shoeAlt.detail} width="512" height="512" loading="lazy" decoding="async" />
         </div>
-        <div class="home-workflow-inset">
+        <div class="home-workflow-meta">
           <div>
-            <img src={homeImages.bagRaw} alt={t.setAlt[0]} width="1280" height="960" loading="lazy" decoding="async" />
             <h3>{t.commerceLinks[1]}</h3>
+            <p>{t.setTitle}</p>
           </div>
           <a href={sets}>{t.actions[1]} <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
-    <div class="home-workflow-band">
-      <p data-blur-words><SplitWords text={t.setTitle} locale={locale} /></p>
-      <a class="home-action" href={sets} data-fade-up>{t.actions[1]} <span aria-hidden="true">→</span></a>
-      <img src={homeImages.bagMacro} alt={t.setAlt[2]} width="960" height="960" loading="lazy" decoding="async" />
+    <div class="home-workflow-cta">
+      <a class="home-button-primary home-action home-action-shine" href={starter} data-fade-up>{common.start}</a>
     </div>
   </section>
   <section class="home-workflow home-workflow-textile" id="bedding-photos" aria-labelledby="bedding-photos-title">
     <div class="home-workflow-copy">
       <h2 id="bedding-photos-title" data-blur-words><SplitWords text={t.textileTitle} locale={locale} /></h2>
-      <p>{t.textileDescription}</p>
-      <a class="home-action home-action-shine" href={textiles} data-fade-up>{common.start} <span aria-hidden="true">→</span></a>
     </div>
     <div class="home-workflow-trio">
-      <figure>
-        <img src={homeImages.beddingScene} alt={t.textileAlt[0]} width="1280" height="960" loading="lazy" decoding="async" />
-        <figcaption>{t.textileCards[0]}</figcaption>
-      </figure>
-      <figure>
-        <img src={homeImages.beddingDetail} alt={t.textileAlt[1]} width="960" height="960" loading="lazy" decoding="async" />
-        <figcaption>{t.textileCards[1]}</figcaption>
-      </figure>
-      <figure>
-        <div class="home-workflow-textile-combine" aria-hidden="true">
-          <img src={homeImages.beddingScene} alt="" width="1280" height="960" loading="lazy" decoding="async" />
-          <img src={homeImages.beddingDetail} alt="" width="960" height="960" loading="lazy" decoding="async" />
-        </div>
-        <figcaption>{t.textileCards[2]}</figcaption>
-      </figure>
+      {bedding.map((src, index) => (
+        <figure>
+          <img src={src} alt={t.textileAlt[index]} width="960" height="960" loading="lazy" decoding="async" />
+          <figcaption>{t.textileCards[index]}</figcaption>
+        </figure>
+      ))}
     </div>
-    <div class="home-workflow-links">
-      <a href={sets}>{t.actions[1]} <span aria-hidden="true">↗</span></a>
-      <a href={appLink(locale, features["style-match"].tool)}>{features["style-match"][locale][0]} <span aria-hidden="true">↗</span></a>
+    <div class="home-workflow-cta">
+      <a class="home-button-primary home-action home-action-shine" href={textiles} data-fade-up>{t.actions[2]}</a>
+      <a class="home-button-secondary home-workflow-secondary" href={appLink(locale, features["style-match"].tool)}>{features["style-match"][locale][0]} <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </div>

@@ -1,0 +1,52 @@
+/* 官网与工作台共用的青柠至薄荷渐变。 */
+:root {
+  --brand-accent-lime: #cbfd6f;
+  --brand-accent-mint: #9aefd7;
+  --brand-accent-ink: #141812;
+  --brand-accent-gradient: linear-gradient(
+    90deg,
+    var(--brand-accent-lime),
+    var(--brand-accent-mint)
+  );
+}
+
+/* 首页与充值弹窗的推荐卡共用一圈流光，卡面及交互区域保持可见。 */
+@property --pricing-ring-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@supports (mask-composite: exclude) {
+  [data-pricing-highlight="recommended"]::before {
+    position: absolute;
+    z-index: 1;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--pricing-ring-angle),
+      transparent 0 70%,
+      #fff 85%,
+      transparent 100%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-pricing-highlight="recommended"]::before {
+    animation: pricing-ring 5s linear infinite;
+  }
+}
+
+@keyframes pricing-ring {
+  to {
+    --pricing-ring-angle: 360deg;
+  }
+}

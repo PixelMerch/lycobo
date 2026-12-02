@@ -23,7 +23,8 @@ export function LoginMethods({
   onLoginSuccess: (account: EnterpriseIdentity) => void;
 }) {
   const t = useMessages(authMessages);
-  const { providers, emailSiteKey, start, redirecting } = useSocialLogin(returnTo);
+  const { availabilityPending, providers, emailSiteKey, start, redirecting } =
+    useSocialLogin(returnTo);
   return (
     <div className="login-methods">
       <div className="login-social-methods">
@@ -57,7 +58,7 @@ export function LoginMethods({
       )}
       <span className="login-divider">{t.or}</span>
       <EmailLogin siteKey={emailSiteKey} onLoginSuccess={onLoginSuccess} />
-      {!emailSiteKey && (
+      {!availabilityPending && !emailSiteKey && (
         <Description className="login-unavailable">
           {providers.length ? t.emailUnavailable : t.otherMethodsUnavailable}
         </Description>

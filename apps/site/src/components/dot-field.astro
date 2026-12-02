@@ -118,7 +118,6 @@
     const surface = parent;
     const gl = context;
 
-    const hero = layer.closest<HTMLElement>("[data-home-hero]");
     const lens: Lens = { x: 0, y: 0, strength: 0 };
     let renderer = createRenderer(gl);
     let visible = false;
@@ -168,7 +167,7 @@
     }
 
     function schedule() {
-      if (renderer && visible && !document.hidden && !motion.matches && !hero?.inert) {
+      if (renderer && visible && !document.hidden && !motion.matches) {
         if (!frame) frame = requestAnimationFrame(render);
         return;
       }
@@ -191,8 +190,6 @@
       schedule();
     }).observe(layer);
 
-    const observer = new MutationObserver(schedule);
-    if (hero) observer.observe(hero, { attributeFilter: ["inert"] });
     document.addEventListener("visibilitychange", schedule);
     motion.addEventListener("change", schedule);
     canvas.addEventListener("webglcontextlost", (event) => {

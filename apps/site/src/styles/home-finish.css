@@ -1,11 +1,7 @@
-/* 首页收尾行动区：流光边框、点阵背景和视差缩略图。 */
-@property --home-beam-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
+/* 收尾摄影仅对底图施加柔焦；文字和操作位于遮罩之上。 */
 .home-finish {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -17,41 +13,29 @@
   box-sizing: border-box;
   overflow: clip;
   border-radius: 32px;
-  background: radial-gradient(ellipse 75% 65% at 50% 112%, #4f6d14, #1a2014 62%, #111 100%);
+  border: 1px solid #ffffff24;
+  background: #142724;
   text-align: center;
+}
+.home-finish-photo {
+  position: absolute;
+  z-index: -2;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  object-fit: cover;
+  filter: blur(2px);
+  pointer-events: none;
 }
 .home-finish::before {
   position: absolute;
-  z-index: 2;
+  z-index: -1;
   inset: 0;
-  padding: 1px;
-  border-radius: inherit;
   content: "";
   pointer-events: none;
   background:
-    conic-gradient(
-      from var(--home-beam-angle),
-      transparent 0 68%,
-      #cbfd6f 84%,
-      #9aefd7 92%,
-      transparent 100%
-    ),
-    linear-gradient(#ffffff1c, #ffffff1c);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-.home-finish-grid {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(#ffffff26 1px, transparent 1.5px) 0 0 / 24px 24px;
-  mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000, transparent 80%);
-}
-.home-finish-floats {
-  display: none;
+    radial-gradient(ellipse 45% 100% at 50% 50%, #0a1719b8, transparent),
+    linear-gradient(0deg, #07131382, #09151626 65%);
 }
 .home-finish h2 {
   max-width: 14ch;
@@ -65,7 +49,7 @@
 .home-finish p {
   max-width: 46ch;
   margin: 0;
-  color: #c4cdba;
+  color: #e1e8e4;
   font-size: clamp(15px, 1.25vw, 18px);
   text-wrap: pretty;
 }
@@ -77,68 +61,18 @@
   margin-top: 8px;
 }
 .home-finish-secondary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 46px;
-  padding-inline: 18px;
-  border: 1px solid #ffffff2e;
-  border-radius: 12px;
-  background: #ffffff0a;
-  font-size: 14px;
-  font-weight: 620;
-  text-decoration: none;
+  border: 1px solid #ffffff52;
+  background: #14232299;
   transition: background-color 250ms ease;
 }
 .home-finish-secondary:hover {
-  background: #ffffff17;
+  background: #30433de6;
 }
-@media (min-width: 1100px) {
-  .home-finish-floats {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    display: block;
-    pointer-events: none;
+@media (max-width: 640px) {
+  .home-finish-photo {
+    object-position: 12% center;
   }
-  .home-finish-floats img {
-    position: absolute;
-    width: clamp(108px, 9vw, 136px);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-    border: 1px solid #ffffff2b;
-    border-radius: 20px;
-    box-shadow: 0 28px 56px -18px #000e;
-    opacity: 0.88;
-  }
-  .home-finish-floats img:nth-child(1) {
-    top: 11%;
-    left: 4%;
-    rotate: -8deg;
-  }
-  .home-finish-floats img:nth-child(2) {
-    top: 9%;
-    right: 4%;
-    rotate: 7deg;
-  }
-  .home-finish-floats img:nth-child(3) {
-    bottom: 10%;
-    left: 7%;
-    rotate: 6deg;
-  }
-  .home-finish-floats img:nth-child(4) {
-    right: 7%;
-    bottom: 12%;
-    rotate: -6deg;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
   .home-finish::before {
-    animation: home-beam 7s linear infinite;
-  }
-}
-@keyframes home-beam {
-  to {
-    --home-beam-angle: 360deg;
+    background: linear-gradient(180deg, #08171552, #081715b8 68%, #08171585);
   }
 }

@@ -1,29 +1,29 @@
 ---
 import { homeCopy } from "../home-content";
-import { appLink, copy, features, type SiteLocale } from "../site-pages";
+import { appLink, copy, features, type SiteLocale, sitePath } from "../site-pages";
 
 interface Props {
   locale: SiteLocale;
+  homePath: string;
   mobile?: boolean;
 }
-const { locale, mobile = false } = Astro.props;
+const { locale, homePath, mobile = false } = Astro.props;
 const t = copy[locale];
 const header = homeCopy[locale].header;
 const categories = [
   {
     label: t.tools,
     links: [
-      { tool: features["product-main-image"].tool, label: features["product-main-image"][locale][0] },
-      { tool: features["product-image-set"].tool, label: features["product-image-set"][locale][0] },
-      { tool: features["style-match"].tool, label: header.styleMatch },
+      { tool: features["product-main-image"].tool, icon: "camera", label: features["product-main-image"][locale][0] },
+      { tool: features["product-image-set"].tool, icon: "wand", label: features["product-image-set"][locale][0] },
+      { tool: features["style-match"].tool, icon: "copy", label: header.styleMatch },
     ],
   },
   {
     label: header.textile,
-    links: [{ tool: features["textile-variations"].tool, label: header.textileSet }],
+    links: [{ tool: features["textile-variations"].tool, icon: "layout-collage", label: header.textileSet }],
   },
 ];
-const signIn = appLink(locale, `/login?returnTo=${encodeURIComponent(`/${locale}/dashboard`)}`);
 ---
 <nav class={mobile ? "home-mobile-nav home-header-panel" : "home-header-nav"} aria-label={t.navigation}>
   {categories.map(({ label, links }) => (
@@ -33,15 +33,21 @@ const signIn = appLink(locale, `/login?returnTo=${encodeURIComponent(`/${locale}
         <svg class="home-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </summary>
       <ul class:list={["home-header-links", { "home-header-dropdown home-header-panel": !mobile }]}>
-        {links.map(({ tool, label: toolLabel }) => <li><a href={appLink(locale, tool)}>{toolLabel}</a></li>)}
+        {links.map(({ tool, icon, label: toolLabel }) => (
+          <li>
+            <a href={appLink(locale, tool)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href={`/home/navigation-icons.svg#${icon}`} /></svg>
+              {toolLabel}
+            </a>
+          </li>
+        ))}
       </ul>
     </details>
   ))}
   <a class="home-header-control" href={appLink(locale, "/inspiration")}>{header.inspiration}</a>
-  <a class="home-header-control" href="#pricing">{t.pricing}</a>
-  <a class="home-header-control" href="#questions">FAQ</a>
+  <a class="home-header-control" href={`${homePath}#pricing`}>{t.pricing}</a>
+  <a class="home-header-control" href={`${homePath}#questions`}>FAQ</a>
   {mobile && <>
-    <a class="home-header-control home-mobile-guide" href={appLink(locale, "/docs")}>{header.guide}</a>
-    <a class="home-header-control" href={signIn}>{t.signIn}</a>
+    <a class="home-header-control home-mobile-guide" href={sitePath(locale, "creation-guide")}>{header.guide}</a>
   </>}
 </nav>

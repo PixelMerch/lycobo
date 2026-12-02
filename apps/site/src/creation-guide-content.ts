@@ -1,7 +1,5 @@
-import { defineMessages } from "../../i18n/messages";
-
 /** 按已接通的工具维护中英文指南、操作步骤和结果说明。 */
-export const creationGuideMessages = defineMessages({
+export const creationGuideMessages = {
   "zh-CN": {
     contents: "目录",
     intro: "按图片用途选择工具，查看操作步骤。",
@@ -58,4 +56,4 @@ export const creationGuideMessages = defineMessages({
       "If a batch partly fails, you can still download completed images. Credits are returned for confirmed failures. Retry from history when available.",
     ],
   },
-});
+} as const;

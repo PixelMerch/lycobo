@@ -66,12 +66,17 @@ export function StudioShell() {
   const session = useEnterpriseSession();
   const signedIn = !!session.data;
   const routeNeedsLogin = !publicNavigation && !signedIn;
-  if (routeNeedsLogin && !session.isPending)
+  if (routeNeedsLogin)
     return (
-      <Navigate
-        to={loginHref(`${location.pathnameWithLocale}${location.search}${location.hash}`)}
-        replace
-      />
+      <>
+        <PageLoading />
+        {!session.isPending && (
+          <Navigate
+            to={loginHref(`${location.pathnameWithLocale}${location.search}${location.hash}`)}
+            replace
+          />
+        )}
+      </>
     );
   return (
     <div
@@ -79,16 +84,12 @@ export function StudioShell() {
       data-workspace-site-header={workspace || undefined}
       data-public-site-header={publicNavigation || undefined}
     >
-      {workspace && (signedIn || session.isPending) && (
+      {workspace && (
         <header className="workspace-site-header">
           <Link href={publicSiteUrl(locale)} className="workspace-site-brand" aria-label={t.home}>
-            <img src="/brand/lycobo-landing.svg" width={155} height={46} alt="Lycobo" />
+            <img src="/brand/lycobo-header-wordmark.svg" width={88} height={22} alt="Lycobo" />
           </Link>
-          <SiteHeaderControls
-            account={session.data}
-            accountPending={session.isPending}
-            showWorkspaceLink={false}
-          />
+          <SiteHeaderControls account={session.data} showWorkspaceLink={false} />
         </header>
       )}
       {publicNavigation && (
@@ -101,7 +102,9 @@ export function StudioShell() {
       {!publicNavigation && !workspace && (
         <StudioHeader account={session.data} accountPending={session.isPending} />
       )}
-      <main className="main-content">{routeNeedsLogin ? <PageLoading /> : <Outlet />}</main>
+      <main className="main-content">
+        <Outlet />
+      </main>
       <RealtimeEvents />
       {signedIn && <AccountOverlayHost />}
       {signedIn && <AssetLibraryHost />}

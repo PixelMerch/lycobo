@@ -5,6 +5,7 @@ import {
   refundMessages,
   termsMessages,
 } from "@lycoboai/site-content";
+import { creationGuideMessages } from "./creation-guide-content";
 import { homeCopy } from "./home-content";
 
 export const locales = ["en", "zh-CN"] as const;
@@ -62,7 +63,13 @@ export const featureSlugs = [
   "textile-variations",
 ] as const;
 export const policySlugs = ["privacy", "terms", "refund-policy"] as const;
-export const pageSlugs = [...featureSlugs, "pricing", "faq", ...policySlugs] as const;
+export const pageSlugs = [
+  ...featureSlugs,
+  "pricing",
+  "faq",
+  "creation-guide",
+  ...policySlugs,
+] as const;
 export type SiteSlug = (typeof pageSlugs)[number];
 export type FeatureSlug = (typeof featureSlugs)[number];
 export type PolicySlug = (typeof policySlugs)[number];
@@ -76,11 +83,11 @@ export const copy = {
     regularPrices: "Standard pack prices",
     checkoutNote: "Current offers, taxes, and the final total appear at checkout.",
     credits: "credits",
-    topUp: "Open workspace to top up",
+    topUp: "Choose a credit pack",
     faq: "Frequently asked questions",
     faqDescription:
       "Learn how to choose reference photos, plan product image sets, and use credits in Lycobo.",
-    signIn: "Sign in",
+    workspace: "Open workspace",
     start: "Start creating",
     language: "简体中文",
     navigation: "Main navigation",
@@ -89,19 +96,37 @@ export const copy = {
     questions: [
       [
         "What can I create from one product photo?",
-        "Create a main image, a lifestyle scene, or a close-up. For bedding, you can also create front, overhead, and fabric-detail views.",
+        "Create main images, lifestyle scenes, and close-ups, or match a reference style. Bedding supports front, overhead, and fabric detail views.",
       ],
       [
-        "Can I review the plan before generating?",
-        "The image set planner shows the prompt and references for each shot. Edit the plan and select the shots you want to generate.",
+        "What kind of product photo works best?",
+        "Use a sharp, evenly lit photo of the whole product. Add a close-up for materials or patterns.",
       ],
       [
-        "How many credits does an image cost?",
-        `Each generated image uses ${imageUnitCredits} credits. The workspace shows the total before you submit the task.`,
+        "Can I review and edit a plan before generating?",
+        "The image set planner lists each shot with its prompt and references. Edit them, then select the shots to generate.",
       ],
       [
-        "What happens when generation fails?",
-        "Credits for confirmed failed images are returned to the account that was charged.",
+        "How many credits does a generation cost?",
+        `Each image costs ${imageUnitCredits} credits, including in batches. Prompt optimization shows its own cost. Check the total before submitting and the charge in Credit history.`,
+      ],
+      [
+        "Where can I see the credit packs?",
+        "Choose a pack in the pricing section and sign in to continue to checkout.",
+        "/en#pricing",
+        "View credit pack prices",
+      ],
+      [
+        "Do I get my credits back if generation fails?",
+        "Credits for confirmed failed images return to the account that was charged. See Credit history for the refund.",
+        "/en/refund-policy",
+        "Read the Refund Policy",
+      ],
+      [
+        "Who can see the images I upload?",
+        "Images are stored privately and restricted by workspace permissions. When you generate, the model provider processes the relevant prompts and reference images.",
+        "/en/privacy",
+        "Read the Privacy Policy",
       ],
     ],
   },
@@ -113,10 +138,10 @@ export const copy = {
     regularPrices: "积分包常规价格",
     checkoutNote: "实际优惠、适用税费及付款金额以结账页为准。",
     credits: "积分",
-    topUp: "前往工作台充值",
+    topUp: "选择积分包",
     faq: "常见问题",
     faqDescription: "了解如何选参考图、规划商品套图，以及 Lycobo 积分如何使用。",
-    signIn: "登录",
+    workspace: "进入工作台",
     start: "开始创作",
     language: "English",
     navigation: "主导航",
@@ -125,17 +150,38 @@ export const copy = {
     questions: [
       [
         "一张商品图能做出哪些效果？",
-        "可以做商品主图、场景图和细节图。床品也支持正面图、俯拍图和面料特写。",
+        "可以做主图、场景图和细节图，也能匹配参考图的风格。床品支持正面、俯拍和面料特写。",
+      ],
+      [
+        "上传什么样的商品图效果更好？",
+        "选光线均匀、商品完整入镜的清晰照片。需要突出材质或花纹时，再补充特写。",
       ],
       [
         "可以先看方案，再生成吗？",
-        "套图计划会先列出每张图的提示词和参考图。可以修改方案，再勾选要生成的图片。",
+        "套图计划会先列出每张图的提示词和参考图。你可以调整，再勾选要生成的图片。",
       ],
       [
-        "生成一张图片需要多少积分？",
-        `每张图消耗 ${imageUnitCredits} 积分。工作台会在提交前显示总消耗。`,
+        "一次生成要用多少积分？",
+        `每张图片消耗 ${imageUnitCredits} 积分，批量按张数计算。提示词优化单独显示费用。提交前可查看所需积分，扣费记录见「积分明细」。`,
       ],
-      ["生成失败会退积分吗？", "确认失败的图片会将对应积分退回原扣款账户。"],
+      [
+        "在哪里查看充值积分包？",
+        "在价格区选择积分包，登录后即可前往付款。",
+        "/zh-CN#pricing",
+        "查看积分包价格",
+      ],
+      [
+        "生成失败后，积分会退回吗？",
+        "确认失败的图片会退回对应积分至原扣款账户。退款记录见「积分明细」。",
+        "/zh-CN/refund-policy",
+        "查看退款政策",
+      ],
+      [
+        "上传的图片谁能看到？",
+        "图片私密存储，按工作区权限访问。提交生成时，模型服务方会处理相关提示词和参考图。",
+        "/zh-CN/privacy",
+        "查看隐私政策",
+      ],
     ],
   },
 };
@@ -160,6 +206,8 @@ export function pageDetails(locale: SiteLocale, slug?: SiteSlug) {
   if (feature) return features[feature][locale];
   const policy = policySlugs.find((name) => name === slug);
   if (policy) return [policies[policy][locale].title, policies[policy][locale].intro] as const;
+  if (slug === "creation-guide")
+    return [homeCopy[locale].header.guide, creationGuideMessages[locale].intro] as const;
   if (slug === "pricing") return [t.pricing, t.pricingDescription] as const;
   if (slug === "faq") return [t.faq, t.faqDescription] as const;
   return [t.home, homeCopy[locale].seoDescription] as const;

@@ -4,7 +4,6 @@ import HomeFaq from "./home-faq.astro";
 import HomeFinish from "./home-finish.astro";
 import HomeGallery from "./home-gallery.astro";
 import HomePhotoProof from "./home-photo-proof.astro";
-import HomePlatformLoop from "./home-platform-loop.astro";
 import HomePricing from "./home-pricing.astro";
 import HomeWorkflows from "./home-workflows.astro";
 import "../styles/home-sections.css";
@@ -16,8 +15,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 ---
-<div class="home-showcase" id="tools">
-  <HomePlatformLoop locale={locale} />
+<div class="home-showcase">
   <HomePhotoProof locale={locale} />
   <HomeWorkflows locale={locale} />
   <HomeGallery locale={locale} />

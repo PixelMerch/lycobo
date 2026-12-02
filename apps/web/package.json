@@ -14,6 +14,7 @@
     "@heroui/react": "3.2.8",
     "@heroui/styles": "3.2.8",
     "@lycoboai/contracts": "workspace:*",
+    "@lycoboai/site-content": "workspace:*",
     "@rive-app/canvas-advanced": "2.54.0",
     "@tabler/icons-react": "3.52.0",
     "@tanstack/react-query": "5.107.1",

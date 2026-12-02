@@ -33,28 +33,13 @@ footer.home-footer {
   text-wrap: pretty;
 }
 .home-footer .home-footer-start {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding-inline: 18px;
-  border-radius: 12px;
   background: var(--home-ink);
   color: var(--home-lime);
-  font-size: 14px;
-  font-weight: 650;
-  text-decoration: none;
   transition: background-color 250ms ease;
 }
 .home-footer .home-footer-start:hover {
   background: var(--home-primary);
   text-decoration: none;
-}
-.home-footer-start span {
-  transition: translate 300ms var(--home-ease);
-}
-.home-footer-start:hover span {
-  translate: 3px 0;
 }
 .home-footer-top nav {
   display: grid;
@@ -72,7 +57,6 @@ footer.home-footer {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 44px;
   text-decoration: none;
 }
 .home-footer-top nav a::after {
@@ -109,20 +93,12 @@ footer.home-footer {
   margin: 0;
   color: #33422d;
 }
-.home-footer-locale {
+.home-footer-contact {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding-inline: 14px;
-  border: 1px solid #1d281b30;
-  border-radius: 999px;
   color: var(--home-ink);
-  text-decoration: none;
-  transition: background-color 250ms ease;
-}
-.home-footer-locale:hover {
-  background: #ffffff59;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .home-footer-mark {
   overflow: hidden;

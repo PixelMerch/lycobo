@@ -3,7 +3,7 @@ import { meshyReplay } from "./meshy-replay.mjs";
 
 const workspaceProxyTarget = process.env.DEV_SITE_WORKSPACE_PROXY ?? "http://127.0.0.1:5173";
 const workspaceRoutePattern =
-  /^\/(?:(?:en|zh-CN)\/)?(?:dashboard|commerce|workspace|login|history|canvas|projects|templates|library|chatdraw|design|video|inspiration|free-canvas|docs|checkout\/return|assets(?=\/?$))(?:\/|$)/;
+  /^\/(?:(?:en|zh-CN)\/)?(?:dashboard|commerce|workspace|login|history|canvas|projects|templates|library|chatdraw|design|video|inspiration|free-canvas|docs|checkout\/(?:buy|return)|assets(?=\/?$))(?:\/|$)/;
 
 /** 开发态镜像生产分流：在官网端口访问工作台路径时 307 跳转到本地工作台。 */
 function workspaceDevRedirect() {

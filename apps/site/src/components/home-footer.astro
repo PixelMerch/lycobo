@@ -1,16 +1,18 @@
 ---
+import { siteSupportEmail } from "@lycoboai/site-content";
 import { homeCopy } from "../home-content";
-import { appLink, copy, featureSlugs, features, type SiteLocale, sitePath } from "../site-pages";
+import { appLink, copy, featureSlugs, features, type SiteLocale, type SiteSlug, sitePath } from "../site-pages";
 import "../styles/home-footer.css";
 
-/** 首页页脚：品牌说明、工具与资源导航、法律链接和随滚动升起的大字标。 */
+/** 共用页脚：品牌说明、工具与资源导航、法律链接和随滚动升起的大字标。 */
 interface Props {
   locale: SiteLocale;
+  slug?: SiteSlug;
 }
-const { locale } = Astro.props;
+const { locale, slug } = Astro.props;
+const homePath = slug ? sitePath(locale) : "";
 const home = homeCopy[locale];
 const t = copy[locale];
-const otherLocale = locale === "en" ? "zh-CN" : "en";
 const year = new Date().getFullYear();
 ---
 <footer class="home-footer" data-home-footer>
@@ -18,8 +20,8 @@ const year = new Date().getFullYear();
     <div class="home-footer-top">
       <div class="home-footer-brand">
         <a class="home-brand" href={sitePath(locale)} aria-label="Lycobo"><img class="wordmark" src="/brand/lycobo-landing.svg" alt="Lycobo" width="112" height="33" loading="lazy" /></a>
-        <p>{home.hero.commerce.intro}</p>
-        <a class="home-footer-start" href={appLink(locale)}>{t.start} <span aria-hidden="true">→</span></a>
+        <p>{home.footerDescription}</p>
+        <a class="home-button-primary home-footer-start" href={appLink(locale)}>{t.start}</a>
       </div>
       <nav aria-label={home.footerTools}>
         <h2>{home.footerTools}</h2>
@@ -27,23 +29,36 @@ const year = new Date().getFullYear();
       </nav>
       <nav aria-label={home.footerExplore}>
         <h2>{home.footerExplore}</h2>
-        <a href="#examples">{t.examples}</a>
-        <a href="#pricing">{t.pricing}</a>
-        <a href="#questions">FAQ</a>
+        <a href={`${homePath}#examples`}>{t.examples}</a>
+        <a href={`${homePath}#pricing`}>{t.pricing}</a>
+        <a href={`${homePath}#questions`}>FAQ</a>
       </nav>
       <nav aria-label={t.legal.navigation}>
         <h2>{t.legal.navigation}</h2>
-        <a href={sitePath(locale, "terms")}>{t.legal.names.terms}</a>
-        <a href={sitePath(locale, "privacy")}>{t.legal.names.privacy}</a>
-        <a href={sitePath(locale, "refund-policy")}>{t.legal.names.refunds}</a>
+        <a href={sitePath(locale, "terms")} aria-current={slug === "terms" ? "page" : undefined}>{t.legal.names.terms}</a>
+        <a href={sitePath(locale, "privacy")} aria-current={slug === "privacy" ? "page" : undefined}>{t.legal.names.privacy}</a>
+        <a href={sitePath(locale, "refund-policy")} aria-current={slug === "refund-policy" ? "page" : undefined}>{t.legal.names.refunds}</a>
       </nav>
     </div>
     <div class="home-footer-bottom">
       <p>© {year} Lycobo. {home.rights}</p>
-      <a class="home-footer-locale" href={sitePath(otherLocale)} hreflang={otherLocale} lang={otherLocale}>{t.language}</a>
+      <a class="home-footer-contact" href={`mailto:${siteSupportEmail}`}>{siteSupportEmail}</a>
     </div>
   </div>
   <div class="home-footer-mark" aria-hidden="true">
     <img src="/brand/lycobo-footer-wordmark.svg" alt="" width="429" height="108" loading="lazy" data-footer-wordmark />
   </div>
 </footer>
+
+<script>
+  import { animate, scroll } from "motion";
+
+  // 字标随页脚进入视口轻微上浮；减少动态效果时使用样式表的静态字标。
+  const wordmark = document.querySelector<HTMLElement>("[data-footer-wordmark]");
+  if (wordmark && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    scroll(animate(wordmark, { y: ["45%", "0%"], opacity: [0.04, 0.16] }, { ease: "linear" }), {
+      target: wordmark,
+      offset: ["start end", "end end"],
+    });
+  }
+</script>

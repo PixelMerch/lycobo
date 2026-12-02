@@ -28,10 +28,7 @@ export function CreditOffer({ seconds }: { seconds: number }) {
   ];
   return (
     <div className="credit-offer">
-      <div>
-        <strong>{t.offerTitle}</strong>
-        <p>{t.offerEndsIn}</p>
-      </div>
+      <strong>{t.offerTitle}</strong>
       <div className="credit-offer-countdown" role="timer" aria-label={t.offerEndsIn}>
         {t.offerTimeUnits.map((unit, index) => (
           <span key={unit}>

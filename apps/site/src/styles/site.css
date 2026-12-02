@@ -160,18 +160,6 @@ summary {
   cursor: pointer;
 }
 
-.policy-content {
-  max-width: 760px;
-}
-
-.policy-content > section {
-  margin-bottom: 32px;
-}
-
-.policy-content li {
-  margin-bottom: 8px;
-}
-
 footer {
   min-height: 48px;
   background: #1c1c1c;

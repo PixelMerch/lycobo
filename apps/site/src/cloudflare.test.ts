@@ -16,6 +16,7 @@ describe("public site routing", () => {
     "/zh-CN/dashboard/commerce/smart-variation?task=old-task&view=detail",
     "/en/login?returnTo=%2Fen%2Fdashboard",
     "/en/workspace",
+    "/zh-CN/checkout/buy?pack=starter",
     "/en/inspiration",
     "/en/docs",
   ])("keeps the original path and query on %s", async (path) => {

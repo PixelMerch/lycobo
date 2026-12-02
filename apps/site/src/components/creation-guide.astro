@@ -1,0 +1,36 @@
+---
+import { creationGuideMessages } from "../creation-guide-content";
+import { homeCopy } from "../home-content";
+import { appLink, features, type SiteLocale } from "../site-pages";
+import ReadingLayout from "./reading-layout.astro";
+
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const guide = creationGuideMessages[locale];
+const tools = [
+  ["main-image", "create", "product-main-image"],
+  ["image-set", "variation", "product-image-set"],
+  ["textile-variations", "textile", "textile-variations"],
+  ["style-match", "replica", "style-match"],
+] as const;
+const sections = [
+  ...tools.map(([id, tool, slug]) => ({
+    id,
+    heading: features[slug][locale][0],
+    steps: guide.tools[tool],
+    href: appLink(locale, features[slug].tool),
+  })),
+  { id: "results", heading: guide.results, steps: guide.resultSteps, href: undefined },
+];
+---
+<ReadingLayout title={homeCopy[locale].header.guide} intro={guide.intro} contents={guide.contents} sections={sections}>
+  {sections.map(({ id, heading, steps, href }) => (
+    <section aria-labelledby={id}>
+      <h2 id={id} tabindex="-1">{heading}</h2>
+      <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+      {href && <p><a href={href}>{guide.openTool(heading)}</a></p>}
+    </section>
+  ))}
+</ReadingLayout>

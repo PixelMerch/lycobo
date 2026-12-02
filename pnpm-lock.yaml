@@ -232,6 +232,9 @@ importers:
       '@lycoboai/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@lycoboai/site-content':
+        specifier: workspace:*
+        version: link:../../packages/site-content
       '@rive-app/canvas-advanced':
         specifier: 2.54.0
         version: 2.54.0

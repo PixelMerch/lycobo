@@ -6,7 +6,7 @@ type SiteEnv = {
 
 const workspaceOrigin = "https://app.lycobo.com";
 const legacyWorkspacePath =
-  /^\/(?:(?:en|zh-CN)\/)?(?:dashboard|commerce|workspace|login|history|canvas|projects|templates|library|chatdraw|design|video|inspiration|free-canvas|docs|assets(?=\/?$))(?:\/|$)/;
+  /^\/(?:(?:en|zh-CN)\/)?(?:dashboard|commerce|workspace|login|history|canvas|projects|templates|library|chatdraw|design|video|checkout\/buy|inspiration|free-canvas|docs|assets(?=\/?$))(?:\/|$)/;
 const workspaceResources =
   /^\/(?:api|images|brand|fonts|integrations|auth|studio|assets)\/|^\/release\.json$/;
 const checkoutReturn = /^\/(?:(?:en|zh-CN)\/)?checkout\/return\/?$/;

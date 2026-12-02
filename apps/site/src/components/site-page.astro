@@ -1,4 +1,5 @@
 ---
+import { sitePhotoUrl } from "@lycoboai/site-content";
 import {
   appLink,
   copy,
@@ -12,6 +13,7 @@ import {
   type SiteSlug,
   sitePath,
 } from "../site-pages";
+import CreationGuide from "./creation-guide.astro";
 import HomeFooter from "./home-footer.astro";
 import HomeHeader from "./home-header.astro";
 import HomeHero from "./home-hero.astro";
@@ -38,11 +40,14 @@ const chinese = absolute(sitePath("zh-CN", slug));
 const defaultUrl = slug ? english : absolute("/");
 const imageBase = "https://static.lycobo.com/site-20261125";
 const feature = featureSlugs.find((key) => key === slug);
-const ogImage = feature
-  ? imageBase + features[feature].image
-  : absolute("/home/01-stone-anorak-model.webp").href;
+const featureImage = feature === "product-main-image" ? sitePhotoUrl("/workspace-covers/main-image-citron.webp") : feature && imageBase + features[feature].image;
+const ogImage = featureImage
+  ? featureImage
+  : sitePhotoUrl("/home/01-stone-anorak-model.webp");
 const policy = policySlugs.find((key) => key === slug);
 const policyId = policy === "refund-policy" ? "refunds" : policy;
+const readingSlug = slug === "creation-guide" ? slug : policy;
+const sharedChrome = !slug || Boolean(readingSlug);
 const showPricing = slug === "pricing";
 const showFaq = slug === "faq";
 const currency = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" });
@@ -54,7 +59,7 @@ const numbers = new Intl.NumberFormat(locale);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={slug ? "#121212" : "#cbfd6f"} />
+    <meta name="theme-color" content={slug ? "#121212" : "#0c423d"} />
     <title>{title} | Lycobo</title>
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
@@ -69,8 +74,8 @@ const numbers = new Intl.NumberFormat(locale);
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body class:list={{ "home-page": !slug }}>
-    {!slug ? <HomeHeader locale={locale} /> : <header class="site-header">
+  <body class:list={{ "site-chrome": sharedChrome, "home-page": !slug, "policy-page": readingSlug }}>
+    {sharedChrome ? <HomeHeader locale={locale} slug={readingSlug} /> : <header class="site-header">
       <a href={sitePath(locale)} aria-label="Lycobo"><img class="wordmark" src="/brand/lycobo-landing.svg" alt="Lycobo" width="112" height="24" /></a>
       <nav aria-label={t.navigation}>
         <a href={`${sitePath(locale)}#tools`}>{t.tools}</a>
@@ -79,22 +84,22 @@ const numbers = new Intl.NumberFormat(locale);
       </nav>
       <div class="header-actions">
         <a href={sitePath(otherLocale, slug)} hreflang={otherLocale} lang={otherLocale}>{t.language}</a>
-        <a href={appLink(locale, `/login?returnTo=${encodeURIComponent(`/${locale}/dashboard`)}`)}>{t.signIn}</a>
+        <a href={appLink(locale)}>{t.workspace}</a>
       </div>
     </header>}
-    <main id="main-content" tabindex="-1" class:list={[{ "policy-content": policy, "site-home": !slug }]}>
+    <main id="main-content" tabindex="-1" class:list={[{ "policy-content": readingSlug, "site-home": !slug }]}>
       {!slug ? <Fragment>
         <HomeHero locale={locale} />
         <HomeShowcase locale={locale} />
         <HomeScroll />
         <HomeMotion />
-      </Fragment> : <section class="intro" aria-labelledby="page-title">
+      </Fragment> : slug === "creation-guide" ? <CreationGuide locale={locale} /> : policy && policyId ? <PolicyBody id={policyId} document={policies[policy][locale]} locale={locale} /> : <section class="intro" aria-labelledby="page-title">
         <h1 id="page-title">{title}</h1>
         <p>{description}</p>
         {feature && <a class="button" href={appLink(locale, features[feature].tool)}>{t.start}</a>}
       </section>}
       {feature && <figure class="feature-image">
-        <img src={imageBase + features[feature].image} alt={title} width="960" height="540" decoding="async" />
+        <img src={featureImage} alt={title} width="960" height="540" decoding="async" />
         <figcaption>{t.examples}</figcaption>
       </figure>}
       {showPricing && <section id="pricing" aria-labelledby="pricing-title">
@@ -108,20 +113,19 @@ const numbers = new Intl.NumberFormat(locale);
           ))}
         </ul>
         <p>{t.checkoutNote}</p>
-        <a class="button" href={appLink(locale)}>{t.topUp}</a>
+        <a class="button" href={`${sitePath(locale)}#pricing`}>{t.topUp}</a>
       </section>}
       {showFaq && <section id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">{t.faq}</h2>
-        {t.questions.map(([question, answer]) => (
+        {t.questions.map(([question, answer, path, label]) => (
           <details>
             <summary>{question}</summary>
-            <p>{answer}</p>
+            <p>{answer}{path && <> <a href={path}>{label}</a></>}</p>
           </details>
         ))}
       </section>}
-      {policy && policyId && <PolicyBody id={policyId} document={policies[policy][locale]} locale={locale} />}
     </main>
-    {!slug ? <HomeFooter locale={locale} /> : <footer>
+    {sharedChrome ? <HomeFooter locale={locale} slug={readingSlug} /> : <footer>
       <a href={sitePath(locale)}>Lycobo</a>
       <nav aria-label={t.legal.navigation}>
         <a href={sitePath(locale, "terms")}>{t.legal.names.terms}</a>
