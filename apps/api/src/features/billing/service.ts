@@ -40,7 +40,12 @@ function checkoutReturnUrl(home: string, key: string, returnTo: string | undefin
 export function checkoutService(
   repository: BillingRepository,
   provider: PaymentProvider,
-  config: { products?: string | undefined; offerEnd?: string | undefined; successUrl: string },
+  config: {
+    products?: string | undefined;
+    offerEnd?: string | undefined;
+    successUrl: string;
+    trustedOrigins: readonly string[];
+  },
 ) {
   const products = readProducts(config.products);
   const offerEnd = creditOfferEnd(config.offerEnd);
@@ -70,7 +75,13 @@ export function checkoutService(
       const eligible = await repository.billingEmail(scope);
       return { packs: eligible ? available().map((pack) => pack.key) : [], offerEnd };
     },
-    async checkout(scope: ImageScope, key: string, packKey: string, returnTo?: string) {
+    async checkout(
+      scope: ImageScope,
+      key: string,
+      packKey: string,
+      returnTo?: string,
+      requestOrigin?: string,
+    ) {
       const pack = available().find(({ key }) => key === packKey);
       if (!pack) throw new BillingError("BILLING_UNAVAILABLE");
       // 已有渠道客户记录也要重新校验当前工作区的充值资格。
@@ -85,11 +96,13 @@ export function checkoutService(
       if (order.url) return { url: order.url };
       // Creem 的 request_id 用于关联订单。回执丢失时保留原订单，避免以同一单号新建收银台。
       if (!order.fresh) throw new BillingError("BILLING_UNAVAILABLE");
+      // 工作区弹窗需要同源通信，官网回跳也保留发起域名。只使用服务端信任的来源。
+      const returnOrigin = config.trustedOrigins.find((origin) => origin === requestOrigin);
       const checkout = await provider.checkout({
         ...pack,
         orderId: order.id,
         customerId: customer.customerId,
-        successUrl: checkoutReturnUrl(config.successUrl, key, returnTo),
+        successUrl: checkoutReturnUrl(returnOrigin ?? config.successUrl, key, returnTo),
       });
       await repository.saveBillingCheckout(scope, order.id, checkout);
       return { url: checkout.url };

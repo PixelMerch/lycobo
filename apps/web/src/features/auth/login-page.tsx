@@ -4,13 +4,12 @@ import { IconBuilding, IconChevronRight, IconX } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router";
-import { componentsMessages } from "../../components/components-messages";
-import { useCenteredDialogEntrance } from "../../components/overlays/use-centered-dialog-entrance";
 import { UiIcon } from "../../components/ui-icon";
 import { parseLocale } from "../../i18n/locale";
 import { localizedPath } from "../../i18n/locale-path";
 import { useLocale } from "../../i18n/locale-store";
 import { currentMessages, useMessages } from "../../i18n/messages";
+import { publicSiteUrl } from "../../lib/public-site-url";
 import { toast } from "../../lib/toast";
 import { type LegalDocumentId, legalPaths } from "../legal/legal-document";
 import { legalMessages } from "../legal/legal-messages";
@@ -27,12 +26,10 @@ export function LoginPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const locale = useLocale();
-  const surfaceMotion = useCenteredDialogEntrance();
   const backdropPress = useRef<{ id: number; x: number; y: number } | null>(null);
   const returnTo = safeLoginReturnTo(params.get("returnTo"));
   const destination = (user: EnterpriseIdentity) =>
     localizedPath(returnTo, parseLocale(user.preferredLocale) ?? locale);
-  if (session.isPending) return <LoginLoading />;
   if (session.data && params.get("reauth") !== "1")
     return (
       <SignedInRedirect
@@ -41,7 +38,8 @@ export function LoginPage() {
       />
     );
   const closeLogin = () => {
-    void navigate(localizedPath("/", locale), { replace: true });
+    const purchase = new URL(returnTo, window.location.origin).pathname.endsWith("/checkout/buy");
+    window.location.replace(publicSiteUrl(locale, purchase ? "#pricing" : ""));
   };
   return (
     <main
@@ -68,10 +66,11 @@ export function LoginPage() {
         backdropPress.current = null;
       }}
     >
-      <motion.div className="login-shell" {...surfaceMotion}>
+      <div className="login-shell">
         <LoginMediaPanel />
         <section className="login-stage">
           <LoginCard
+            sessionPending={session.isPending}
             returnTo={localizedPath(returnTo, locale)}
             socialFailed={params.get("oauth") === "failed"}
             onClose={closeLogin}
@@ -80,46 +79,26 @@ export function LoginPage() {
             }}
           />
         </section>
-      </motion.div>
+      </div>
     </main>
   );
 }
 
-function LoginLoading() {
-  const t = useMessages(componentsMessages);
+/** 会话加载期间只占位登录控件，沿用正式表单的标题、协议和间距。 */
+function LoginMethodsLoading() {
+  const t = useMessages(authMessages);
   return (
-    <main className="login-page" aria-busy="true" aria-label={t.loading}>
-      <div className="login-shell" aria-hidden="true">
-        <Skeleton className="login-media" animationType="none" />
-        <section className="login-stage">
-          <div className="login-panel login-face">
-            <header className="login-header">
-              <Skeleton className="login-logo-badge" animationType="none" />
-              <Skeleton className="login-loading-title" animationType="none" />
-            </header>
-            <div className="login-body">
-              <div className="login-methods">
-                <div className="login-social-methods">
-                  <Skeleton className="login-loading-field" animationType="none" />
-                  <Skeleton className="login-loading-field" animationType="none" />
-                </div>
-                <div className="login-divider">
-                  <Skeleton className="login-loading-caption" animationType="none" />
-                </div>
-                <div className="login-fields">
-                  <Skeleton className="login-loading-field" animationType="none" />
-                  <Skeleton className="login-loading-field" animationType="none" />
-                </div>
-              </div>
-              <Skeleton className="login-loading-enterprise" animationType="none" />
-            </div>
-            <div className="login-agreement">
-              <Skeleton className="login-loading-agreement" animationType="none" />
-            </div>
-          </div>
-        </section>
+    <div className="login-methods" aria-hidden="true">
+      <div className="login-social-methods">
+        <Skeleton className="login-loading-field" animationType="none" />
+        <Skeleton className="login-loading-field" animationType="none" />
       </div>
-    </main>
+      <span className="login-divider">{t.or}</span>
+      <div className="login-fields">
+        <Skeleton className="login-loading-field" animationType="none" />
+        <Skeleton className="login-loading-field" animationType="none" />
+      </div>
+    </div>
   );
 }
 
@@ -151,12 +130,14 @@ function SignedInRedirect({ to, socialSignedIn }: { to: string; socialSignedIn: 
 
 /** 右侧登录容器：正面依次为 Google、Apple、邮箱与企业账号入口，切换后显示企业账号表单。 */
 export function LoginCard({
+  sessionPending,
   returnTo,
   socialFailed,
   onClose,
   onLoginSuccess,
   titleId = "login-title",
 }: {
+  sessionPending: boolean;
   returnTo: string;
   socialFailed: boolean;
   onClose: () => void;
@@ -168,6 +149,28 @@ export function LoginCard({
   const [returned, setReturned] = useState(false);
   const reduceMotion = useReducedMotion();
   const t = useMessages(authMessages);
+  const personalControls = (
+    <>
+      {sessionPending ? (
+        <LoginMethodsLoading />
+      ) : (
+        <LoginMethods returnTo={returnTo} failed={socialFailed} onLoginSuccess={onLoginSuccess} />
+      )}
+      {/* 企业账号是次要入口，放在其他方式下方。 */}
+      <Button
+        variant="ghost"
+        size="lg"
+        className="login-enterprise-trigger"
+        isDisabled={sessionPending}
+        onPress={() => setEnterprise(true)}
+        autoFocus={returned}
+      >
+        <UiIcon icon={IconBuilding} />
+        {t.enterpriseLogin}
+        <UiIcon icon={IconChevronRight} />
+      </Button>
+    </>
+  );
   return (
     <div className="login-panel">
       <Button
@@ -195,7 +198,7 @@ export function LoginCard({
             </span>
             <h1 id={titleId}>{enterprise ? t.enterpriseTitle : t.title}</h1>
           </header>
-          <div className="login-body">
+          <div className="login-body" aria-busy={sessionPending}>
             {enterprise ? (
               <EnterpriseLogin
                 onBack={() => {
@@ -205,25 +208,7 @@ export function LoginCard({
                 onLoginSuccess={onLoginSuccess}
               />
             ) : (
-              <>
-                <LoginMethods
-                  returnTo={returnTo}
-                  failed={socialFailed}
-                  onLoginSuccess={onLoginSuccess}
-                />
-                {/* 企业账号是次要入口，放在其他方式下方。 */}
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="login-enterprise-trigger"
-                  onPress={() => setEnterprise(true)}
-                  autoFocus={returned}
-                >
-                  <UiIcon icon={IconBuilding} />
-                  {t.enterpriseLogin}
-                  <UiIcon icon={IconChevronRight} />
-                </Button>
-              </>
+              personalControls
             )}
           </div>
           {enterprise && <p className="login-support">{t.support}</p>}

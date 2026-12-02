@@ -42,15 +42,16 @@ function activeBilling(env: CloudflareEnv & OptionalBindings, trustedOrigin: str
 function cloudflareBilling(
   env: CloudflareEnv & OptionalBindings,
   repository: Awaited<ReturnType<typeof openCloudflareRuntime>>["repository"],
-  trustedOrigin: string | undefined,
+  trustedOrigins: readonly string[],
 ) {
-  const configured = activeBilling(env, trustedOrigin);
+  const configured = activeBilling(env, trustedOrigins[0]);
   const checkout =
     configured &&
     checkoutService(repository, configured.provider, {
       products: env.BILLING_PRODUCTS,
       offerEnd: env.BILLING_OFFER_END_AT,
       successUrl: configured.successUrl,
+      trustedOrigins,
     });
   const billingWebhooks = env.CREEM_WEBHOOK_SECRET
     ? creemWebhookRoutes(
@@ -118,7 +119,7 @@ export async function serveCloudflareApi(
     if (env.IMAGE_WEBHOOK_ENABLED === "true" && !webhook)
       throw new Error("WEBHOOK_CONFIGURATION_REQUIRED");
     const { policy, repository, store, uploads } = runtime;
-    const billingRuntime = cloudflareBilling(env, repository, auth.config.origins[0]);
+    const billingRuntime = cloudflareBilling(env, repository, auth.config.origins);
     const app = createApp(
       (event) => console.error(event),
       {

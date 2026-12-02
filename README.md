@@ -35,7 +35,7 @@ docker compose up --build
 # 后续启动只需 docker compose up
 ```
 
-访问 <http://localhost:8081/>。Compose 提供本地 PostgreSQL、私有 S3 与 Node API／独立消费者／图片服务／Vite。首次运行需显式迁移本地数据库，启动器过滤线上基础设施凭据；真实生图按模型开关启用并消耗供应商额度。图片通过 `http://127.0.0.1:8791` 签名读取。账号、积分和图片需本地准备；详见 [本地开发](docs/development.md)。
+Astro 官网落地页访问 <http://localhost:8081/>（同时映射 4321），工作台访问 <http://localhost:5173/>，管理后台访问 <http://127.0.0.1:8082/>。首次运行需显式迁移本地 PostgreSQL，管理后台使用独立的管理员账号。工作台图片通过 `http://127.0.0.1:8791` 签名读取，真实生图按模型开关启用并消耗供应商额度。 [本地开发](docs/development.md) · [后台登录与账号初始化](docs/admin.md#docker-启动)
 
 **Cloudflare 运行目标**：`dev` 使用 `lycobo` Worker 承接前端、Hono API、私有资源和可休眠 WebSocket，独立 `lycobo-images` Worker 消费图片 Queue 并执行恢复 Cron，Images binding 处理图片。图片生成和提示词优化已开启，视频关闭；配置与验证边界见 [Cloudflare 运行与部署](docs/releasing.md#cloudflare-运行与部署)。
 

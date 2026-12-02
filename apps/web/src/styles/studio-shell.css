@@ -149,15 +149,6 @@
     backdrop-filter: none;
   }
 }
-.topbar[data-landing="true"] {
-  margin-bottom: calc(-1 * var(--header-height));
-}
-.topbar[data-landing="true"][data-scrolled="true"] {
-  margin-bottom: calc(4px - var(--header-height));
-}
-.topbar[data-landing="true"] + .main-content .lp-hero {
-  padding-top: calc(72px + var(--header-height));
-}
 .topbar .brand {
   flex: none;
 }

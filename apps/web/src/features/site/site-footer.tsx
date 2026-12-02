@@ -28,9 +28,13 @@ export function SiteFooter() {
             <div className="site-footer-group" key={title}>
               <h2>{title}</h2>
               <ul>
-                {links.map(({ path, label }) => (
-                  <li key={path}>
-                    <RouteLink to={path}>{label}</RouteLink>
+                {links.map((item) => (
+                  <li key={"href" in item ? item.href : item.path}>
+                    {"href" in item ? (
+                      <Link href={item.href}>{item.label}</Link>
+                    ) : (
+                      <RouteLink to={item.path}>{item.label}</RouteLink>
+                    )}
                   </li>
                 ))}
               </ul>

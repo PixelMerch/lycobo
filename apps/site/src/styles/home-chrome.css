@@ -1,0 +1,285 @@
+.home-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.home-skip {
+  position: fixed;
+  z-index: 5;
+  top: 8px;
+  left: 12px;
+  padding: 10px 16px;
+  transform: translateY(-150%);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--home-ink);
+}
+.home-skip:focus {
+  transform: none;
+}
+
+.site-header.home-header {
+  --home-header-inset: 12px;
+  --home-nav-padding: 11px;
+  --home-header-control-hover: #ffffff14;
+  --home-header-panel-tint: rgb(62 104 96 / 32%);
+  --home-header-panel-hover: #ffffff14;
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  inset-inline: 0;
+  display: grid;
+  /* 首项文字前依次是顶栏内边距、品牌列、列间距和控件内边距。 */
+  grid-template-columns:
+    minmax(
+      max-content,
+      calc(var(--home-title-edge, 20vw) - 2 * var(--home-header-inset) - var(--home-nav-padding))
+    )
+    max-content minmax(max-content, 1fr);
+  gap: var(--home-header-inset);
+  min-height: var(--home-header-height);
+  box-sizing: border-box;
+  padding: 7px var(--home-header-inset);
+  background: transparent;
+  color: var(--home-hero-ink);
+  color-scheme: dark;
+}
+
+.home-header .home-header-nav {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.home-header .home-header-actions {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+.home-header :is(a, summary):focus-visible,
+.home-footer a:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 2px;
+}
+.home-header-control,
+.home-header-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 11px;
+  border-radius: 9px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.home-header-nav .home-header-control {
+  padding-inline: var(--home-nav-padding);
+}
+.home-header summary {
+  cursor: pointer;
+  list-style: none;
+}
+.home-header summary::-webkit-details-marker {
+  display: none;
+}
+.home-header-control svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.home-header-control .home-header-chevron {
+  width: 13px;
+  height: 13px;
+}
+.home-header details[open] > summary .home-header-chevron {
+  rotate: 180deg;
+}
+.home-header-guide {
+  justify-content: center;
+  min-width: var(--home-control-height);
+}
+.home-header-accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.home-header a:hover {
+  text-decoration: none;
+}
+.home-header-control:hover,
+.home-header details[open] > summary {
+  background: var(--home-header-control-hover);
+}
+.home-header-nav > details,
+.home-header-language {
+  position: relative;
+}
+.home-header-links {
+  margin: 0;
+  list-style: none;
+}
+.home-header-panel {
+  box-sizing: border-box;
+  padding: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: #2b2b2b;
+  color: #f6f6f4;
+  box-shadow: 0 8px 22px #00141126;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .home-header-panel {
+    background: var(--home-header-panel-tint);
+    -webkit-backdrop-filter: blur(24px) saturate(1.1) brightness(0.72);
+    backdrop-filter: blur(24px) saturate(1.1) brightness(0.72);
+  }
+}
+.home-header-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+}
+/* 补齐按钮与面板之间的悬停区域，经过 4px 留白时仍可进入菜单。 */
+.home-header-dropdown::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 100%;
+}
+.home-header-language .home-header-dropdown {
+  right: 0;
+  left: auto;
+}
+.home-header-language[open] > .home-header-dropdown {
+  display: grid;
+  row-gap: 4px;
+}
+.home-header-panel a:hover,
+.home-header-panel a[aria-current],
+.home-header-panel .home-header-control:hover,
+.home-header-panel details[open] > summary {
+  background: var(--home-header-panel-hover);
+}
+.home-header-links a {
+  display: flex;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.home-header-links svg {
+  flex: none;
+  color: #e0e1de;
+}
+.home-header-actions > .home-header-start {
+  background: var(--home-hero-ink);
+  color: var(--home-ink);
+}
+.home-header-actions > .home-header-start:hover {
+  background: #fff;
+}
+.home-header .home-brand {
+  justify-self: start;
+}
+.home-header[data-dark] {
+  --home-header-control-hover: #ffffff18;
+  --home-header-panel-tint: rgb(42 46 44 / 74%);
+  --home-header-panel-hover: #ffffff18;
+  color: #f2f2f2;
+}
+/* 顶栏单独采样背景，让悬浮面板能继续模糊下方的照片和正文。 */
+.home-page .home-header[data-dark]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #151515b3;
+  -webkit-backdrop-filter: blur(20px) saturate(0.85);
+  backdrop-filter: blur(20px) saturate(0.85);
+}
+.home-header[data-dark] .header-actions > .home-header-start {
+  background: var(--home-lime);
+  color: var(--home-ink);
+}
+.home-header[data-dark] .header-actions > .home-header-start:hover {
+  background: #e5ffba;
+}
+.home-mobile-menu {
+  display: none;
+  border: 0;
+  padding: 0;
+}
+.home-mobile-guide {
+  display: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home-page .home-header[data-dark]::before {
+    background: #191d17;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .home-header-panel {
+    background: #2b2b2b;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (min-width: 1041px) and (max-width: 1120px) {
+  .site-header.home-header {
+    --home-nav-padding: 7px;
+  }
+}
+
+@media (max-width: 1040px) {
+  .site-header.home-header {
+    grid-template-columns: auto 1fr;
+    gap: 4px;
+  }
+  .home-header .home-header-nav {
+    display: none;
+  }
+  .home-header .wordmark {
+    width: clamp(64px, 18vw, 88px);
+    height: auto;
+  }
+  .home-header-language > summary,
+  .home-mobile-menu > summary {
+    display: grid;
+    place-items: center;
+    width: var(--home-control-height);
+    padding: 0;
+  }
+  .home-header-language > summary :is(span, .home-header-chevron) {
+    display: none;
+  }
+  .home-mobile-menu {
+    display: block;
+  }
+  .home-header .home-mobile-nav {
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    display: grid;
+    gap: 0;
+    width: min(282px, calc(100vw - 24px));
+    max-height: calc(100svh - var(--home-header-height) - 12px);
+    overflow: auto;
+  }
+  .home-mobile-nav summary {
+    display: flex;
+    justify-content: space-between;
+  }
+  .home-mobile-nav .home-header-links {
+    padding: 0 0 4px 12px;
+  }
+}
+@media (max-width: 385px) {
+  .home-header-actions > .home-header-guide {
+    display: none;
+  }
+  .home-mobile-guide {
+    display: inline-flex;
+  }
+}

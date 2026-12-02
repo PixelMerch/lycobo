@@ -1,0 +1,51 @@
+/* HeroUI primary Table: one rounded well with an inset, rounded data surface. */
+.admin-shell .table-root.table-root--primary {
+  background: var(--surface-secondary);
+  padding: 0 4px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-table);
+  overflow: clip;
+  box-shadow: none;
+}
+.admin-shell .table-root.table-root--primary .table__content {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.admin-shell .table-root.table-root--primary .table__body tr:first-child td:first-child {
+  border-start-start-radius: var(--radius-table);
+}
+.admin-shell .table-root.table-root--primary .table__body tr:first-child td:last-child {
+  border-start-end-radius: var(--radius-table);
+}
+.admin-shell .table-root.table-root--primary .table__body tr:last-child td:first-child {
+  border-end-start-radius: var(--radius-table);
+}
+.admin-shell .table-root.table-root--primary .table__body tr:last-child td:last-child {
+  border-end-end-radius: var(--radius-table);
+}
+/* React Aria's empty placeholder cell has no .table__cell class. Give it
+ * the same data surface so the gray table well never fills the empty body. */
+.admin-shell .table-root.table-root--primary .table__body[data-empty="true"] > tr > td {
+  height: 144px;
+  padding: 0;
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Data rows share one density across management and model tables. */
+.admin-shell .table__body:not([data-empty="true"]) > .table__row {
+  height: var(--admin-table-row-height);
+}
+.admin-shell .table__body:not([data-empty="true"]) > .table__row > .table__cell {
+  height: var(--admin-table-row-height);
+  padding-block: 4px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+@media (pointer: coarse) {
+  .admin-shell .table__body:not([data-empty="true"]) > .table__row > .table__cell {
+    padding-block: 2px;
+  }
+}

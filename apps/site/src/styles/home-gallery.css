@@ -1,0 +1,150 @@
+/* 首页示例墙：两行反向跑马灯、边缘渐隐、悬停品类标签和原图对比。 */
+.home-example-wall {
+  --home-gallery-width: 260px;
+  --home-gallery-height: 336px;
+  --home-gallery-gap: 12px;
+  --home-gallery-cycle: 84000ms;
+  padding: clamp(52px, 6vw, 84px) 0 clamp(56px, 6vw, 84px);
+}
+.home-example-wall h2 {
+  max-width: min(1180px, calc(100% - 40px));
+  margin: 0 auto clamp(28px, 3.5vw, 44px);
+  font-size: clamp(32px, 4.6vw, 64px);
+  font-weight: 640;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-wrap: balance;
+}
+.home-example-wall h2:lang(zh-CN) {
+  letter-spacing: -0.02em;
+}
+.home-example-grid {
+  position: relative;
+  display: grid;
+  gap: var(--home-gallery-gap);
+  overflow-x: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.home-example-row,
+.home-example-group {
+  display: flex;
+  width: max-content;
+}
+.home-example-group {
+  flex: none;
+  gap: var(--home-gallery-gap);
+  padding-inline-end: var(--home-gallery-gap);
+}
+.home-example-card {
+  position: relative;
+  flex: 0 0 var(--home-gallery-width);
+  width: var(--home-gallery-width);
+  height: var(--home-gallery-height);
+  margin: 0;
+  overflow: clip;
+  border-radius: 14px;
+  background: #1b1d1a;
+}
+.home-example-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    scale 700ms var(--home-ease),
+    opacity 500ms ease;
+}
+.home-example-card .home-example-original {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.home-example-card figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 620;
+  pointer-events: none;
+}
+.home-example-card figcaption span {
+  padding: 5px 10px;
+  border: 1px solid #ffffff2b;
+  border-radius: 999px;
+  background: #121411b3;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 300ms ease,
+    translate 400ms var(--home-ease);
+}
+.home-example-card figcaption .home-example-badge {
+  border-color: #cbfd6f66;
+  color: var(--home-lime);
+  opacity: 1;
+  translate: none;
+}
+.home-example-card:hover img {
+  scale: 1.05;
+}
+.home-example-card:hover figcaption span {
+  opacity: 1;
+  translate: none;
+}
+.home-example-pair:hover .home-example-original {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-example-row {
+    animation: home-gallery-marquee var(--home-gallery-cycle) linear infinite paused;
+  }
+  .home-example-row:nth-child(even) {
+    animation-direction: reverse;
+  }
+  .home-example-wall[data-in-view] .home-example-row {
+    animation-play-state: running;
+  }
+  @media (hover: hover) {
+    .home-example-wall[data-in-view] .home-example-grid:hover .home-example-row {
+      animation-play-state: paused;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-example-grid {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .home-example-group[aria-hidden] {
+    display: none;
+  }
+}
+@media (hover: none) {
+  .home-example-card figcaption span {
+    opacity: 1;
+    translate: none;
+  }
+}
+@keyframes home-gallery-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 840px) {
+  .home-example-wall {
+    --home-gallery-width: 172px;
+    --home-gallery-height: 224px;
+    --home-gallery-gap: 8px;
+    --home-gallery-cycle: 58000ms;
+  }
+}

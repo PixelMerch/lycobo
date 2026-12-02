@@ -1,0 +1,369 @@
+/* 首页价格区：深色光晕背景、积分包卡片、推荐档流光边框和单张成本条。 */
+.home-pricing {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(56px, 6.5vw, 92px) 20px clamp(56px, 6.5vw, 92px);
+}
+.home-pricing-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(#ffffff08 1px, transparent 1px) center / 56px 56px,
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px) center / 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 80%);
+}
+.home-pricing-glow span {
+  position: absolute;
+  width: min(820px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(110px);
+}
+.home-pricing-glow span:first-child {
+  top: 4%;
+  left: 50%;
+  translate: -70% 0;
+  background: #cbfd6f;
+  opacity: 0.16;
+}
+.home-pricing-glow span:last-child {
+  right: -8%;
+  bottom: -20%;
+  background: #9aefd7;
+  opacity: 0.12;
+}
+.home-pricing-head {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  max-width: 860px;
+  margin-inline: auto;
+  text-align: center;
+}
+.home-pricing-head h2 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 640;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.home-pricing-head h2:lang(zh-CN) {
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+.home-pricing-head > p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: clamp(15px, 1.25vw, 18px);
+  text-wrap: balance;
+}
+.home-pricing-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.home-pricing-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 12px 16px;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: #ffffff08;
+  color: #d4dccd;
+  font-size: 14px;
+}
+.home-pricing-facts svg {
+  width: 18px;
+  height: 18px;
+  color: var(--home-lime);
+}
+.home-pricing-facts strong {
+  color: #fff;
+  font-weight: 680;
+}
+
+.home-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  width: min(1560px, 100%);
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1400px;
+}
+.home-plan {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto auto auto auto;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 28px 24px 24px;
+  box-sizing: border-box;
+  border: 1px solid #ffffff1a;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #1d211b, #141613);
+  box-shadow: 0 30px 60px -36px #000;
+  transition:
+    translate 400ms var(--home-ease),
+    border-color 300ms ease,
+    box-shadow 400ms ease;
+}
+.home-plan:hover {
+  border-color: #cbfd6f55;
+  box-shadow:
+    0 40px 70px -36px #000,
+    0 0 60px -24px #cbfd6f55;
+  translate: 0 -8px;
+}
+.home-plan h3 {
+  margin: 0;
+  padding-inline-end: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.home-plan-desc {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.home-plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin: 18px 0 0;
+  color: #fff;
+  font-size: clamp(32px, 3.1vw, 48px);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.home-plan-price > small {
+  font-size: 0.5em;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+.home-plan-credits {
+  margin: 0;
+  color: var(--home-lime);
+  font-size: 15px;
+  font-weight: 650;
+}
+.home-plan-price s,
+.home-plan-credits small {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+.home-plan-price s {
+  margin-inline-start: 6px;
+  opacity: 0.75;
+}
+.home-plan-credits small {
+  display: block;
+  margin-top: 4px;
+}
+.home-plan-meta {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #ffffff14;
+  color: #d4dccd;
+  font-size: 14px;
+  list-style: none;
+}
+.home-plan-meta li::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 10px;
+  border-radius: 50%;
+  background: var(--home-lime);
+  content: "";
+  vertical-align: middle;
+}
+.home-plan-save {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.home-plan-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff12;
+}
+.home-plan-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-accent-gradient);
+  width: var(--regular-width);
+  transform-origin: left;
+}
+.home-plan-save small {
+  color: #aeb8a6;
+  font-size: 12px;
+}
+.home-plan-action {
+  margin-top: 14px;
+  border: 1px solid #ffffff26;
+  background: #ffffff0a;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+.home-plan-action:hover {
+  background: var(--home-lime);
+  color: var(--home-ink);
+}
+.home-plan-badge {
+  position: static;
+  width: fit-content;
+  padding: 4px 10px;
+  border: 1px solid #cbfd6f55;
+  border-radius: 999px;
+  background: #cbfd6f1a;
+  color: var(--home-lime);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* 推荐档：青柠渐变底、深色文字、流光边框和常驻光晕。 */
+.home-plan-featured {
+  border-color: transparent;
+  background:
+    radial-gradient(120% 80% at 20% 0%, #f1ffd6, transparent 60%),
+    linear-gradient(160deg, var(--home-lime), #b8f58a 55%, var(--home-mint));
+  color: var(--home-ink);
+  box-shadow:
+    0 40px 80px -30px #000,
+    0 0 90px -20px #cbfd6f88;
+}
+.home-plan-featured:hover {
+  border-color: transparent;
+  box-shadow:
+    0 50px 90px -30px #000,
+    0 0 120px -16px #cbfd6faa;
+}
+.home-plan-featured .home-plan-desc,
+.home-plan-featured .home-plan-meta,
+.home-plan-featured .home-plan-save small {
+  color: #33422d;
+}
+.home-plan-featured .home-plan-credits,
+.home-plan-featured .home-plan-price {
+  color: var(--home-ink);
+}
+.home-plan-featured .home-plan-meta {
+  border-color: #1418122a;
+}
+.home-plan-featured .home-plan-meta li::before {
+  background: var(--home-ink);
+}
+.home-plan-featured .home-plan-bar {
+  background: #14181220;
+}
+.home-plan-featured .home-plan-bar > span {
+  background: var(--home-ink);
+}
+.home-plan-featured .home-plan-badge {
+  border-color: #14181233;
+  background: var(--home-ink);
+  color: var(--home-lime);
+}
+.home-plan-featured .home-plan-action {
+  border-color: transparent;
+  background: var(--home-ink);
+  color: var(--home-lime);
+}
+.home-plan-featured .home-plan-action:hover {
+  background: var(--home-primary);
+  color: var(--home-lime);
+}
+.home-plan-featured.home-plan::after {
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    #ffffff66,
+    transparent 60%
+  );
+}
+
+.home-pricing:not([data-offer-active]) [data-phase="offer"],
+.home-pricing[data-offer-active] [data-phase="regular"] {
+  display: none;
+}
+[data-offer-active] [data-plan-bar] {
+  width: var(--offer-width);
+}
+.home-plan-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.home-pricing-note {
+  max-width: 72ch;
+  margin: 22px auto 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+[data-motion] [data-plan-bar] {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-pricing-glow span {
+    animation: home-aurora 18s ease-in-out infinite alternate;
+  }
+  .home-pricing-glow span:last-child {
+    animation-duration: 22s;
+    animation-direction: alternate-reverse;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-plan:hover {
+    translate: none;
+  }
+}
+@keyframes home-aurora {
+  to {
+    transform: translate(12%, 10%) scale(1.15);
+  }
+}
+
+@media (max-width: 1320px) {
+  .home-pricing-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 840px) {
+  .home-pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .home-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -428,6 +428,13 @@
       "when": 1796190534253,
       "tag": "0060_prompt_purchase_credits",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1796201575892,
+      "tag": "0061_media_site_assets",
+      "breakpoints": true
     }
   ]
 }

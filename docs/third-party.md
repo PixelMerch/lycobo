@@ -15,6 +15,8 @@
 来源和准确 SHA 见 .agents/skills-lock.json，未经审查不变更原始材料。
 公开素材 R2 中的工作台样例图由内置 image_gen 生成，不代表真实客户商品或生成结果。参考站研究不构成品牌素材授权。
 
+官网工具菜单沿用工作台所用的 Tabler Icons 3.52.0 线形图标，MIT 许可随[菜单图标文件](../apps/site/public/home/navigation-icons.svg)保留。
+
 页脚的社媒图标取自项目已安装的 Tabler Icons 3.51.0。MIT 许可原文随 [SVG](../apps/web/public/brand/lycobo-footer-socials.svg) 保留。
 
 全局加载动画使用 [react-spinners](https://github.com/davidhu2000/react-spinners) 0.17.1 的 `HashLoader`，依赖遵循 MIT 许可。
@@ -25,9 +27,17 @@
 
 ## 首页展示素材与历史参考
 
-2026-11-25 首页 Hero 的相机棚拍、琥珀精华瓶套图和模特眼镜广告由同级 `gen-image` CLI 生成，使用本项目生成的皮包棚拍作为布光参考。配图发布格式为 WebP，发布于 R2 的 `site-20261125/landing/hero/`。图片用于功能示例。
+2026-12-02，松绿冲锋衣、香柠黄手提包两组商品图由同级 `gen-image` CLI 生成。先以项目原有示例图生成冲锋衣平铺照与手袋棚拍照，再分别以新图为参考生成上身照和包扣特写。白底主图和深孔雀绿手提广告照以手袋棚拍与搭扣特写为参考生成。首屏左侧的正面与侧面图分别取自白底照和侧光棚拍照，均以透明底 WebP 展示。手握提手特写裁自深孔雀绿广告照，连接环和包侧走线取自棚拍原片。这组图片用于演示同款商品的上架素材。
 
-首页功能区、工作台导览、商品图片灵感与底部创作横幅使用 `gen-image` CLI 生成的 WebP，发布于 R2 的 `site-20261125/landing/examples/`。同商品和床品的不同视角使用本项目已生成的商品图作参考。工作台采用 React 组合示例图和双语文字，按 Lycobo 已有功能展示。
+首页收尾区的深绿空棚光影横幅（`closing-studio-light.webp`）使用同级 `gen-image` CLI 通过文生图生成，作为装饰背景随页面提供。
+
+工作台「主图制作」封面由同级 `gen-image` CLI 以项目香柠黄手提包为参考生成。表单横幅和工具菜单缩略图取自同一张钴蓝棚拍图。
+
+商品与家纺工作流的七张 WebP 由同级 `gen-image` CLI 以项目运动鞋宣传图和鼠尾草绿床品场景图为参考生成。鞋履组包含灰底参考图、棚拍侧面、鞋面细节和以新主图为参考单独生成的上脚照。床品组包含卧室、包边和套件叠放三张画面。图片用于官网功能演示。
+
+2026-11-29 新分支 `feat/claid-landing-redesign` 参考 `claid.ai` 视觉结构重构首页，全部 16 张展示图（原图白底小卡、自然光棚拍、街拍穿搭、家纺铺床、微距材质与运动鞋广告）均由同级 `gen-image` CLI 生成并转为 WebP，存放于 `apps/web/public/landing/claid/`。同款商品的原图与场景图使用参考图模式生成以保持形态一致，图片仅用于功能示例。
+
+2026-11-25 历史暗色首页素材发布于 R2 的 `site-20261125/landing/`。
 
 登录页图片发布于 R2 的 `site-20261125/auth/`。暖光模特图以用户提供的截图为布光参考，猫咪油画为原创，两张都由同级 `gen-image` CLI 生成。梵高 1889 年《星空》使用 Wikimedia Commons 标记为公有领域的 Google Arts & Culture 数字复本，转换为 WebP 后在页面内裁切。[Wikimedia Commons 文件与授权](https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg)
 
@@ -40,6 +50,16 @@
 Lycobo 使用由 C 形与圆点组成的图形标志和独立绘制的几何字标。c／o／b 共用圆角矩形构造。登录页、浏览器图标、安装图标与通知图标使用同一 C 形标志。Logo 使用自有向量轮廓，正文使用上述普惠体自托管切片。已发出的验证码邮件使用的旧图片地址由静态资源规则返回新图标。
 
 ## React Bits 许可原文
+
+Astro 首页商品／家纺展板的鼠标透镜改编自 [React Bits Dot Field](https://www.reactbits.dev/backgrounds/dot-field)。官网构建产物随附 [许可声明](../apps/site/public/home/dot-field-notice.txt)。
+
+Astro 首屏的素材滑轨参考 [React Bits Flex Carousel](https://reactbits.dev/components/flex-carousel) 的横向过渡与边缘收拢效果，使用 Astro、CSS 和浏览器原生事件实现。
+
+首屏下方的电商标志滚动参考 [React Bits Logo Loop](https://www.reactbits.dev/animations/logo-loop) 的无缝循环，在 Astro 中用 CSS 实现。标志保存在 [平台素材目录](../apps/site/public/home/platforms)，用于识别电商平台，商标归各品牌所有。来源如下。
+
+- TikTok Shop 使用 [LogoTeka 的深底版本](https://logo-teka.com/es/tiktok-shop/)。
+- Amazon、Temu、Walmart、Shopee、Etsy、Lazada 使用 Wikimedia Commons 文件页保存的版本。[Amazon](https://commons.wikimedia.org/wiki/File:Amazon_logo.svg) · [Temu](https://commons.wikimedia.org/wiki/File:Temu_logo.svg) · [Walmart](https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025;_Alt).svg) · [Shopee](https://commons.wikimedia.org/wiki/File:Shopee.svg) · [Etsy](https://commons.wikimedia.org/wiki/File:Etsy_logo.svg) · [Lazada](https://commons.wikimedia.org/wiki/File:Lazada_(2019).svg)
+- Shopify、eBay、AliExpress 使用 [SVGL 素材库快照](https://github.com/pheralb/svgl/tree/d11faf16e695c805b87920c496a1746401e23e4b/static/library)。
 
 ```text
 MIT + Commons Clause License Condition v1.0

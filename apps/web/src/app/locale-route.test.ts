@@ -29,8 +29,8 @@ describe("legacy commerce landing redirect", () => {
     expect(response.headers.get("Location")).toBe("/zh-CN?tool=textile#details");
   });
 
-  it("points public tool links to the homepage while preserving workspace routes", () => {
-    expect(commerceToolHref("create")).toBe("/?tool=create#commerce-composer");
+  it("points tool links directly to workspace routes", () => {
+    expect(commerceToolHref("create")).toBe("/dashboard/commerce/create");
     expect(commerceTools.map((tool) => tool.href)).toEqual([
       "/dashboard/commerce/create",
       "/dashboard/commerce/textile-set",

@@ -1,0 +1,113 @@
+---
+import { creditPacks, imageUnitCredits, publicImageResolutions } from "@lycoboai/contracts";
+import { creditPackDisplay } from "@lycoboai/site-content";
+import { homeCopy, pricingCopy } from "../home-content";
+import { appLink, featureSlugs, type SiteLocale } from "../site-pages";
+import SplitWords from "./split-words.astro";
+
+/** 首页价格区：五档一次性积分包，复用充值页估价，由公开活动配置选择当前档位。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const copy = pricingCopy[locale];
+const home = homeCopy[locale];
+const plans = creditPacks.map((pack) => ({
+  id: pack.id,
+  regular: creditPackDisplay(pack, locale, imageUnitCredits, false),
+  offer: creditPackDisplay(pack, locale, imageUnitCredits, true),
+}));
+const maxRegular = Math.max(1, ...plans.map(({regular}) => regular.savingsPercent ?? 0));
+const maxOffer = Math.max(1, ...plans.map(({offer}) => offer.savingsPercent ?? 0));
+const badges: Partial<Record<string, string>> = { production: copy.recommended, bulk: copy.highVolume };
+const facts = [featureSlugs.length, publicImageResolutions.at(-1) ?? "", imageUnitCredits];
+const factIcons = [
+  "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5M9 9h6v6H9z",
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v10m-3-7.5c0-1.1 1.3-2 3-2s3 .9 3 2-1.3 2-3 2-3 .9-3 2 1.3 2 3 2 3-.9 3-2",
+];
+---
+<section class="home-pricing" id="pricing" aria-labelledby="home-pricing-title">
+  <div class="home-pricing-glow" aria-hidden="true"><span></span><span></span></div>
+  <header class="home-pricing-head">
+    <h2 id="home-pricing-title" data-blur-words><SplitWords text={copy.title} locale={locale} /></h2>
+    <p>{copy.intro}</p>
+    <ul class="home-pricing-facts" data-fade-up>
+      {facts.map((value, index) => (
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={factIcons[index]} /></svg>
+          <strong>{value}</strong><span>{home.facts[index]}</span>
+        </li>
+      ))}
+    </ul>
+  </header>
+  <ul class="home-pricing-grid" aria-label={copy.packs} data-pricing-grid>
+    {plans.map((plan, index) => {
+      const featured = plan.id === "production";
+      const badge = badges[plan.id];
+      const {regular, offer} = plan;
+      const periods = [{phase: "regular", display: regular}, {phase: "offer", display: offer}];
+      return (
+        <li class:list={["home-plan", { "home-plan-featured": featured }]} data-plan={index} data-pricing-highlight={featured ? "recommended" : undefined} data-spotlight>
+          <div class="home-plan-title"><h3>{copy.names[plan.id]}</h3>{badge && <span class="home-plan-badge">{badge}</span>}</div>
+          <p class="home-plan-desc">{copy.descriptions[plan.id]}</p>
+          <p class="home-plan-price">
+            <small>$</small>
+            {periods.map(({phase, display}) => <span data-phase={phase} data-count-to={display.amount.toFixed(2)}>{display.amount.toFixed(2)}</span>)}
+            <s data-phase="offer">{regular.price}</s>
+          </p>
+          <p class="home-plan-credits">{regular.credits} {copy.credits}
+            <small data-phase="offer">{copy.bonus(offer.bonus, offer.bonusRate)}</small>
+          </p>
+          <ul class="home-plan-meta">
+            <li>{periods.map(({phase, display}) => <span data-phase={phase}>{copy.images(display.images)}</span>)}</li>
+            <li>{periods.map(({phase, display}) => <span data-phase={phase}>{copy.perImage((locale === "zh-CN" ? display.cnyImageRate : display.imageRate) ?? "")}</span>)}</li>
+          </ul>
+          <div class="home-plan-save">
+            <span class="home-plan-bar"><span style={{ "--regular-width": `${(regular.savingsPercent ?? 0) / maxRegular * 100}%`, "--offer-width": `${(offer.savingsPercent ?? 0) / maxOffer * 100}%` }} data-plan-bar></span></span>
+            <small>{periods.map(({phase, display}) => <span data-phase={phase}>{plan.id === "trial" ? copy.baseline : copy.save(display.savingsPercent ?? 0)}</span>)}</small>
+          </div>
+          <a class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]} href={appLink(locale, `/checkout/buy?pack=${plan.id}`)} data-buy-pack={plan.id}>{copy.buy}</a>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="home-pricing-note" role="alert" data-checkout-error data-failed={copy.checkoutError} data-unavailable={copy.unavailable} hidden></p>
+  <p class="home-pricing-note">{copy.estimate(imageUnitCredits)}</p>
+</section>
+
+
+<script>
+  import { unwrapApiData } from "@lycoboai/contracts";
+  import { bindHomeCheckout } from "../home-checkout";
+
+  /** 静态首页默认显示常规价；公开接口确认活动后切换，跨截止时间自动恢复。 */
+  async function syncPricing() {
+    const section = document.querySelector<HTMLElement>(".home-pricing");
+    if (!section) return;
+    try {
+      const response = await fetch("/api/v1/credit-pricing", {
+        credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) return;
+      const data = unwrapApiData(await response.json());
+      if (!data || typeof data !== "object" || !("offerEnd" in data) || typeof data.offerEnd !== "string") return;
+      const end = Date.parse(data.offerEnd);
+      if (!Number.isFinite(end)) return;
+      let timer: number;
+      const update = () => {
+        window.clearTimeout(timer);
+        const remaining = end - Date.now();
+        section.toggleAttribute("data-offer-active", remaining > 0);
+        if (remaining > 0) timer = window.setTimeout(update, Math.min(remaining, 2_147_483_647));
+      };
+      update();
+      window.addEventListener("pageshow", update);
+      document.addEventListener("visibilitychange", update);
+    } catch {
+      // 接口暂不可用时沿用静态常规价，避免向访客承诺未确认的优惠。
+    }
+  }
+  void syncPricing();
+  bindHomeCheckout();
+</script>

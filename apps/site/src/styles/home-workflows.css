@@ -1,0 +1,310 @@
+/* 商品与家纺共用通透展板，照片下方的说明直接排在底色上。 */
+.home-workflows {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(56px, 6vw, 84px) 0 clamp(56px, 6.5vw, 88px);
+  color: var(--home-ink);
+}
+.home-workflow-surface {
+  --workflow-card-width: min(1260px, 100% - 32px);
+  --workflow-card-radius: 40px;
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 50%;
+  width: var(--workflow-card-width);
+  transform: translateX(-50%);
+  border-radius: var(--workflow-card-radius);
+  contain: layout paint;
+  pointer-events: none;
+  background: radial-gradient(130% 100% at 25% 0%, #dcf5ae, #d0edb0 48%, #b8e6cd);
+}
+.home-workflow-surface > .dot-field {
+  z-index: 1;
+  inset-inline: auto;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+.home-workflow-tint {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    130% 110% at 75% 18%,
+    #e0f2ea 0%,
+    #c5e6e2 38%,
+    #c0dce5 76%,
+    #ccdaea 100%
+  );
+  opacity: var(--workflow-textile, 0);
+  will-change: opacity;
+}
+.home-workflow-bloom {
+  position: absolute;
+  z-index: 0;
+  inset: -15% -10%;
+  background: radial-gradient(70% 45% at 50% 65%, #e3f7e5aa, #d3e9e855 48%, transparent 74%);
+  opacity: var(--workflow-bloom, 0);
+  transform: translateY(calc((1 - var(--workflow-textile, 0)) * 22%))
+    scale(calc(0.92 + var(--workflow-textile, 0) * 0.12));
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 底板宽度与圆角跟随滚动进度：进入时铺满全宽，离开时收缩回卡片。 */
+  .home-workflow-surface {
+    width: calc(
+      var(--workflow-card-width) +
+      (100% - var(--workflow-card-width)) *
+      var(--workflow-expand, 0)
+    );
+    border-radius: calc(var(--workflow-card-radius) * (1 - var(--workflow-expand, 0)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-workflow-bloom {
+    display: none;
+  }
+}
+.home-workflow {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.home-page .home-workflow[id] {
+  scroll-margin-top: 84px;
+}
+.home-workflow-copy {
+  text-align: center;
+}
+.home-workflow-copy h2 {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 630;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.home-workflow-copy h2:lang(zh-CN) {
+  letter-spacing: -0.02em;
+}
+.home-workflow-copy p {
+  max-width: 54ch;
+  margin: 16px auto 0;
+  color: #202b16;
+  font-size: clamp(15px, 1.2vw, 18px);
+  text-wrap: balance;
+}
+.home-workflow-duo,
+.home-workflow-trio {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(28px, 3.4vw, 44px);
+}
+.home-workflow-duo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.home-workflow-card {
+  min-width: 0;
+}
+.home-workflow-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: clip;
+  border-radius: clamp(12px, 1.4vw, 20px);
+  background: #e8eddf;
+}
+.home-workflow-media img,
+.home-workflow-trio img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-workflow-compare .home-workflow-before {
+  clip-path: polygon(0 0, 68% 0, 37% 100%, 0 100%);
+}
+.home-workflow-divider {
+  position: absolute;
+  inset: 0;
+  background: #f4f7e9;
+  clip-path: polygon(67.6% 0, 68.4% 0, 37.4% 100%, 36.6% 100%);
+}
+.home-workflow-tag {
+  position: absolute;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #f7f8f0eb;
+  color: #203427;
+  font-size: 12px;
+  font-weight: 620;
+  backdrop-filter: blur(8px);
+}
+.home-workflow-tag-start {
+  left: 12px;
+}
+.home-workflow-tag-end {
+  right: 12px;
+}
+.home-workflow-mosaic {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 3px;
+  background: #eff4e4;
+}
+.home-workflow-mosaic img {
+  min-height: 0;
+}
+.home-workflow-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 14px;
+}
+.home-workflow-meta > div {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.home-workflow-meta h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 620;
+  line-height: 28px;
+  letter-spacing: -0.02em;
+}
+.home-workflow-meta p {
+  margin: 4px 0 0;
+  color: #354c3b;
+  font-size: 14px;
+  line-height: 20px;
+}
+.home-workflow-meta a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  color: #203c2a;
+  font-size: 14px;
+  font-weight: 620;
+  text-decoration: underline;
+  text-decoration-color: #354c3b55;
+  text-underline-offset: 4px;
+}
+.home-workflow-meta a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.home-workflow-meta a span,
+a.home-workflow-secondary span {
+  transition: translate 300ms var(--home-ease);
+}
+.home-workflow-meta a:hover span,
+a.home-workflow-secondary:hover span {
+  translate: 2px -2px;
+}
+.home-workflow-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+/* 青柠底板上的主操作使用炭黑底、主题绿字；悬停只过渡同一个底色，避免渐变切换时短暂透出底板而闪烁。 */
+.home-workflow-cta .home-action {
+  background-color: var(--home-ink);
+  color: var(--home-lime);
+  transition:
+    background-color 220ms ease,
+    box-shadow 300ms ease;
+}
+.home-workflow-cta .home-action:hover {
+  background-color: #263021;
+}
+.home-workflow-cta .home-action:focus-visible {
+  outline-color: #151615;
+}
+.home-workflow-secondary {
+  border: 1px solid #14181238;
+  background: #ffffff40;
+  color: var(--home-ink);
+  transition:
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+.home-workflow-secondary:hover {
+  border-color: var(--home-ink);
+  background: var(--home-ink);
+  color: var(--home-lime);
+}
+.home-workflow-textile {
+  margin-top: clamp(72px, 8vw, 112px);
+}
+.home-workflow-trio {
+  grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, 1fr));
+}
+.home-workflow-trio figure {
+  min-width: 0;
+  margin: 0;
+}
+.home-workflow-trio figure > img {
+  height: clamp(180px, 25vw, 324px);
+  border-radius: clamp(12px, 1.4vw, 20px);
+  background: #dde9e7;
+}
+.home-workflow-trio figcaption {
+  margin-top: 12px;
+  color: #203735;
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 600;
+}
+/* 以下图片规则按选择器优先级递增排列。 */
+.home-workflow-compare .home-workflow-media > img {
+  position: absolute;
+  inset: 0;
+}
+.home-workflow-mosaic img:first-child {
+  grid-row: 1 / -1;
+  object-position: 58% center;
+}
+.home-workflow-trio figure:first-child > img {
+  object-position: center 68%;
+}
+
+@media (max-width: 860px) {
+  .home-workflow-duo {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+}
+@media (max-width: 800px) {
+  .home-workflow-surface {
+    --workflow-card-width: calc(100% - 12px);
+    --workflow-card-radius: 24px;
+  }
+}
+@media (max-width: 660px) {
+  .home-workflow {
+    width: calc(100% - 32px);
+  }
+  .home-workflow-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .home-workflow-trio figure:first-child {
+    grid-column: 1 / -1;
+  }
+  .home-workflow-trio figure > img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .home-workflow-trio figure:first-child > img {
+    aspect-ratio: 3 / 2;
+  }
+  .home-workflow-trio figcaption {
+    margin-top: 8px;
+  }
+}

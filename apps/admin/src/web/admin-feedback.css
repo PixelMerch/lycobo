@@ -1,0 +1,55 @@
+.mobile-navigation-drawer .drawer__body {
+  padding-inline: 0;
+}
+.page-loading {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* Page-level fallback: keep the shell visible instead of covering the viewport. */
+.page-loading--inline {
+  min-height: 40svh;
+  padding: 48px 16px;
+}
+.page-loading .spinner {
+  color: var(--accent);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* Card placeholder while a lazily loaded page chunk arrives. */
+.page-skeleton {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+[data-theme="dark"] .page-skeleton {
+  border: 1px solid var(--border);
+}
+.page-skeleton h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+.page-skeleton-body {
+  display: grid;
+  place-items: center;
+  /* Roughly the height of the loaded card so the swap barely shifts. */
+  min-height: 264px;
+  color: var(--accent);
+}

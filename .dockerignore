@@ -1,11 +1,15 @@
 **/node_modules
 **/dist
 **/.vite
+**/.astro
 **/*.tsbuildinfo
 .git
 .env
 .env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
 .trae
 .agents
 design

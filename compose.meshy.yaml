@@ -1,0 +1,11 @@
+services:
+  site:
+    environment:
+      MESHY_RECORDING_DIR: /recordings/meshy
+    volumes:
+      - type: bind
+        source: ${MESHY_RECORDING_DIR:-../page-take/recordings/meshy/source}
+        target: /recordings/meshy
+        read_only: true
+        bind:
+          create_host_path: false

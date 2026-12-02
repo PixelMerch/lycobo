@@ -1,41 +1,59 @@
 ---
 name: ecommerce-landing
-description: Design, review, or polish an e-commerce product-image SaaS landing page for Taobao, Douyin Shop, and Shopify merchants. Use for original-versus-result product demonstrations and restrained merchant-facing marketing pages, with design-token approval and one-block-at-a-time wireframe and coding reviews. Supports --review, --polish, --hero-only, and --pricing-only. Excludes ordinary workspace UI and backend changes.
+description: Design, build, review, or polish Lycobo's e-commerce product-image SaaS landing pages (the Astro site in apps/site and landing surfaces in apps/web). Use for hero, product-proof, workflow, facts, gallery, pricing, FAQ, closing CTA, and footer sections, including rich scroll motion such as card fly-in, parallax, glow, spotlight, count-up, and text reveals. Supports --review, --polish, --plan, and section filters like --hero-only. Excludes ordinary workspace UI and backend changes.
 ---
 
 # E-commerce Landing
 
-Read [the original user-provided brief](references/original-prompt.md) when this skill is invoked. It preserves the user's full visual constraints, workflow, section order, and critique checklist. Apply it together with the project integration below; the current user request determines scope.
+Lycobo sells AI product photography to Taobao, Douyin Shop, Shopify and cross-border merchants. The landing page should feel like a polished, premium SaaS product: real product imagery up front, confident typography, and expressive but purposeful motion. Read [motion recipes](references/motion.md) before adding or changing animation.
 
-## Invocation and modes
+## Modes
 
-- `/ecommerce-landing` or `$ecommerce-landing`: follow the staged design workflow.
-- `--review`: inspect the existing page and relevant code; return the seven-point critique, concrete locations, and proposed fixes. Do not edit or begin a redesign.
-- `--polish`: limit proposals and edits to spacing and typography. Keep section order, imagery, colors, business logic, and interactions unchanged; use the approval stages for the affected block only.
-- `--hero-only`: restrict the design workflow to the Hero.
-- `--pricing-only`: restrict the design workflow to Pricing.
+- Default: implement the requested sections directly, then verify visually and report.
+- `--plan`: propose layout, tokens, and motion for the requested scope and wait for approval before coding.
+- `--review`: inspect the existing page and code, list concrete issues with file locations and proposed fixes; do not edit.
+- `--polish`: limit changes to spacing, typography, and motion timing; keep structure, imagery, copy, and logic.
+- `--hero-only`, `--pricing-only`, `--footer-only`, etc.: restrict work to that section.
 
-Read mode arguments from the invocation and accompanying user request. A review or polish mode can be combined with one section filter. If the two section filters are both requested without a clear scope, ask which section to handle first.
+The user's current request defines the scope. A section the user asks to preserve keeps its markup and motion.
 
 ## Project integration
 
-1. Read [root contributor rules](../../../AGENTS.md), [Web rules](../../../apps/web/AGENTS.md), and the relevant sections of [PROJECT_STRUCTURE](../../../PROJECT_STRUCTURE.md). Follow their verification, Git, localization, and accessibility rules.
-2. Keep the user's current scope. A request to preserve the Hero or navigation stays in force; a fixed page order does not authorize rewriting an excluded block. For a full-page task, use Hero → Capability → Platform → Pricing → FAQ → Footer. For a scoped task, keep that relative order and skip excluded blocks.
-3. This repository uses React/Vite, TypeScript, and HeroUI. The original brief's shadcn/ui stack is a generic starting point, not permission to replace this project's primitives or install a second component system. Use the existing stack unless the user explicitly requests a migration.
-4. Treat Satoshi headings and Inter body text as a proposed font configuration at the token stage. Include a Chinese font fallback using the project's existing self-hosted font. Apply approved changes only within the requested landing-page scope; do not silently replace global fonts or shared theme tokens.
-5. Use the existing shared styles and tokens as the visual reference. Keep proposed tokens in the review response until approved, then apply them to the approved implementation scope.
-6. Build the visual proof from the same identifiable product before and after editing. Use project assets first; generate new assets only within the user's authorization. UI decoration follows the limited palette; product photography can retain its actual colors.
-7. Check the real product before writing claims. Do not invent a public API, platform integration, commercial-rights guarantee, distortion-free guarantee, bulk export, savings figures, or production capability. Omit unsupported claims and state any capability gap in the review response, not as decorative page copy.
-8. Keep Simplified Chinese and English copy in the project's message catalogs. Follow the existing component and icon conventions. Use the available `unslop` skill for additional critique when useful; the supplied checklist remains usable without installing another skill.
-9. The new landing-page motion rule is subtle opacity-only scroll entry. No card flight, parallax, decorative loops, hover displacement, enlarged shadows, or glow. Respect reduced motion and avoid hiding essential content when animation is disabled. Do not alter an explicitly preserved section's existing motion.
+1. Read [root rules](../../../AGENTS.md), [Web rules](../../../apps/web/AGENTS.md), [DESIGN.md](../../../DESIGN.md) and the relevant implementation first. Follow their Git, localization, accessibility and verification rules. The DESIGN.md section「官网落地页（apps/site）」is the approved spec for section order, backgrounds, cards and product scope; it overrides this skill. Do not add sections, tabs, coming-soon features or new background colors without explicit user approval.
+2. Stack: `apps/site` is Astro with no React; use the framework-agnostic `motion` package (`animate`, `inView`, `scroll`, `stagger`) in `<script>` modules. `apps/web` is React/Vite with HeroUI; use `motion/react`. React Bits components are design references — port their effect into the local stack instead of adding a second UI system. Pin any new dependency to the version already in the lockfile when possible.
+3. Keep one component per section and section styles in their own stylesheet. Respect the code-quality limits (CSS ≤ 500 lines, code ≤ 400 lines per file, no descending-specificity selectors).
+4. Copy lives in the locale catalogs (`apps/site/src/home-content.ts`, `site-pages.ts`, or Web message catalogs) in both English and Simplified Chinese. Split headings into words with the shared `split-words.astro` (Intl.Segmenter) so Chinese and English animate correctly.
+5. Use real product imagery from project assets. Proof sections show the same identifiable product before and after. Generate new images only through the sibling `gen-image` CLI and only when authorized.
+6. Tie every claim to an actual capability. Numbers come from contracts (tool count, resolutions, credit cost), not hard-coded marketing figures. Do not invent APIs, platform integrations, copyright guarantees, savings figures, or speed claims.
 
-## Staged design workflow
+## Visual language
 
-Resume from the last explicitly approved stage; do not ask the user to reapprove an unchanged decision.
+- Base: dark page `#121212`, lime `#cbfd6f` primary, mint `#9aefd7` accent, ink `#141812` on light surfaces. Only the hero and the scroll-expanding workflow panel (lime → mint-ice) use full color surfaces; every other section sits on the dark page. Soft lime glows are on-brand; avoid off-palette hues (blue-purple, magenta).
+- Hierarchy: large tight headings (weight ~620, letter-spacing about −0.035em in English, −0.02em in Chinese), muted 15–18px supporting text, one primary action per block plus at most one secondary.
+- Surfaces: rounded panels (20–32px), 1px translucent borders, subtle grid or dot textures masked toward the edges, layered card shadows for floating imagery. Glass pills for captions and labels over photos.
+- Imagery is the hero. Prefer overlapping, slightly rotated product cards over uniform card grids. Feature cards are fine when each carries real content (a number, an image, an action).
 
-1. **Design tokens only.** Provide primary and accent colors, five gray levels, type scale, spacing scale, radius rules, shadow rules, and font configuration. Label them as a proposal. Wait for approval before wireframing or editing the page.
-2. **One block's wireframe.** Show a low-fidelity wireframe for the current block and explain image placement, text position, and layout logic. Wait for approval before coding that block. Do not present a complete page implementation.
-3. **One block's implementation.** Implement only the approved block with independent components in the project. Use local visual inspection and the permitted checks. Run the original brief's seven-point critique, report the result, and wait for the user's review before moving to the next block.
-4. **Final critique.** After all in-scope blocks are reviewed, check every prohibited pattern and report any remaining violation with its location and proposed fix. Complete authorized fixes through the same review process.
+## Motion system
 
-An approval applies to the concrete proposal and scope reviewed. This skill does not authorize dependency migrations, paid generation, publishing, pushing, merging, or deployment on its own.
+Motion is encouraged and should make the page feel alive and premium:
+
+- **Card fly-in**: product cards slide, scale and fade into place, scroll-linked so they reverse on scroll-up.
+- **Parallax**: floating thumbnails, background layers and the footer wordmark move at different speeds.
+- **Glow**: lime glows behind hero imagery, spotlight that follows the pointer, rotating conic border beams, shine sweeps on primary buttons, hover glow on CTAs.
+- **Text**: blur/rise word reveals for headings, scroll-linked word brightening for statements, count-up for figures.
+- **Interaction**: before/after scrub on comparison images, hover underline slides, arrow nudges, subtle hover lift on cards.
+
+Guardrails:
+
+1. Respect `prefers-reduced-motion`: skip JS motion entirely and stop infinite CSS animations; content must be fully visible without animation.
+2. Never hide content without JS. Set initial hidden states only under `[data-motion]`, which the motion script adds to `<html>` after it loads.
+3. Animate `transform`, `opacity`, `filter` and `clip-path`; avoid layout properties except small elements. Use CSS `translate`/`rotate` for resting poses so `transform` stays free for motion.
+4. Entrances play once; scroll-linked effects scrub both ways. Ambient loops stay slow (≥ 6s) and low contrast.
+5. Pointer effects only under `(hover: hover)`. Give lazy images explicit `width`/`height` to avoid layout shift that breaks scroll offsets.
+6. Keep motion code in one script per surface (for the site: `home-motion.astro`), with one small function per effect.
+
+## Verification
+
+- Run `pnpm check` and `git diff --check`; for the site also `pnpm --filter @lycoboai/site typecheck` and `build`.
+- Inspect screenshots at desktop (1440) and mobile (390) in both languages, scrolled to each changed section. Report states not captured (hover, mid-animation, reduced motion).
+- If the Docker site container is used, tell the user to rebuild it after dependency changes.

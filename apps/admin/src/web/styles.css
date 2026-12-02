@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/*
+ * Palette extracted from https://heroui.com/ computed design tokens.
+ * Surfaces, muted text, fields and separators follow the site exactly so the
+ * admin matches HeroUI's default light and dark themes.
+ */
+@import "./design-system/tokens.css";
+@import "./design-system/official-themes.css";
+@import "./design-system/controls.css";
+@import "./design-system/control-radius.css";
+@import "./design-system/tables.css";
+@import "./design-system/list-viewport.css";
+@import "./design-system/overlays.css";
+@import "./design-system/motion.css";
+
+@import "./admin-shell.css";
+@import "./admin-header-overlays.css";
+@import "./admin-feedback.css";
+@import "./admin-responsive.css";

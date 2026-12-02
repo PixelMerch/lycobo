@@ -1,0 +1,78 @@
+/* 收尾摄影仅对底图施加柔焦；文字和操作位于遮罩之上。 */
+.home-finish {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  width: min(1200px, calc(100% - 24px));
+  min-height: clamp(360px, 52vh, 500px);
+  margin: clamp(8px, 1.5vw, 16px) auto clamp(40px, 5vw, 60px);
+  padding: 48px 24px;
+  box-sizing: border-box;
+  overflow: clip;
+  border-radius: 32px;
+  border: 1px solid #ffffff24;
+  background: #142724;
+  text-align: center;
+}
+.home-finish-photo {
+  position: absolute;
+  z-index: -2;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  object-fit: cover;
+  filter: blur(2px);
+  pointer-events: none;
+}
+.home-finish::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 45% 100% at 50% 50%, #0a1719b8, transparent),
+    linear-gradient(0deg, #07131382, #09151626 65%);
+}
+.home-finish h2 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(40px, 5.8vw, 84px);
+  font-weight: 620;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.home-finish p {
+  max-width: 46ch;
+  margin: 0;
+  color: #e1e8e4;
+  font-size: clamp(15px, 1.25vw, 18px);
+  text-wrap: pretty;
+}
+.home-finish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.home-finish-secondary {
+  border: 1px solid #ffffff52;
+  background: #14232299;
+  transition: background-color 250ms ease;
+}
+.home-finish-secondary:hover {
+  background: #30433de6;
+}
+@media (max-width: 640px) {
+  .home-finish-photo {
+    object-position: 12% center;
+  }
+  .home-finish::before {
+    background: linear-gradient(180deg, #08171552, #081715b8 68%, #08171585);
+  }
+}

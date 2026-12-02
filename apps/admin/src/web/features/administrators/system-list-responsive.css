@@ -1,0 +1,69 @@
+@media (max-width: 1199px) {
+  .system-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .system-filter {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .system-list-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .system-list-header > div:first-child {
+    gap: 4px;
+  }
+  .system-list-tools {
+    flex-wrap: wrap;
+  }
+  .access-table-wrap {
+    margin-inline: 12px;
+  }
+  .access-drawer .drawer__dialog {
+    width: 100vw;
+  }
+  .access-drawer-header,
+  .access-drawer-body {
+    padding: 20px;
+  }
+  .access-drawer .access-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .access-drawer .access-field > .label {
+    text-align: left;
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+  .access-tree-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .menu-binding-note {
+    margin-left: 0;
+  }
+  .access-drawer-footer {
+    padding: 16px 20px;
+  }
+}
+@media (pointer: coarse) {
+  .system-filter .input,
+  .system-filter .select__trigger,
+  .system-filter .button,
+  .system-list-tools .button,
+  .access-actions .button,
+  .access-drawer-footer .button,
+  .access-drawer .access-field .input,
+  .access-drawer .access-field .select__trigger,
+  .access-check .checkbox__content {
+    min-height: 44px;
+  }
+  .menu-title .button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .access-drawer .access-field .input {
+    font-size: 16px;
+  }
+}

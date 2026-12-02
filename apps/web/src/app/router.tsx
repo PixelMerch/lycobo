@@ -1,6 +1,7 @@
 import { mainImageModelIds } from "@lycoboai/contracts";
 import { createBrowserRouter, type LoaderFunctionArgs, type RouteObject } from "react-router";
 import { getRecentCommercePath } from "../features/commerce/commerce-preferences";
+import { commerceToolFromSearch } from "../features/commerce/commerce-tools";
 import { useStudioStore } from "../features/generation/studio-state";
 import { creationGuidePath } from "../features/guide/creation-guide-path";
 import {
@@ -30,6 +31,13 @@ function redirectMainImageModel({ params, request }: LoaderFunctionArgs) {
 }
 
 const localizedRoutes: RouteObject[] = [
+  {
+    path: "checkout/buy",
+    HydrateFallback: PageLoading,
+    lazy: async () => ({
+      Component: (await import("../features/account/site-checkout-page")).SiteCheckoutPage,
+    }),
+  },
   {
     path: "checkout/return",
     HydrateFallback: PageLoading,
@@ -78,9 +86,13 @@ const localizedRoutes: RouteObject[] = [
     children: [
       {
         index: true,
-        lazy: async () => ({
-          Component: (await import("../features/home/landing/landing-page")).LandingPage,
-        }),
+        loader: ({ request }: LoaderFunctionArgs) => {
+          const search = new URL(request.url).search;
+          const target = new URLSearchParams(search).has("tool")
+            ? commerceToolFromSearch(search).href
+            : getRecentCommercePath();
+          return redirectPreservingLocation(request, target);
+        },
       },
       {
         path: "commerce",

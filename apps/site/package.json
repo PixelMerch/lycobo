@@ -1,0 +1,20 @@
+{
+  "name": "@lycoboai/site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@lycoboai/contracts": "workspace:*",
+    "@lycoboai/site-content": "workspace:*",
+    "astro": "7.4.13",
+    "motion": "14.14.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.2"
+  }
+}

@@ -93,7 +93,7 @@
 .login-fields {
   gap: 10px;
 }
-/* 第三方登录按钮采用纯白高对比矩形，主提交按钮为深灰描边矩形，统一 46px 高度与 8px 圆角、对称内边距。 */
+/* 登录按钮统一 46px 高度、8px 圆角和对称内边距。 */
 .login-face :is(.login-social, .login-email-submit, .login-submit) {
   width: 100%;
   min-width: 0;
@@ -144,10 +144,19 @@
   opacity: 1;
   cursor: progress;
 }
-.login-face :is(.login-email-submit, .login-submit):is(:hover, [data-hovered="true"]) {
+.login-face
+  :is(.login-email-submit, .login-submit):where(:not(:disabled, [aria-disabled="true"])):is(
+    :hover,
+    [data-hovered="true"]
+  ) {
   border-color: #fdfdfd;
   background: #fdfdfd;
   color: #0b0b0b;
+}
+.login-face .login-email-submit[data-action="send-code"]:not(:disabled, [aria-disabled="true"]) {
+  border-color: transparent;
+  background-color: var(--studio-accent);
+  color: var(--studio-canvas);
 }
 /* 未开放的登录方式降低不透明度。 */
 .login-face :is(.login-social, .login-email-submit)[disabled] {

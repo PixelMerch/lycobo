@@ -1,6 +1,6 @@
 import { creditPacks } from "@lycoboai/contracts";
+import { creditPackDisplay } from "@lycoboai/site-content";
 import { describe, expect, it } from "vitest";
-import { creditPackDisplay } from "./credit-pack-pricing";
 
 describe("credit pack display", () => {
   it("keeps offer and regular checkout keys distinct even when their prices match", () => {
@@ -9,6 +9,13 @@ describe("credit pack display", () => {
     expect(catalog.price).toBe(production.price);
     expect(catalog.checkoutKey).toBe("regular:catalog");
     expect(production.checkoutKey).toBe("offer:production");
+  });
+
+  it("compares each plan with Trial in the same pricing period", () => {
+    const production = creditPacks[3];
+    expect(creditPackDisplay(production, "en", 2, true).savingsPercent).toBe(26);
+    expect(creditPackDisplay(production, "en", 2, false).savingsPercent).toBe(20);
+    expect(creditPackDisplay(production, "en", 0).savingsPercent).toBeNull();
   });
 
   it("keeps USD prices and shows cheaper per-image estimates for larger offers", () => {

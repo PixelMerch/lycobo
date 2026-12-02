@@ -28,6 +28,46 @@ export const homeInspirationMessages = defineMessages({
     closeSearch: "关闭搜索",
     noSearchResults: "未找到匹配的灵感，试试其他关键词或切换分类。",
     items: {
+      "hero-serum-editorial": {
+        title: "林间精华瓶",
+        prompt: "将参考瓶置于苔藓与绿叶之间，用斜射日光点亮瓶身，保留包装与标签。",
+      },
+      "sneaker-campaign": {
+        title: "运动鞋侧影",
+        prompt: "以侧前方低机位拍摄参考鞋，保留鞋面织纹、配色和鞋底轮廓，用侧光拉开层次。",
+      },
+      "04-sage-overshirt-model": {
+        title: "衬衫上身图",
+        prompt: "让模特自然穿着参考衬衫，在深色棚景中用柔光展示领型、口袋和垂坠感。",
+      },
+      "skincare-hands": {
+        title: "手持护肤品",
+        prompt: "用双手轻托参考软管，以自然肤色衬托包装，保持标签无遮挡。",
+      },
+      "02-navy-parka-model": {
+        title: "外套上身图",
+        prompt: "用全身穿搭照展示参考外套的长度与版型，用柔和侧光描出深色面料和衣褶。",
+      },
+      "serum-studio": {
+        title: "石台静物",
+        prompt: "将参考瓶放在浅色石台上，保留瓶盖和标签，使用侧窗光和柔和投影。",
+      },
+      "hero-fashion-scene": {
+        title: "风衣与手袋",
+        prompt: "让模特穿风衣手提参考包，采用自然步态和街景光线，使包身轮廓清晰。",
+      },
+      "bag-gallery": {
+        title: "自然光手袋",
+        prompt: "将手袋正面朝向镜头置于浅色石台，斜侧光照亮皮纹、车线与金属锁扣。",
+      },
+      "bedding-scene": {
+        title: "晨光床品",
+        prompt: "把参考床品铺在原木床上，保留配色和滚边，用窗边晨光表现亚麻的纹理与褶皱。",
+      },
+      "espresso-white": {
+        title: "咖啡机白底主图",
+        prompt: "在纯白背景上完整展示参考咖啡机，用大面积柔光控制金属反射，保留底部接触阴影。",
+      },
       "water-perfume": {
         title: "水光香氛",
         prompt:
@@ -167,6 +207,56 @@ export const homeInspirationMessages = defineMessages({
     closeSearch: "Close search",
     noSearchResults: "No matches. Try another keyword or switch categories.",
     items: {
+      "hero-serum-editorial": {
+        title: "Woodland serum",
+        prompt:
+          "Nestle the bottle among moss and leaves. Use angled sunlight to bring out its shape and keep the label legible.",
+      },
+      "sneaker-campaign": {
+        title: "Sneaker in profile",
+        prompt:
+          "Photograph the shoe from a low three-quarter angle. Rake light across the upper to show the weave and sole profile.",
+      },
+      "04-sage-overshirt-model": {
+        title: "Overshirt on model",
+        prompt:
+          "Style the overshirt on a model against a dark studio backdrop. Use soft light to show the collar, pockets and drape.",
+      },
+      "skincare-hands": {
+        title: "Skincare in hand",
+        prompt:
+          "Frame hands holding the skincare tube. Keep the label unobstructed and the skin tones natural.",
+      },
+      "02-navy-parka-model": {
+        title: "Parka on model",
+        prompt:
+          "Show the cut and length of the parka on a model, with soft side lighting to define the dark fabric and folds.",
+      },
+      "serum-studio": {
+        title: "Limestone still life",
+        prompt:
+          "Set the bottle on pale limestone, keeping its cap and label intact. Shape the image with window light and a soft cast shadow.",
+      },
+      "hero-fashion-scene": {
+        title: "Coat and handbag",
+        prompt:
+          "Photograph a model carrying the handbag with a trench coat. Use a natural stride and street light to define the bag.",
+      },
+      "bag-gallery": {
+        title: "Sunlit leather bag",
+        prompt:
+          "Place the bag face-on on pale stone. Light it from the side to reveal the grain, stitching and clasp.",
+      },
+      "bedding-scene": {
+        title: "Linen in morning light",
+        prompt:
+          "Dress a wooden bed with the reference bedding. Keep its colors and piping, and let morning light reveal the linen folds.",
+      },
+      "espresso-white": {
+        title: "Espresso machine on white",
+        prompt:
+          "Isolate the whole espresso machine on white. Use broad soft light for controlled metal reflections and retain a contact shadow.",
+      },
       "water-perfume": {
         title: "Perfume by the water",
         prompt:

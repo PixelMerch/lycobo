@@ -1,0 +1,18 @@
+{
+  "name": "@lycoboai/site-content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./brand-accent.css": "./src/brand-accent.css",
+    "./page-scrollbar": "./src/page-scrollbar.ts",
+    "./page-scrollbar.css": "./src/page-scrollbar.css"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lycoboai/contracts": "workspace:*"
+  }
+}

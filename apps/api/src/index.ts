@@ -82,6 +82,7 @@ const checkout =
         products: process.env.BILLING_PRODUCTS,
         offerEnd: process.env.BILLING_OFFER_END_AT,
         successUrl: new URL("/", siteOrigin).href,
+        trustedOrigins: authConfig?.origins ?? [],
       })
     : undefined;
 const app = createApp(

@@ -6,10 +6,6 @@
 .studio-app:has(.legal-page) > .topbar.public-site-header {
   background: #000;
 }
-.topbar.public-site-header[data-landing-header] {
-  position: fixed;
-  inset-inline: 0;
-}
 .topbar.public-site-header[data-scrolled="true"] {
   height: var(--header-height);
   margin-bottom: 0;
@@ -25,50 +21,10 @@
   display: block;
   height: 100%;
 }
-.public-site-brand-art > :is(img, canvas) {
+.public-site-brand-art > img {
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.public-site-brand-art > canvas {
-  visibility: hidden;
-  transform-origin: left center;
-  /* Rive 自带字形的基础偏移，只补齐起点和静态字标的差值。 */
-  transform: translateX(
-    calc(var(--site-brand-wordmark-offset) * (1 - var(--site-brand-progress, 0)))
-  );
-  scale: calc(
-    var(--site-brand-wordmark-scale) +
-    (1 - var(--site-brand-wordmark-scale)) *
-    var(--site-brand-progress, 0)
-  );
-}
-.public-site-brand-art[data-rive-ready] > img {
-  visibility: hidden;
-}
-.public-site-brand-art[data-rive-ready] > canvas {
-  visibility: visible;
-}
-.public-site-wordmark {
-  opacity: clamp(0, calc(1 - var(--site-brand-progress, 0) / 0.65), 1);
-}
-.public-site-header[data-landing-header] .public-site-wordmark {
-  translate: calc(-8px * var(--site-brand-progress, 0));
-}
-.public-site-symbol {
-  clip-path: inset(0 77% 0 0);
-  transform-origin: 11.7% 47.4%;
-  opacity: clamp(0, calc((var(--site-brand-progress, 0) - 0.35) / 0.65), 1);
-  transform: translateX(calc(41.5% * var(--site-brand-progress, 0)))
-    rotate(calc(-45deg * var(--site-brand-progress, 0)));
-}
-@media (prefers-reduced-motion: reduce) {
-  .public-site-header[data-landing-header] .public-site-wordmark {
-    translate: none;
-  }
-  .public-site-symbol {
-    transform: translateX(41.5%);
-  }
 }
 .public-site-desktop-nav .nav-row {
   padding-inline: 12px;
@@ -91,16 +47,12 @@
   .nav-row:is(:hover, [data-hovered="true"], [aria-expanded="true"], :focus-visible) {
   background-color: var(--site-header-button-fill);
 }
-.public-site-section.button {
-  font-weight: 500;
-}
 @media (max-width: 1159px) {
-  .public-site-header:is([data-landing-header], .studio-app:has(.legal-page) > *) .mobile-menu {
+  .studio-app:has(.legal-page) > .public-site-header .mobile-menu {
     display: inline-flex;
     flex: none;
   }
-  .public-site-header:is([data-landing-header], .studio-app:has(.legal-page) > *)
-    .public-site-desktop-nav {
+  .studio-app:has(.legal-page) > .public-site-header .public-site-desktop-nav {
     display: none;
   }
 }
@@ -125,10 +77,7 @@
   font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
-.topbar.public-site-header:is(
-  [data-landing-header],
-  .studio-app:has(:is(.inspiration-library, .legal-page)) > *
-) {
+.studio-app:has(:is(.inspiration-library, .legal-page)) > .topbar.public-site-header {
   .public-site-brand-art {
     --site-brand-wordmark-offset: 0%;
   }

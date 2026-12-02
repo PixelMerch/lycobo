@@ -1,0 +1,136 @@
+<script>
+  import { animate, inView, scroll, stagger } from "motion";
+
+  type Margin = NonNullable<Parameters<typeof inView>[2]>["margin"];
+  const ease = [0.16, 1, 0.3, 1] as const;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pendingReveals = new Map<HTMLElement, () => void>();
+  let sweepFrame = 0;
+
+  /** 注册一次性入场；除 inView 外，快速滚动或锚点跳过视口时也能兜底触发。 */
+  function registerReveal(element: HTMLElement, play: () => void, margin: Margin) {
+    const trigger = () => {
+      if (!pendingReveals.delete(element)) return;
+      play();
+    };
+    pendingReveals.set(element, trigger);
+    inView(element, trigger, { margin, amount: "some" });
+  }
+
+  function sweepPassedReveals() {
+    sweepFrame = 0;
+    const cutoff = innerHeight * 0.96;
+    for (const [element, trigger] of pendingReveals) {
+      if (element.getBoundingClientRect().top <= cutoff) trigger();
+    }
+  }
+
+  function scheduleSweep() {
+    if (!sweepFrame && pendingReveals.size) sweepFrame = requestAnimationFrame(sweepPassedReveals);
+  }
+
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /** 鼠标在卡片内移动时更新高光位置；只在精细悬停指针设备启用。 */
+  function bindSpotlights() {
+    if (!finePointer) return;
+    for (const element of document.querySelectorAll<HTMLElement>("[data-spotlight]")) {
+      element.addEventListener("pointermove", (event) => {
+        const bounds = element.getBoundingClientRect();
+        element.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+        element.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+        element.style.setProperty("--spot-o", "1");
+      });
+      element.addEventListener("pointerleave", () => element.style.setProperty("--spot-o", "0"));
+    }
+  }
+
+  /** 所有区块大标题随滚动逐词 3D 浮起并由模糊变清晰，滚到视口中段完全清晰，回滚同步复位。 */
+  function bindBlurWords() {
+    for (const heading of document.querySelectorAll<HTMLElement>("[data-blur-words]")) {
+      const words = heading.querySelectorAll<HTMLElement>(".split-word");
+      if (!words.length) continue;
+      scroll(
+        animate(
+          words,
+          { opacity: [0.06, 1], y: [46, 0], rotateX: [36, 0], filter: ["blur(10px)", "blur(0px)"] },
+          { duration: 0.55, delay: stagger(0.08), ease: "easeOut" },
+        ),
+        { target: heading, offset: ["start 0.95", "start 0.52"] },
+      );
+    }
+  }
+
+  /** 按钮、问答项与辅助容器进入阅读区后淡入上浮，同组兄弟元素依次出现。 */
+  function bindFadeUps() {
+    for (const element of document.querySelectorAll<HTMLElement>("[data-fade-up]")) {
+      const siblings = Array.from(element.parentElement?.querySelectorAll(":scope > [data-fade-up]") ?? []);
+      const delay = Math.max(0, siblings.indexOf(element)) * 0.075;
+      registerReveal(
+        element,
+        () => {
+          animate(
+            element,
+            { opacity: [0, 1], y: [26, 0], filter: ["blur(6px)", "blur(0px)"] },
+            { duration: 0.72, delay, ease },
+          );
+        },
+        "0px 0px -4% 0px",
+      );
+    }
+  }
+
+  /** 数字从 0 计到服务端渲染的真实值；快速滚动跳过视口时也会兜底触发。 */
+  function bindCounters() {
+    for (const group of document.querySelectorAll<HTMLElement>(".home-plan-price")) {
+      const counters = Array.from(group.querySelectorAll<HTMLElement>("[data-count-to]"));
+      registerReveal(group, () => {
+        // 两个时段同步计数，活动到期时 CSS 可直接切换到正确的常规价。
+        for (const counter of counters) {
+          const target = Number(counter.dataset.countTo);
+          animate(0, target, {
+            duration: 1.1, ease,
+            onUpdate: (value) => { counter.textContent = value.toFixed(2); },
+          });
+        }
+      }, "0px 0px -8% 0px");
+    }
+  }
+
+  /** 积分包卡片带透视地随滚动飞入，单张成本条在进入视口后依次填满。 */
+  function bindPricing() {
+    const grid = document.querySelector<HTMLElement>("[data-pricing-grid]");
+    if (!grid) return;
+    const compact = matchMedia("(max-width: 1100px)").matches;
+    for (const card of grid.querySelectorAll<HTMLElement>("[data-plan]")) {
+      const index = compact ? 0 : Number(card.dataset.plan);
+      const start = 0.96 - index * 0.025;
+      scroll(
+        animate(card, { y: [56, 0], rotateX: [10, 0], scale: [0.94, 1], opacity: [0, 1] }, { ease: "linear" }),
+        { target: compact ? card : grid, offset: [`start ${start}`, `start ${start - 0.3}`] },
+      );
+    }
+    for (const [index, bar] of grid.querySelectorAll<HTMLElement>("[data-plan-bar]").entries()) {
+      const delay = compact ? 0.2 : 0.35 + index * 0.1;
+      registerReveal(
+        bar,
+        () => {
+          animate(bar, { scaleX: [0, 1] }, { duration: 1.1, delay, ease });
+        },
+        "0px 0px -8% 0px",
+      );
+    }
+  }
+
+  bindSpotlights();
+  if (!reduceMotion) {
+    document.documentElement.setAttribute("data-motion", "");
+    bindBlurWords();
+    bindFadeUps();
+    bindCounters();
+    bindPricing();
+    window.addEventListener("scroll", scheduleSweep, { passive: true });
+    window.addEventListener("hashchange", scheduleSweep);
+    scheduleSweep();
+  }
+</script>

@@ -1,0 +1,128 @@
+/* Navigation is enhanced with transform/opacity only; reduced motion keeps final states. */
+.admin-tabs-scroller {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.admin-shell .admin-tabs-scroller .admin-tabs-list {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.admin-tabs-highlight {
+  position: absolute;
+  inset: 0 auto 0 0;
+  opacity: 0;
+  background: var(--accent-soft);
+  border-radius: var(--radius-workspace-tab) var(--radius-workspace-tab) 0 0;
+  pointer-events: none;
+  transform-origin: left center;
+  transition: none;
+}
+.admin-shell .admin-tabs[data-highlight-ready="true"] .admin-tab[data-active="true"],
+.admin-shell .admin-tabs[data-highlight-ready="true"] .admin-tab[data-active="true"]:hover {
+  background: transparent;
+}
+@keyframes admin-breadcrumb-in {
+  from {
+    opacity: 0;
+    transform: translateX(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.header-breadcrumb-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: admin-breadcrumb-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.admin-shell .dashboard-content {
+  position: relative;
+}
+@keyframes admin-content-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(10px, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html[data-admin-animation="slide"] .page-enter[data-page-ready="true"] {
+  animation: admin-content-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html[data-admin-animation="fade"] .page-enter[data-page-ready="true"] {
+  animation: admin-page-fade 240ms ease-out both;
+}
+.admin-shell .page-enter[data-page-ready="false"] {
+  animation: none;
+}
+.navigation-progress.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 100;
+  padding: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.navigation-progress .progress-bar__track {
+  height: 2px;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.navigation-progress .progress-bar__fill {
+  width: 100%;
+  height: 2px;
+  border-radius: 0;
+  background: var(--accent);
+  transform-origin: left;
+  animation: none;
+  transition: none;
+  box-shadow: none;
+}
+@keyframes admin-loading-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.navigation-loading {
+  position: absolute;
+  inset: 0;
+  min-height: 240px;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  background: transparent;
+  animation: admin-loading-in 80ms both;
+}
+.dashboard-content[data-navigation-pending="true"][data-page-loading="true"] .page-loading,
+.dashboard-content[data-navigation-pending="true"][data-page-loading="true"]
+  .page-skeleton-body
+  > .spinner {
+  visibility: hidden;
+}
+html[data-admin-motion="off"] .header-breadcrumb-content {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-breadcrumb-content,
+  html[data-admin-animation] .admin-shell .page-enter[data-page-ready="true"],
+  .navigation-loading {
+    animation: none;
+  }
+}

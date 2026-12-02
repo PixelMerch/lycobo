@@ -39,3 +39,22 @@ it("surfaces the payment error inside the recharge dialog content", () => {
 
   expect(html).toMatch(/role="alert"[^>]*>积分结算暂不可用，请稍后重试。/);
 });
+
+it("shows all five tiers in price order and only enables available Creem tiers", () => {
+  checkout.mockReturnValue({ isOpening: false });
+  const html = renderToStaticMarkup(createElement(CreditPacks));
+  expect([...html.matchAll(/data-pack="([^"]+)"/g)].map((match) => match[1])).toEqual([
+    "trial",
+    "starter",
+    "catalog",
+    "production",
+    "bulk",
+  ]);
+  const buttons = html.match(/<button\b[^>]*>/g) ?? [];
+  expect(buttons.filter((button) => !button.includes(" disabled="))).toHaveLength(2);
+  for (const credits of ["102", "4,800"]) {
+    expect(buttons.find((button) => button.includes(`购买 ${credits} 积分`))).not.toContain(
+      " disabled=",
+    );
+  }
+});

@@ -1,4 +1,4 @@
-import { Button, Drawer } from "@heroui/react";
+import { Button, Drawer, Link } from "@heroui/react";
 import {
   IconBrush,
   IconFolderSparkle,
@@ -19,16 +19,18 @@ import { AssetLibraryHost } from "../features/assets/asset-library-host";
 import { useOpenAssetLibrary } from "../features/assets/asset-library-store";
 import { useEnterpriseSession } from "../features/auth/auth-client";
 import { loginHref } from "../features/auth/login-navigation";
-import { commercePath, commerceToolHref, commerceTools } from "../features/commerce/commerce-tools";
+import { commerceTools } from "../features/commerce/commerce-tools";
 import { useImageEvents } from "../features/generation/use-image-events";
 import { creationGuidePath } from "../features/guide/creation-guide-path";
 import { inspirationLibraryPath } from "../features/inspiration/inspiration-path";
 import { legalPaths } from "../features/legal/legal-document";
 import { workspaceToolMessages } from "../features/workspace/workspace-tool-messages";
 import { toolIcons } from "../features/workspace/workspace-tool-symbol";
+import { useLocale } from "../i18n/locale-store";
 import { useMessages } from "../i18n/messages";
 import { useAppLocation } from "../i18n/use-localized-navigation";
 import { dashboardPath, freeCanvasPath, isDashboardPath } from "../lib/dashboard-paths";
+import { publicSiteUrl } from "../lib/public-site-url";
 import { CommerceNavMenu } from "./commerce-nav-menu";
 import { LanguageMenu } from "./language-menu";
 import { PageLoading } from "./page-loading";
@@ -42,9 +44,8 @@ import {
 import { useWindowScrolled } from "./use-window-scrolled";
 import "../styles/brand.css";
 
-// 首页、灵感库、创作指南和协议政策页公开访问，业务工具需要登录。
+// 灵感库、创作指南和协议政策页公开访问，业务工具需要登录。
 const publicPaths = new Set<string>([
-  commercePath,
   inspirationLibraryPath,
   creationGuidePath,
   legalPaths.terms,
@@ -59,18 +60,23 @@ export function StudioShell() {
   const location = useAppLocation();
   const { pathname } = location;
   const t = useMessages(shellMessages);
+  const locale = useLocale();
   const workspace = isDashboardPath(pathname);
-  const isLanding = pathname === commercePath;
   const publicNavigation = publicPaths.has(pathname);
   const session = useEnterpriseSession();
   const signedIn = !!session.data;
   const routeNeedsLogin = !publicNavigation && !signedIn;
-  if (routeNeedsLogin && !session.isPending)
+  if (routeNeedsLogin)
     return (
-      <Navigate
-        to={loginHref(`${location.pathnameWithLocale}${location.search}${location.hash}`)}
-        replace
-      />
+      <>
+        <PageLoading />
+        {!session.isPending && (
+          <Navigate
+            to={loginHref(`${location.pathnameWithLocale}${location.search}${location.hash}`)}
+            replace
+          />
+        )}
+      </>
     );
   return (
     <div
@@ -78,30 +84,27 @@ export function StudioShell() {
       data-workspace-site-header={workspace || undefined}
       data-public-site-header={publicNavigation || undefined}
     >
-      {workspace && (signedIn || session.isPending) && (
+      {workspace && (
         <header className="workspace-site-header">
-          <RouteLink to="/" className="workspace-site-brand" aria-label={t.home}>
-            <img src="/brand/lycobo-landing.svg" width={155} height={46} alt="Lycobo" />
-          </RouteLink>
-          <SiteHeaderControls
-            account={session.data}
-            accountPending={session.isPending}
-            showWorkspaceLink={false}
-          />
+          <Link href={publicSiteUrl(locale)} className="workspace-site-brand" aria-label={t.home}>
+            <img src="/brand/lycobo-header-wordmark.svg" width={88} height={22} alt="Lycobo" />
+          </Link>
+          <SiteHeaderControls account={session.data} showWorkspaceLink={false} />
         </header>
       )}
       {publicNavigation && (
         <PublicSiteHeader
           account={session.data}
           accountPending={session.isPending}
-          isLanding={isLanding}
           showStartCreating={!session.isPending && !signedIn}
         />
       )}
       {!publicNavigation && !workspace && (
         <StudioHeader account={session.data} accountPending={session.isPending} />
       )}
-      <main className="main-content">{routeNeedsLogin ? <PageLoading /> : <Outlet />}</main>
+      <main className="main-content">
+        <Outlet />
+      </main>
       <RealtimeEvents />
       {signedIn && <AccountOverlayHost />}
       {signedIn && <AssetLibraryHost />}
@@ -119,6 +122,7 @@ function StudioHeader({
 }) {
   const scrolled = useWindowScrolled();
   const [menuOpen, setMenuOpen] = useState(false);
+  const locale = useLocale();
   const t = useMessages(shellMessages);
   return (
     <header className="topbar" data-scrolled={scrolled || undefined}>
@@ -149,9 +153,9 @@ function StudioHeader({
           </Drawer.Content>
         </Drawer.Backdrop>
       </Drawer>
-      <RouteLink to="/" className="brand">
+      <Link href={publicSiteUrl(locale)} className="brand">
         <img className="lycobo-logo" alt="Lycobo" {...studioLogo} />
-      </RouteLink>
+      </Link>
       <HeaderNavigation />
       <HeaderActions account={account} accountPending={accountPending} />
     </header>
@@ -161,11 +165,12 @@ function StudioHeader({
 /** 站内常规页面的主导航。 */
 function HeaderNavigation() {
   const t = useMessages(shellMessages);
+  const locale = useLocale();
   return (
     <nav className="topbar-nav" aria-label={t.mainNavigation}>
-      <RouteLink nav to="/" end className="nav-row">
+      <Link href={publicSiteUrl(locale)} className="nav-row">
         {t.home}
-      </RouteLink>
+      </Link>
       <CommerceNavMenu homeGlass={false} />
       <RouteLink nav to={freeCanvasPath} className="nav-row">
         {t.freeCanvas}
@@ -208,26 +213,22 @@ function RealtimeEvents() {
 /** 常规页面的手机导航抽屉。 */
 function DrawerNavigation({ onNavigate }: { onNavigate: () => void }) {
   const t = useMessages(shellMessages);
+  const locale = useLocale();
   const toolText = useMessages(workspaceToolMessages);
   const openLibrary = useOpenAssetLibrary();
   return (
     <nav aria-label={t.mainNavigation}>
-      <RouteLink nav to="/" end className="nav-row" onClick={onNavigate}>
+      <Link href={publicSiteUrl(locale)} className="nav-row" onClick={onNavigate}>
         <UiIcon icon={IconSmartHome} size="default" />
         <span className="nav-label">{t.home}</span>
-      </RouteLink>
+      </Link>
       <RouteLink to={dashboardPath} className="nav-row" onClick={onNavigate}>
         <UiIcon icon={IconSpaces} size="default" />
         <span className="nav-label">{t.workspace}</span>
       </RouteLink>
       <p className="nav-group-label">{t.commerce}</p>
       {commerceTools.map((tool) => (
-        <RouteLink
-          key={tool.id}
-          to={commerceToolHref(tool.id)}
-          className="nav-row"
-          onClick={onNavigate}
-        >
+        <RouteLink key={tool.id} to={tool.href} className="nav-row" onClick={onNavigate}>
           <UiIcon icon={toolIcons[tool.id]} size="default" />
           <span className="nav-label">
             {tool.id === "replica" ? t.replica : toolText.tools[tool.id].name}

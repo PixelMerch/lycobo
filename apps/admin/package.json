@@ -1,0 +1,46 @@
+{
+  "name": "@lycoboai/admin",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev:web": "vite --host 127.0.0.1",
+    "dev:api": "node --env-file-if-exists=.env --import tsx --watch src/server/server.ts",
+    "db:bootstrap": "node --env-file-if-exists=.env --import tsx scripts/bootstrap-admin.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@heroui/react": "3.2.6",
+    "@heroui/styles": "3.2.6",
+    "@tabler/icons-react": "3.49.0",
+    "@tanstack/react-query": "5.104.5",
+    "motion": "14.7.1",
+    "react": "19.3.1",
+    "react-aria-components": "1.22.1",
+    "react-dom": "19.3.1",
+    "react-is": "19.3.1",
+    "recharts": "3.10.1",
+    "tailwind-variants": "3.3.1",
+    "tailwindcss": "4.3.3",
+    "zod": "4.6.7",
+    "@aws-sdk/client-s3": "3.1158.0",
+    "@hono/node-server": "2.1.5",
+    "casbin": "5.51.1",
+    "hono": "4.13.14",
+    "postgres": "3.4.9",
+    "sharp": "0.35.5",
+    "@lycoboai/storage": "workspace:*"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.5",
+    "tsx": "4.23.15",
+    "@cloudflare/workers-types": "5.20261121.1"
+  }
+}

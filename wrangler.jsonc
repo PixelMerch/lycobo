@@ -21,10 +21,10 @@
     "redact_query_string": true
   },
   "vars": {
-    "AUTH_TRUSTED_ORIGINS": "https://lycobo.com",
+    "AUTH_TRUSTED_ORIGINS": "https://app.lycobo.com,https://lycobo.com",
     "SUPABASE_AUTH_URL": "https://uyfgzmqijdsesnlsiwqu.supabase.co",
     "SUPABASE_AUTH_PROVIDERS": "google,apple",
-    "ASSET_ALLOWED_ORIGINS": "https://lycobo.com",
+    "ASSET_ALLOWED_ORIGINS": "https://app.lycobo.com,https://lycobo.com",
     "ASSET_PUBLIC_ORIGIN": "https://media.lycobo.com",
     "ASSET_PATH_PREFIX": "/images/",
     "STANDALONE_MODELS": "true",
@@ -73,6 +73,10 @@
   "routes": [
     {
       "pattern": "lycobo.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "app.lycobo.com",
       "custom_domain": true
     },
     {

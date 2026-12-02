@@ -1,0 +1,131 @@
+.screen-lock {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-content: center;
+  background: var(--background);
+  color: var(--foreground);
+  padding: 72px 24px 24px;
+  overflow-y: auto;
+}
+.lock-reveal.button {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: column;
+  height: auto;
+  padding: 12px;
+}
+.lock-clock {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.lock-clock time {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 500;
+}
+.lock-clock p {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.lock-clock.is-large time span {
+  display: grid;
+  place-items: center;
+  width: clamp(120px, 18vw, 200px);
+  height: clamp(140px, 20vw, 220px);
+  border-radius: 18px;
+  background: var(--surface-secondary);
+  font-size: clamp(64px, 10vw, 100px);
+  font-weight: 400;
+}
+.lock-clock.is-large p {
+  margin-top: 48px;
+  font-size: 18px;
+}
+.lock-unlock {
+  width: min(360px, calc(100vw - 48px));
+  text-align: center;
+  display: grid;
+  gap: 20px;
+}
+.lock-unlock > .avatar {
+  width: 64px;
+  height: 64px;
+  margin-inline: auto;
+}
+.lock-unlock h1 {
+  font-size: 20px;
+}
+.lock-unlock form {
+  display: grid;
+  gap: 16px;
+  text-align: left;
+}
+.lock-unlock .lock-clock {
+  margin-top: 16px;
+}
+.lock-password {
+  position: relative;
+}
+.lock-password .input {
+  padding-right: 44px;
+  width: 100%;
+}
+.lock-password > .button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  height: 32px;
+  min-width: 32px;
+  width: 32px;
+  padding: 0;
+}
+.lock-error {
+  color: var(--danger);
+  font-size: 13px;
+}
+.lock-setup .modal__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.lock-setup .modal__body {
+  display: grid;
+  gap: 16px;
+}
+.lock-setup .modal__body > strong {
+  text-align: center;
+}
+.lock-setup .modal__body > p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.lock-clock:not(.is-large) time {
+  gap: 0;
+}
+.lock-clock:not(.is-large) time span:first-child::after {
+  content: ":";
+}
+.lock-unlock > .avatar,
+.lock-setup .modal__body > .avatar {
+  border-radius: 50%;
+}
+
+.lock-unlock form > .button {
+  width: 100%;
+}
+
+.lock-setup .modal__body > .avatar {
+  margin-inline: auto;
+  width: 56px;
+  height: 56px;
+}

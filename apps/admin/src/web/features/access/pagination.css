@@ -1,0 +1,43 @@
+.records-pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+.page-jump-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.page-jump-form .textfield {
+  width: 64px;
+  min-width: 0;
+}
+:root .page-jump-form .input {
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  padding-inline: 8px;
+  text-align: center;
+  font-size: 12px;
+}
+:root .page-jump-form .button {
+  padding-inline: 12px;
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .records-pagination-controls {
+    width: 100%;
+  }
+}
+@media (pointer: coarse) {
+  :root .page-jump-form .input {
+    min-height: 44px;
+  }
+}

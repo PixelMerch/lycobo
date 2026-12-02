@@ -102,6 +102,20 @@ export function useCheckoutOptions() {
   });
 }
 
+/** 依照用户确认的档位与本次操作编号创建收银台，购买资格与价格由服务端核验。 */
+export async function createCreditCheckout(
+  pack: string,
+  key: string,
+  returnTo: string | undefined,
+) {
+  const response = await imageRequest("wallet/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pack, key, returnTo }),
+  });
+  return creditCheckoutSchema.parse(await response.json());
+}
+
 /** 在独立窗口打开收银台，原页面继续持有草稿与上传状态。 */
 export function useCreditCheckout(anchor = "") {
   const location = useAppLocation();
@@ -115,12 +129,7 @@ export function useCreditCheckout(anchor = "") {
       const returnTo = checkoutReturnPathSchema.safeParse(
         `${location.pathnameWithLocale}${anchor || (location.hash === "#pricing" ? location.hash : "")}`,
       ).data;
-      const response = await imageRequest("wallet/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pack, key, returnTo }),
-      });
-      const { url } = creditCheckoutSchema.parse(await response.json());
+      const { url } = await createCreditCheckout(pack, key, returnTo);
       return { key, url, path: location.pathnameWithLocale };
     },
     onSuccess: ({ key, url, path }) => {

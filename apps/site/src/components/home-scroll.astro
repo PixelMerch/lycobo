@@ -1,0 +1,242 @@
+<script>
+  const cover = document.getElementById("tools");
+  const hero = document.querySelector<HTMLElement>("[data-home-hero]");
+  const heroTitle = hero?.querySelector("h1");
+  const header = document.querySelector<HTMLElement>("[data-home-header]");
+  const workflows = document.querySelector<HTMLElement>("[data-home-workflows]");
+  const textileTitle = document.getElementById("bedding-photos-title");
+  const compare = document.querySelector<HTMLElement>(".home-workflow-compare");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const scrollMotionDuration = 1000;
+  const heroPreviews = Array.from(hero?.querySelectorAll<HTMLElement>("[data-hero-preview]") ?? []);
+  const heroTrack = hero?.closest<HTMLElement>(".home-hero-track");
+  const heroScene = heroTrack?.querySelector<HTMLElement>(".home-hero-scene");
+  const heroScrollRate = 0.1;
+  let previewPosition = 0;
+  let previewTarget = 0;
+  let previewFrame = 0;
+  let previewTime = 0;
+  let paintedPosition = 0;
+  let comparisonAnimations: Animation[] = [];
+  let frame = 0;
+  let textileCurrent = 0;
+  let textileTarget = 0;
+  let textileLastTime = 0;
+  let textileReady = false;
+  let blendFrame = 0;
+
+  /** 写入工作流背景色过渡进度；中段叠加柔和光晕，避免两色切换发灰。 */
+  function setTextileMix(value: number) {
+    workflows?.style.setProperty("--workflow-textile", value.toFixed(4));
+    workflows?.style.setProperty("--workflow-bloom", (Math.sin(value * Math.PI) * 0.85).toFixed(4));
+  }
+
+  /** 用帧率无关的指数缓动追随滚动进度，慢滚跟手、快滚和锚点跳转同样平滑。 */
+  function tickTextileBlend(now: number) {
+    blendFrame = 0;
+    const dt = textileLastTime ? Math.min(0.05, (now - textileLastTime) / 1000) : 1 / 60;
+    textileLastTime = now;
+    const diff = textileTarget - textileCurrent;
+    if (Math.abs(diff) < 0.002) {
+      textileCurrent = textileTarget;
+      setTextileMix(textileCurrent);
+      textileLastTime = 0;
+      return;
+    }
+    textileCurrent += diff * (1 - Math.exp(-dt * 8.5));
+    setTextileMix(textileCurrent);
+    blendFrame = requestAnimationFrame(tickTextileBlend);
+  }
+
+  /** 平滑步进，把 0–1 的线性进度变成两端舒缓的曲线。 */
+  function smoothstep(value: number) {
+    const clamped = Math.min(1, Math.max(0, value));
+    return clamped * clamped * (3 - 2 * clamped);
+  }
+
+  /** 工作流底板随滚动从卡片铺满全宽，离开时收缩回卡片；并在商品图与家纺区块间连续切换背景色。 */
+  function updateWorkflowPanel(bounds: DOMRect, textileTop: number, viewport: number) {
+    const enter = smoothstep((viewport * 0.9 - bounds.top) / (viewport * 0.55));
+    const leave = smoothstep((bounds.bottom - viewport * 0.2) / (viewport * 0.55));
+    workflows?.style.setProperty("--workflow-expand", Math.min(enter, leave).toFixed(4));
+    const raw = (viewport * 0.96 - textileTop) / (viewport * 0.68);
+    const clamped = Math.min(1, Math.max(0, raw));
+    const eased = clamped * clamped * (3 - 2 * clamped);
+    if (reduceMotion.matches || !textileReady) {
+      textileReady = true;
+      let initial = eased;
+      if (reduceMotion.matches) initial = eased >= 0.5 ? 1 : 0;
+      textileTarget = initial;
+      textileCurrent = textileTarget;
+      setTextileMix(textileCurrent);
+      return;
+    }
+    textileTarget = eased;
+    if (!blendFrame && Math.abs(textileTarget - textileCurrent) >= 0.002) {
+      textileLastTime = 0;
+      blendFrame = requestAnimationFrame(tickTextileBlend);
+    }
+  }
+
+  function seekScrollAnimations(animations: Animation[], progress: number) {
+    const time = Math.round(Math.min(1, Math.max(0, progress)) * scrollMotionDuration);
+    for (const animation of animations) {
+      if (animation.currentTime !== time) animation.currentTime = time;
+    }
+  }
+
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      const viewport = innerHeight;
+      updateHeroPreview();
+      const coverBounds = cover?.getBoundingClientRect();
+      const panelBounds = workflows?.getBoundingClientRect();
+      const textileTop = textileTitle?.getBoundingClientRect().top ?? Infinity;
+      const pictureBounds = comparisonAnimations.length ? compare?.getBoundingClientRect() : undefined;
+      const headerBottom = header?.offsetHeight ?? 0;
+      const covered = Boolean(coverBounds && coverBounds.top <= headerBottom);
+      header?.toggleAttribute("data-dark", covered || (heroTitle?.getBoundingClientRect().top ?? Infinity) <= headerBottom);
+      hero?.toggleAttribute("inert", covered);
+      if (panelBounds) updateWorkflowPanel(panelBounds, textileTop, viewport);
+      if (pictureBounds) {
+        const progress = (viewport * 0.95 - pictureBounds.top) / (viewport * 0.73);
+        seekScrollAnimations(comparisonAnimations, progress);
+      }
+    });
+  }
+
+  /** 首屏位移和镜头共用原生滚动位置；余下的九成行程由容器占位，末端自然接入正文。 */
+  function updateHeroPreview() {
+    if (!hero || !heroTrack || !heroScene || heroPreviews.length < 2) return;
+    const bounds = heroScene.getBoundingClientRect();
+    const last = heroPreviews.length - 1;
+    const extra = reduceMotion.matches ? 0 : Math.max(0, bounds.height - hero.getBoundingClientRect().height);
+    const travel = extra > 0 ? extra / (1 - heroScrollRate) : hero.offsetHeight / 2;
+    const progress = Math.min(1, Math.max(0, -bounds.top) / Math.max(1, travel));
+    if (extra > 0) {
+      const top = `${(-travel * progress * heroScrollRate).toFixed(2)}px`;
+      if (heroTrack.style.getPropertyValue("--hero-top") !== top) {
+        heroTrack.style.setProperty("--hero-top", top);
+        heroTrack.style.setProperty("--hero-progress", progress.toFixed(6));
+      }
+    }
+    const position = Math.min(last, Math.max(0, progress * heroPreviews.length - 0.5));
+    if (reduceMotion.matches || progress === 0 || progress === 1) {
+      cancelAnimationFrame(previewFrame);
+      previewFrame = 0;
+      previewTarget = previewPosition = Math.round(position);
+      paintHeroPreviews();
+      return;
+    }
+    previewTarget = position;
+    if (!previewFrame && previewPosition !== previewTarget) {
+      previewTime = performance.now();
+      previewFrame = requestAnimationFrame(followHeroScroll);
+    }
+  }
+
+  /** 小图以约 80ms 的时间常数跟手；快滑时最多落后半个镜头，反向时直接追随新位置。 */
+  function followHeroScroll(now: number) {
+    const dt = Math.max(0, now - previewTime);
+    previewTime = now;
+    const lag = Math.max(-0.5, Math.min(0.5, previewTarget - previewPosition));
+    previewPosition = previewTarget - lag * Math.exp(-dt / 80);
+    if (Math.abs(previewTarget - previewPosition) < 0.002) previewPosition = previewTarget;
+    paintHeroPreviews();
+    previewFrame = previewPosition === previewTarget ? 0 : requestAnimationFrame(followHeroScroll);
+  }
+
+  /** 镜头中段保持清晰，只在两张图之间按滚动位置交叉淡化。 */
+  function paintHeroPreviews() {
+    const lower = Math.floor(previewPosition);
+    const mix = smoothstep((previewPosition - lower - 0.28) / 0.44);
+    const position = lower + mix;
+    if (position === paintedPosition) return;
+    paintedPosition = position;
+    const current = Math.round(position);
+    heroPreviews.forEach((image, index) => {
+      const alpha = Math.max(0, 1 - Math.abs(position - index));
+      const opacity = String(Math.round(alpha * 1000) / 1000);
+      if (image.style.opacity !== opacity) image.style.opacity = opacity;
+      if (image.hasAttribute("data-current") === (index === current)) return;
+      image.toggleAttribute("data-current", index === current);
+      if (index === current) image.removeAttribute("aria-hidden");
+      else image.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  /** 原图遮罩与分割线共用进度，回滚时重新露出原图。 */
+  function bindComparison() {
+    for (const animation of comparisonAnimations) animation.cancel();
+    comparisonAnimations = [];
+    if (reduceMotion.matches || typeof Element.prototype.animate !== "function") return;
+    const tracks = [
+      {
+        element: compare?.querySelector(".home-workflow-before"),
+        frames: [
+          { clipPath: "polygon(0 0, 100% 0, 94% 100%, 0 100%)" },
+          { clipPath: "polygon(0 0, 77% 0, 55% 100%, 0 100%)", offset: 0.35 },
+          { clipPath: "polygon(0 0, 41% 0, 14% 100%, 0 100%)" },
+        ],
+      },
+      {
+        element: compare?.querySelector(".home-workflow-divider"),
+        frames: [
+          { clipPath: "polygon(99.5% 0, 100.5% 0, 94.5% 100%, 93.5% 100%)" },
+          { clipPath: "polygon(76.5% 0, 77.5% 0, 55.5% 100%, 54.5% 100%)", offset: 0.35 },
+          { clipPath: "polygon(40.5% 0, 41.5% 0, 14.5% 100%, 13.5% 100%)" },
+        ],
+      },
+    ];
+    for (const { element, frames } of tracks) {
+      if (!element) continue;
+      const animation = element.animate(frames, { duration: scrollMotionDuration, fill: "both" });
+      animation.pause();
+      comparisonAnimations.push(animation);
+    }
+  }
+
+  if (cover) {
+    heroTrack?.toggleAttribute("data-scroll-ready", heroPreviews.length > 1);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    window.addEventListener("hashchange", schedule);
+    window.addEventListener("load", schedule);
+    window.addEventListener("pageshow", schedule);
+    reduceMotion.addEventListener("change", () => {
+      bindComparison();
+      schedule();
+    });
+    bindComparison();
+    schedule();
+  }
+
+  /** 进入阅读区域后仅播放一次卡片入场，快速往返滚动也不会闪烁。 */
+  function bindEntrances() {
+    const items = document.querySelectorAll<HTMLElement>(
+      ".home-workflow-duo article, .home-workflow-trio figure",
+    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-scroll-entered", "");
+        observer.unobserve(target);
+      }
+    }, { rootMargin: `0px 0px -${Math.round(innerHeight * 0.12)}px 0px` });
+    for (const item of items) {
+      item.setAttribute("data-scroll-entry", "");
+      observer.observe(item);
+    }
+  }
+  if (!reduceMotion.matches && typeof IntersectionObserver === "function") bindEntrances();
+
+  const gallery = document.querySelector<HTMLElement>("[data-home-gallery]");
+  if (gallery && typeof IntersectionObserver === "function") {
+    const observer = new IntersectionObserver(([entry]) => {
+      gallery.toggleAttribute("data-in-view", Boolean(entry?.isIntersecting));
+    });
+    observer.observe(gallery);
+  }
+</script>

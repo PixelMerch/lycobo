@@ -1,10 +1,11 @@
 name: lycoboai
 # Isolated Node development: PostgreSQL outbox and private S3 are local.
+x-development-build: &development-build
+  context: .
+  dockerfile: Dockerfile.dev
 services:
   studio:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
+    build: *development-build
     init: true
     stop_grace_period: 90s
     working_dir: /workspace
@@ -15,7 +16,6 @@ services:
       image-storage:
         condition: service_started
     ports:
-      - "127.0.0.1:8081:5173"
       - "127.0.0.1:5173:5173"
       - "127.0.0.1:8787:8787"
       - "127.0.0.1:8791:8791"
@@ -27,21 +27,25 @@ services:
       S3_SECRET_ACCESS_KEY: local-image-dev-only
       CI: "true"
       DEV_USE_POLLING: "true"
-      DEV_WEB_PUBLIC_PORT: "8081"
+      DEV_WEB_PUBLIC_PORT: "5173"
       DEV_API_PUBLIC_PORT: "8787"
     volumes:
       - .:/workspace
       # Linux dependencies must never overwrite macOS node_modules.
       - studio-dependencies:/workspace/node_modules
       - /workspace/apps/web/node_modules
+      - /workspace/apps/site/node_modules
+      - /workspace/apps/admin/node_modules
       - /workspace/apps/api/node_modules
       - /workspace/apps/worker/node_modules
       - /workspace/apps/assets/node_modules
+      - /workspace/packages/billing/node_modules
       - /workspace/packages/contracts/node_modules
       - /workspace/packages/db/node_modules
       - /workspace/packages/generation/node_modules
       - /workspace/packages/queue/node_modules
       - /workspace/packages/storage/node_modules
+      - /workspace/packages/site-content/node_modules
     healthcheck:
       test:
         [
@@ -49,6 +53,90 @@ services:
           "node",
           "-e",
           "Promise.all(['http://127.0.0.1:5173', 'http://127.0.0.1:8787/api/health/live', 'http://127.0.0.1:8791/health'].map(async u => { const r = await fetch(u); if (!r.ok) throw new Error(String(r.status)); })).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 6
+  admin:
+    build: *development-build
+    init: true
+    working_dir: /workspace
+    command: ["sh", "scripts/local/docker-dev.sh", "--admin"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8082:5174"
+    environment:
+      CI: "true"
+    volumes:
+      - .:/workspace
+      - admin-dependencies:/workspace/node_modules
+      - /workspace/apps/web/node_modules
+      - /workspace/apps/site/node_modules
+      - /workspace/apps/admin/node_modules
+      - /workspace/apps/api/node_modules
+      - /workspace/apps/worker/node_modules
+      - /workspace/apps/assets/node_modules
+      - /workspace/packages/billing/node_modules
+      - /workspace/packages/contracts/node_modules
+      - /workspace/packages/db/node_modules
+      - /workspace/packages/generation/node_modules
+      - /workspace/packages/queue/node_modules
+      - /workspace/packages/storage/node_modules
+      - /workspace/packages/site-content/node_modules
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "Promise.all(['http://127.0.0.1:5174/', 'http://127.0.0.1:5174/api/health/ready'].map(async u => { const r = await fetch(u); if (!r.ok) throw new Error(String(r.status)); })).catch(() => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 120s
+      retries: 6
+  site:
+    build: *development-build
+    init: true
+    working_dir: /workspace
+    command: ["sh", "scripts/local/docker-dev.sh", "--site"]
+    depends_on:
+      studio:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:4321"
+      - "127.0.0.1:4321:4321"
+    environment:
+      CI: "true"
+      DEV_USE_POLLING: "true"
+      DEV_SITE_WORKSPACE_PROXY: http://studio:5173
+    volumes:
+      - .:/workspace
+      - site-dependencies:/workspace/node_modules
+      - /workspace/apps/web/node_modules
+      - /workspace/apps/site/node_modules
+      - /workspace/apps/site/.astro
+      - /workspace/apps/admin/node_modules
+      - /workspace/apps/api/node_modules
+      - /workspace/apps/worker/node_modules
+      - /workspace/apps/assets/node_modules
+      - /workspace/packages/billing/node_modules
+      - /workspace/packages/contracts/node_modules
+      - /workspace/packages/db/node_modules
+      - /workspace/packages/generation/node_modules
+      - /workspace/packages/queue/node_modules
+      - /workspace/packages/site-content/node_modules
+      - /workspace/packages/storage/node_modules
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "Promise.all(['/', '/zh-CN', '/brand/lycobo-landing.svg'].map(async path => { const r = await fetch('http://127.0.0.1:4321' + path); await r.body?.cancel(); if (!r.ok) throw new Error(String(r.status)); })).then(() => process.exit(0)).catch(() => process.exit(1))",
         ]
       interval: 10s
       timeout: 5s
@@ -91,3 +179,5 @@ volumes:
   image-storage-data:
   postgres-data:
   studio-dependencies:
+  admin-dependencies:
+  site-dependencies:

@@ -1,0 +1,69 @@
+/* 首页各区块共用的指针高光、大标题逐词动画和主按钮扫光。 */
+/* 指针跟随高光：宿主需建立层叠上下文，高光位于背景之上、内容之下。 */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    #cbfd6f1f,
+    transparent 62%
+  );
+  opacity: var(--spot-o, 0);
+  transition: opacity 400ms ease;
+}
+
+[data-blur-words] {
+  perspective: 900px;
+}
+.split-word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+[data-motion] [data-fade-up] {
+  opacity: 0;
+}
+.home-finish h2:lang(zh-CN) {
+  letter-spacing: -0.02em;
+}
+
+/* 主按钮周期性扫光，悬停略微提亮。 */
+.home-action-shine {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 200ms ease,
+    box-shadow 300ms ease;
+}
+.home-action-shine::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, #ffffffb3 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.home-action-shine:hover {
+  box-shadow: 0 8px 28px -8px #cbfd6f99;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-action-shine::after {
+    animation: home-shine 4.8s var(--home-ease) infinite 1.2s;
+  }
+}
+@keyframes home-shine {
+  0%,
+  62% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}

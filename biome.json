@@ -10,7 +10,7 @@
       "**",
       "!!.agents/skills",
       "!!**/pnpm-lock.yaml",
-      "!!worker-configuration.d.ts",
+      "!!**/worker-configuration.d.ts",
       "!!packages/db/migrations"
     ]
   },
@@ -29,6 +29,7 @@
       "tailwindDirectives": true
     }
   },
+  "html": { "experimentalFullSupportEnabled": true },
   "linter": {
     "enabled": true,
     "rules": {

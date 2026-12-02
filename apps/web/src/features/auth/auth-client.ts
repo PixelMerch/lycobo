@@ -18,10 +18,10 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { parseLocale } from "../../i18n/locale";
-import { rememberLocale } from "../../i18n/locale-store";
+import { currentLocale, rememberLocale } from "../../i18n/locale-store";
 import { currentMessages } from "../../i18n/messages";
-import { useAppNavigate } from "../../i18n/use-localized-navigation";
 import { normalizeApiResponse } from "../../lib/api-response";
+import { publicSiteUrl } from "../../lib/public-site-url";
 import { reportRequestFailure } from "../../lib/request-diagnostics";
 import { serverErrorMessage } from "../../lib/server-error";
 import { rememberSessionExpiry, resetSessionRenewal, sessionFetch } from "../../lib/session-fetch";
@@ -161,22 +161,18 @@ export function useEmailCodeLogin() {
   });
 }
 
-/** 退出登录后直接回到当前语言的首页，并清理旧身份的缓存。 */
+/** 退出登录后回到当前语言的公开官网，离开工作台并避免触发重新登录。 */
 export function useEnterpriseLogout() {
-  const client = useQueryClient();
-  const navigate = useAppNavigate();
   return useMutation({
     mutationFn: async () => {
       resetSessionRenewal();
       const response = await authRequest("logout", { method: "POST" });
       if (!response.ok) throw new Error(currentMessages(authMessages).logoutFailed);
     },
-    // 三处退出入口（账户菜单、设置侧栏、手机设置页）共用这里的提示，组件卸载后也会执行。
-    onSuccess: async () => {
-      // 先离开受保护的工作区，避免会话清除时触发去登录页的导航。
-      await navigate("/", { replace: true });
-      await clearEnterpriseSession(client);
-      toast.success(currentMessages(authMessages).signedOut);
+    // 三处退出入口（账户菜单、设置侧栏、手机设置页）共用这里的退出收尾。
+    onSuccess: () => {
+      clearPreviewLinks();
+      window.location.replace(publicSiteUrl(currentLocale()));
     },
   });
 }

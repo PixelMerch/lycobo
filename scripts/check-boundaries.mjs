@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "@typescript/typescript6";
 
+const adminServer = /^(?:apps\/admin\/src\/server\/|@lycoboai\/admin(?:\/|$))/;
 const serverPackages = /@lycoboai\/(db|queue|generation|storage)(?:[/"']|$)/;
 // 只检查运行源代码和依赖声明，防止已移除的平台被当作备用路径重新接入。
 const retiredRuntime =
@@ -40,7 +41,7 @@ export function layerBoundaryProblems(file, target) {
   const sourceApp = file.match(/^apps\/([^/]+)\//)?.[1];
   const targetApp =
     target.match(/^apps\/([^/]+)\//)?.[1] ??
-    target.match(/^@lycoboai\/(api|worker|web|assets)(?:\/|$)/)?.[1];
+    target.match(/^@lycoboai\/(api|worker|web|assets|admin)(?:\/|$)/)?.[1];
   const normalized = target.replace(/\.(?:tsx?|m?js)$/, "");
   const problems = [];
   const fixture = /\.(?:test|spec)\.[^/]+$/.test(file);
@@ -73,7 +74,7 @@ export function importBoundaryProblems(file, specifier) {
   const target = specifier.startsWith(".")
     ? path.posix.normalize(path.posix.join(path.posix.dirname(file), specifier))
     : specifier;
-  const appTarget = /^(?:apps\/|@lycoboai\/(?:api|worker|web|assets)(?:\/|$))/.test(target);
+  const appTarget = /^(?:apps\/|@lycoboai\/(?:api|worker|web|assets|admin)(?:\/|$))/.test(target);
   const serverTarget =
     serverPackages.test(`${target}/`) ||
     /^packages\/(?:db|queue|generation|storage)\//.test(target);
@@ -84,6 +85,11 @@ export function importBoundaryProblems(file, specifier) {
     (/^(?:apps\/(?:api|worker|assets)\/|@lycoboai\/(?:api|worker|assets)(?:\/|$))/.test(target) ||
       serverTarget ||
       nodeTarget)
+  )
+    problems.push("SERVER_DEPENDENCY_IN_BROWSER");
+  if (
+    file.startsWith("apps/admin/src/web/") &&
+    (adminServer.test(target) || serverTarget || nodeTarget)
   )
     problems.push("SERVER_DEPENDENCY_IN_BROWSER");
   if (file.startsWith("packages/") && appTarget) problems.push("PACKAGE_DEPENDS_ON_APP");

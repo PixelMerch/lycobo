@@ -66,7 +66,8 @@ export function EmailLogin({
   const pending = sending || verify.isPending;
   // 主按钮只为自己的操作转圈：发码前是“发送验证码”，收到码后是“验证并登录”；重新发送在自己的按钮上转圈。
   const submitPending = sentEmail ? verify.isPending : sending;
-  const inputReady = sentEmail ? code.length === 6 : Boolean(email.trim()) && !cooldown.remaining;
+  const address = emailCodeSendSchema.shape.email.safeParse(email);
+  const inputReady = sentEmail ? code.length === 6 : address.success && !cooldown.remaining;
   useEffect(() => {
     if (sentEmail) codeInput.current?.focus({ preventScroll: true });
   }, [sentEmail]);
@@ -74,8 +75,7 @@ export function EmailLogin({
   async function send() {
     if (!siteKey || sendingNow.current || verify.isPending || cooldown.remaining) return;
     setError("");
-    const address = email.trim().toLowerCase();
-    if (!emailCodeSendSchema.shape.email.safeParse(address).success) {
+    if (!address.success) {
       setError(t.emailInvalid);
       return;
     }
@@ -85,8 +85,8 @@ export function EmailLogin({
       const token = await challenge().catch(() => {
         throw new Error(t.captchaFailed);
       });
-      await sendCode(address, token);
-      setSentEmail(address);
+      await sendCode(address.data, token);
+      setSentEmail(address.data);
       setCode("");
       cooldown.start();
       toast.success(t.codeSent);
@@ -201,6 +201,7 @@ function EmailSubmitButton({
       type="submit"
       size="lg"
       className="login-email-submit"
+      data-action={codeStep ? "verify-code" : "send-code"}
       isDisabled={isDisabled}
       isPending={pending}
     >

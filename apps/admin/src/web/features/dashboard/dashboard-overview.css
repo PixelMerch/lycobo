@@ -1,0 +1,297 @@
+/* Dashboard presentation follows the HeroUI homepage Dashboard example. */
+.header-heading {
+  gap: 12px;
+}
+.header-actions {
+  gap: 10px;
+}
+.dashboard-content {
+  padding-top: 20px;
+}
+.admin-navigation .nav-item[aria-current] {
+  border-radius: 10px;
+}
+[data-collapsed="true"] .admin-navigation .nav-item {
+  border-radius: 0;
+}
+.dashboard-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.dashboard-tabs {
+  scroll-margin-top: calc(var(--admin-chrome-height, 88px) + 4px);
+  width: 100%;
+}
+.dashboard-tabs .tabs__list {
+  border-radius: 8px;
+  background: var(--default);
+  padding: 4px;
+  gap: 2px;
+}
+.dashboard-tabs .tabs__tab[aria-selected="true"] {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.dashboard-tabs .tabs__tab {
+  border-radius: 8px;
+  min-width: 72px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+.dashboard-tabs .tabs__indicator {
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 6%),
+    0 4px 10px rgb(0 0 0 / 6%);
+}
+.dashboard-tabs .tabs__panel {
+  padding: 0;
+  outline: none;
+}
+.dashboard-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dashboard-toolbar-actions > .button,
+.export-button {
+  border-radius: 8px;
+}
+.period-select {
+  width: 138px;
+}
+.period-select .select__trigger {
+  border-radius: 8px;
+  gap: 8px;
+}
+.demo-metrics {
+  gap: 16px;
+}
+.demo-metric {
+  border: 0;
+  border-radius: var(--admin-card-radius);
+  box-shadow: var(--admin-shadow);
+  padding: 20px;
+  gap: 14px;
+}
+.demo-metric .card__header {
+  color: var(--muted);
+  font-size: 14px;
+}
+.demo-metric .card__content {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.demo-metric strong {
+  font-size: 27px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
+}
+.demo-metric .chip {
+  gap: 2px;
+}
+.demo-charts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.statistics-card {
+  border: 0;
+  border-radius: var(--admin-card-radius);
+  padding: 22px 20px 18px;
+  box-shadow: var(--admin-shadow);
+}
+.statistics-card h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.chart-period {
+  color: var(--muted);
+  font-size: 11px;
+  padding: 6px 10px;
+  background: var(--surface-secondary);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.chart-summaries {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 28px;
+  min-height: 84px;
+  margin-bottom: 12px;
+}
+.chart-summaries > div,
+.chart-total {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.chart-summaries strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 600;
+}
+.chart-summaries > :where(div) > span,
+.chart-total > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.positive-change {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--success);
+  white-space: nowrap;
+}
+.chart-total {
+  min-height: 84px;
+  margin-bottom: 12px;
+}
+.chart-total strong {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+}
+.chart-canvas {
+  width: 100%;
+  height: 238px;
+  min-width: 0;
+}
+.chart-legends {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chart-legends > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.chart-legends i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chart-legends span:last-child i {
+  background: var(--admin-chart-secondary);
+}
+.chart-tooltip {
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 12px 14px;
+  box-shadow:
+    var(--admin-shadow),
+    0 8px 24px rgb(0 0 0 / 8%);
+  color: var(--foreground);
+  font-size: 12px;
+}
+.chart-tooltip > strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.chart-tooltip p {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 2px;
+}
+.charts-loading {
+  min-height: 385px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.demo-context {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+.demo-notice {
+  margin-left: auto;
+  color: var(--foreground);
+}
+.demo-records {
+  margin-top: 24px;
+  scroll-margin-top: calc(var(--admin-chrome-height, 88px) + 2px);
+  min-width: 0;
+}
+.records-heading,
+.records-heading > div,
+.records-toolbar,
+.records-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.records-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.records-heading h2 {
+  font-size: 16px;
+}
+.records-heading .button,
+.records-filters .button {
+  border-radius: 8px;
+}
+.records-toolbar {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.status-filter {
+  width: 138px;
+}
+.status-filter .select__trigger {
+  border-radius: 8px;
+}
+.record-search {
+  width: 260px;
+}
+.record-search > div {
+  position: relative;
+}
+.record-search > div > svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  z-index: 1;
+}
+.record-search .input {
+  width: 100%;
+  min-height: 38px;
+  padding-inline: 40px;
+  border-radius: 8px;
+}
+.record-search .button {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+}
+.selection-count {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}

@@ -1,0 +1,25 @@
+---
+import type { SiteLocale } from "../site-pages";
+import HomeFaq from "./home-faq.astro";
+import HomeFinish from "./home-finish.astro";
+import HomeGallery from "./home-gallery.astro";
+import HomePhotoProof from "./home-photo-proof.astro";
+import HomePricing from "./home-pricing.astro";
+import HomeWorkflows from "./home-workflows.astro";
+import "../styles/home-sections.css";
+import "../styles/home-pricing.css";
+import "../styles/home-finish.css";
+
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+---
+<div class="home-showcase">
+  <HomePhotoProof locale={locale} />
+  <HomeWorkflows locale={locale} />
+  <HomeGallery locale={locale} />
+  <HomePricing locale={locale} />
+  <HomeFaq locale={locale} />
+  <HomeFinish locale={locale} />
+</div>

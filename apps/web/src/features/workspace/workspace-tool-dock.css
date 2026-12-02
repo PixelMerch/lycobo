@@ -120,11 +120,14 @@
 }
 
 .workspace-composer-hero[data-tool="create"]::after {
-  /* 在文字底部补一层暗色，保留跑鞋的高光。 */
+  /* 给说明文字补底光，保留手袋上半部的原色。 */
   background: linear-gradient(0deg, rgb(7 18 31 / 50%), transparent 32%);
 }
 .workspace-composer-hero[data-tool="create"] .workspace-composer-hero-image {
-  object-position: center top;
+  left: auto;
+  width: auto;
+  max-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 38%);
 }
 @media (max-width: 767px) {
   .workspace-composer-hero[data-tool="create"] {

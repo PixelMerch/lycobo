@@ -1,0 +1,23 @@
+---
+import { sitePhotoUrl } from "@lycoboai/site-content";
+import { homeCopy } from "../home-content";
+import { appLink, copy, type SiteLocale } from "../site-pages";
+import SplitWords from "./split-words.astro";
+
+/** 首页收尾行动区：柔和的空棚光影衬托工作台入口。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const home = homeCopy[locale];
+const t = copy[locale];
+---
+<section class="home-finish" id="start-creating" aria-labelledby="home-finish-title">
+  <img class="home-finish-photo" src={sitePhotoUrl("/home/closing-studio-light.webp")} alt="" width="1920" height="768" loading="lazy" decoding="async" />
+  <h2 id="home-finish-title" data-blur-words><SplitWords text={home.closingTitle} locale={locale} /></h2>
+  <p>{home.closingIntro}</p>
+  <div class="home-finish-actions" data-fade-up>
+    <a class="home-button-primary home-action home-action-shine" href={appLink(locale)}>{t.start}</a>
+    <a class="home-button-secondary home-finish-secondary" href="#pricing">{t.pricing}</a>
+  </div>
+</section>

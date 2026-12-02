@@ -1,0 +1,395 @@
+/*
+ * Keep HeroUI's primary table composition: a surface-secondary well with the
+ * body as a white card inset by 4px. The header inherits the well colour, so
+ * header and list read as one surface rather than a grey strip sitting above a
+ * white table.
+ */
+.demo-table {
+  background: var(--surface-secondary);
+  padding: 0 4px 4px;
+  border-radius: var(--admin-card-radius);
+  overflow: clip;
+  box-shadow: var(--admin-shadow);
+}
+.demo-table .table__content {
+  min-width: 990px;
+}
+.demo-table .table__header {
+  background: transparent;
+}
+.demo-table .table__column {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  height: 38px;
+}
+.demo-table .table__cell {
+  font-size: 12px;
+  height: 62px;
+  border-bottom: 1px solid var(--admin-border);
+}
+.demo-table .table__row:last-child .table__cell {
+  border-bottom: 0;
+}
+/* The white card sits 4px inside the well, so its corners stay concentric. */
+.demo-table .table__body tr:first-child td:first-child {
+  border-start-start-radius: calc(var(--admin-card-radius) - 4px);
+}
+.demo-table .table__body tr:first-child td:last-child {
+  border-start-end-radius: calc(var(--admin-card-radius) - 4px);
+}
+.demo-table .table__body tr:last-child td:first-child {
+  border-end-start-radius: calc(var(--admin-card-radius) - 4px);
+}
+.demo-table .table__body tr:last-child td:last-child {
+  border-end-end-radius: calc(var(--admin-card-radius) - 4px);
+}
+/* The empty state renders one full-width cell; keep it on the white card. */
+.demo-table .table__body > tr > td[colspan] {
+  background: var(--surface);
+}
+/* Opaque cell states remain visible over the table's surface in both themes. */
+.demo-table .table__row[data-selected="true"] .table__cell {
+  background: var(--admin-row-selected);
+}
+@media (hover: hover) {
+  .demo-table .table__row:hover .table__cell,
+  .demo-table .table__row[data-hovered="true"] .table__cell {
+    background: var(--admin-row-hover);
+  }
+  .demo-table .table__row[data-selected="true"]:hover .table__cell,
+  .demo-table .table__row[data-selected="true"][data-hovered="true"] .table__cell {
+    background: var(--admin-row-selected-hover);
+  }
+  .demo-table
+    .checkbox:not([data-selected="true"]):not([data-indeterminate="true"]):hover
+    .checkbox__control {
+    background: var(--field-hover);
+  }
+}
+.task-name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.task-name strong {
+  font-weight: 500;
+}
+.task-name span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.row-actions {
+  display: flex;
+  gap: 6px;
+}
+.row-actions .button {
+  border-radius: 8px;
+}
+/*
+ * Pager follows the Vben admin reference: total + page-size selector on the
+ * left, first/prev/numbers/next/last on the right. Sizes match Vben's pager:
+ * 28px page-size control, 26px page buttons, 4px radius, 12px text.
+ */
+.records-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  padding: 6px 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.records-pagination-meta,
+.records-pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.records-pagination-pages {
+  gap: 2px;
+}
+.records-pagination .button {
+  border-radius: 4px;
+}
+.page-size-select {
+  width: 96px;
+}
+.page-size-select .select__trigger {
+  position: relative;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+}
+.page-size-select .select__value {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 11px;
+  line-height: 16px;
+}
+.page-size-select .select__value .list-box-item__indicator {
+  display: none;
+}
+.page-size-select .select__indicator {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+}
+.page-number {
+  min-width: 26px;
+  height: 26px;
+  padding-inline: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.records-pagination-pages > .button {
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+}
+.page-number[aria-current="page"],
+.page-number[aria-current="page"]:hover {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 500;
+}
+.pagination-gap {
+  min-width: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+.pagination-compact {
+  display: none;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  .page-number,
+  .pagination-gap,
+  .page-jump {
+    display: none;
+  }
+  .pagination-compact {
+    display: inline;
+  }
+  .records-pagination-meta,
+  .records-pagination-pages {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+.records-empty {
+  padding: 42px 20px;
+  text-align: center;
+}
+.records-empty p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 16px;
+}
+.demo-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.task-editor {
+  width: min(480px, calc(100vw - 24px));
+}
+.task-editor .modal__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.task-editor .modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.task-editor .text-field,
+.task-editor .input {
+  width: 100%;
+}
+/* Keep the scrollable body inside the available dialog height. */
+.task-editor > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+}
+.task-editor .modal__header {
+  margin-bottom: 16px;
+}
+.task-editor .modal__footer {
+  flex-shrink: 0;
+}
+.task-editor .modal__footer .button {
+  border-radius: 8px;
+}
+.editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.editor-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+@media (max-width: 1199px) {
+  .demo-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chart-summaries {
+    gap: 12px;
+  }
+  .chart-legends {
+    gap: 6px;
+  }
+}
+@media (max-width: 767px) {
+  .admin-header {
+    height: 60px;
+  }
+  .header-inner {
+    padding-inline: 16px;
+  }
+  .header-heading {
+    gap: 6px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .dashboard-content {
+    padding-top: 16px;
+  }
+  .dashboard-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .dashboard-toolbar-actions {
+    justify-content: space-between;
+  }
+  .dashboard-tabs .tabs__list {
+    width: 100%;
+  }
+  .dashboard-tabs .tabs__tab {
+    flex: 1;
+  }
+  .demo-metrics {
+    gap: 12px;
+  }
+  .demo-metric {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .demo-metric strong {
+    font-size: 22px;
+  }
+  .demo-metric .card__content {
+    flex-wrap: wrap;
+  }
+  .demo-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .statistics-card {
+    padding: 20px 16px 14px;
+    border-radius: 18px;
+  }
+  .chart-canvas {
+    height: 220px;
+  }
+  .records-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .records-filters {
+    flex-wrap: wrap;
+  }
+  .record-search {
+    width: 100%;
+  }
+  .record-search .input {
+    font-size: 16px;
+  }
+  .demo-footer {
+    flex-direction: column;
+  }
+  .task-editor .input {
+    font-size: 16px;
+  }
+  .demo-notice {
+    margin-left: 0;
+  }
+}
+
+/* Search block above each list, following the Vben admin reference. */
+.list-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.list-search-fields,
+.list-search-field,
+.list-search-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.list-search-fields {
+  gap: 12px 24px;
+}
+.list-search-field {
+  gap: 8px;
+}
+.list-search-label {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.list-search-actions {
+  gap: 8px;
+}
+@media (max-width: 767px) {
+  .list-search {
+    padding: 12px;
+  }
+  .list-search-fields {
+    gap: 10px;
+  }
+  .list-search-field {
+    width: 100%;
+  }
+  .list-search-field > :not(.list-search-label) {
+    flex: 1;
+  }
+  .list-search-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

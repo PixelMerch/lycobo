@@ -1,7 +1,8 @@
 # 架构与目录
 
 已完成的一次性迁移工具与旧平台资料已清理；当前数据库初始化只使用 Drizzle 追加迁移链。
-`lycobo` 提供前端、Hono API 和签名媒体；`lycobo-images` 独立运行图片 Queue 与恢复 Cron。配置分别为根 `wrangler.jsonc` 和 `wrangler.images.jsonc`，可独立发布和回滚。代码同仓不表示进程合并或强制一起发布。
+`lycobo` 提供前端、Hono API 和签名媒体；`lycobo-images` 独立运行图片 Queue 与恢复 Cron。配置分别为根 `wrangler.jsonc` 和 `wrangler.images.jsonc`，可独立发布和回滚。
+`lycobo-admin` 使用 `wrangler.admin.jsonc` 独立发布到管理域名，详见[后台开发与部署](docs/admin.md)。
 
 AI 开发按 [工程文档索引](docs/README.md) 读取相关目录和依赖方向，再追查调用方，不必为每个小任务全文读取本模块清单。根及相关目录 AGENTS 的要求仍全部适用。
 
@@ -12,6 +13,7 @@ AI 开发按 [工程文档索引](docs/README.md) 读取相关目录和依赖方
 | apps/web/src/lib                     | 浏览器 API 客户端与工具                                                                        |
 | apps/web/src/i18n                    | 语言前缀、业务路径导航、语言偏好、文案目录与 HeroUI 语言同步；规则见 apps/web/AGENTS.md        |
 | apps/web/src/styles                  | 共享设计 tokens 与全局基础样式                                                                 |
+| apps/admin/src                       | 员工管理后台，独立的 React/Vite 前端、Hono Worker 与员工权限                                   |
 | apps/api/src                         | Hono 入口、应用工厂、配置与组织隔离的生图 feature API                                          |
 | apps/assets/src                      | 隔离本地开发的 Node/S3 资源服务；生产资源由 Workers 签名校验后读取 R2，缺失变体通过 Queue 补齐 |
 | apps/worker/src                      | outbox 消费者、生命周期与任务执行                                                              |
@@ -80,11 +82,9 @@ apps/web/src/
     ├── commerce/                 # 家纺裂变、套图计划（方案规划、确认与生图）及本地会话草稿
     ├── free-canvas/              # 自由画布：Konva 舞台、画布状态与本机存储，生成结果放回画布
     ├── video/                    # 视频页面、请求与草稿；history / player / production / storyboard 分职责
-    ├── home/                     # 仅保留当前首页落地页
-    │   └── landing/              # 商品案例、套图/裂变/AI优化、评价、积分价格、FAQ与双语隔离正文
     ├── guide/                    # 双语创作指南、公开路由与工具章节
     ├── inspiration/              # 灵感库页面、示例数据与作品墙；素材库复用同一浏览组件
-    ├── site/                     # 首页、灵感库与协议页共用页脚样式、文案和导航目录
+    ├── site/                     # 灵感库、创作指南与协议页共用页脚样式、文案、导航目录及公开回退文案
     ├── legal/                    # 用户协议、可接受使用条款、隐私及积分退款政策公开页
     ├── assets/                   # 素材库页面与工作区全屏素材库：我的素材／灵感库标签、筛选、瀑布流、多选批量下载与收藏
     ├── generation/               # 生图请求、事件、会话草稿及工作台页面
@@ -103,7 +103,7 @@ apps/web/src/
 - 已登录顶栏的「工作区」指向 `/:locale/dashboard`，按最近使用的工具打开，首次进入默认主图制作。创作工具、自由画布和素材页统一使用 `/dashboard` 前缀，旧地址保留语言、查询参数与定位后跳到新地址。`features/workspace` 组合参数子路由、随功能切换的历史及工具栏。
 - `features/auth/login-prompt.tsx` 共享登录导航与首页创作交互门禁；Header及首页操作前往懒加载的 `/login`，`login-navigation.ts` 校验站内返回地址。`login-page.tsx` 在黑色背景上居中展示分栏登录卡片，左侧为图片轮播，右侧可切换个人与企业登录，点击卡片外背景可关闭，版式在同目录 `login-page.css`；`login-methods.tsx` 按服务端可用状态展示 Google、Apple 与邮箱入口，`social-login-client.ts` 发起本地 Supabase OAuth，`email-login.tsx` 处理邮箱验证码与 Turnstile，`enterprise-login.tsx` 保留真实密码认证。`app/studio-shell.tsx` 在登录状态确认前不挂载非首页业务内容，未登录时重定向；登录页不挂载应用壳或实时连接，回到业务页后按原有持久游标重连补齐。
 - `app/studio-shell.tsx` 组合导航、身份门禁、账户和生图事件；`use-window-scrolled.ts` 提供页面是否离开顶部，顶部栏据此切换透明与滚动磨砂。路由页面留在各 feature。首页、工作台和素材页继续由路由懒加载，`image-workspace/preview-workspace.tsx` 及 Konva 继续按预览需要加载。
-- 首页与灵感库在 `StudioShell` 中共用 `PublicSiteHeader`。`PublicSiteNavigation` 使用工作区目录生成桌面下拉与手机折叠菜单，`SiteHeaderControls` 也供工作区使用。共用顶栏根据宿主或隔离正文的滚动距离绘制 Rive 品牌时间轴。首页主题独立保持黑色。隔离首页使用共享的页脚样式与链接数据，在 iframe 内通过原生链接和消息桥保留导航；灵感库和协议页由 `SiteFooter` 渲染，使用本地化路由。`landing-footer-overlay.ts` 只测量 FAQ 高度并恢复键盘焦点，FAQ 停驻与 footer 整块覆盖由原生 CSS 完成。
+- 整站落地页由 `apps/site`（Astro 官网）提供；`apps/web` 不再保留旧 React 落地页，访问工作台根路径 `/:locale` 时直接重定向到最近使用的工具，登录取消、退出登录以及工作台/公开页的品牌 Logo、价格与 FAQ 链接统一返回 `apps/site`（本地开发 `localhost:8081`，生产 `lycobo.com`）。灵感库、创作指南与协议页在 `StudioShell` 中共用 `PublicSiteHeader` 和 `SiteFooter`。
 - `generation/generation-client.ts` 维护现有生图、历史和素材 API 查询与缓存，被历史、素材库和编辑工作区直接引用；目录维护不改变 query key 或增加请求层。
 - `assets/asset-library-client.ts` 负责素材库查询（来源含 AI 生成的功能、类型、时间与仅看收藏，素材库页面写入地址栏）和服务端收藏：一个有上限的收藏 ID 查询供所有星标共用，切换乐观更新、失败回滚；`asset-browser.tsx` 组合 `asset-filters.tsx`、`asset-selection.tsx`（多选与批量下载，打包在 `asset-archive.ts`）、`asset-tile.tsx` 与现有图片预览，`asset-masonry.tsx` 订阅网格宽度并组合原比例瀑布流，`asset-layout.ts` 提供列数、按天分组与保持输入顺序的最短列定位纯函数。`asset-library-tabs.tsx` 是“我的素材 / 灵感库”标签行；`assets-page.tsx` 与 `library-dialog.tsx`（支持直接打开我的素材或灵感库，从工具内打开素材时默认筛选当前功能）只组合标签、浏览组件与灵感库的作品墙。生成记录整组下载与素材批量下载共用 `generation/original-download.ts` 读取原文件。
 - `generation/studio-state.ts` 保留原有客户端草稿、跨页面交互状态及样例定义，现有引用直接指向它；目录归类不把样例转换成持久服务，也不改变状态生命周期。
@@ -139,7 +139,7 @@ contracts 不得反向引用应用或 server-only 包；共享包不得依赖 ap
 
 ## 部署
 
-两个 Worker 分别通过受控 Wrangler 流程发布。先运行 CI、核对授权、目标与迁移，再按 [Cloudflare 部署](docs/releasing.md#cloudflare-运行与部署) 验证活动版本、绑定和域名。GitHub Release 与数据库迁移分别授权，不由普通推送自动执行。
+主站和图片 Worker 分别通过受控 Wrangler 流程发布。管理后台使用独立的手动发布工作流。先运行 CI、核对授权、目标与迁移，再按 [Cloudflare 部署](docs/releasing.md#cloudflare-运行与部署) 验证活动版本、绑定和域名。GitHub Release 与数据库迁移分别授权，不由普通推送自动执行。
 
 ## 生图服务端接入
 

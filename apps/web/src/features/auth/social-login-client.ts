@@ -59,6 +59,7 @@ export function useSocialLogin(returnTo: string) {
     return () => window.removeEventListener("pageshow", restore);
   }, [reset]);
   return {
+    availabilityPending: availability.isPending,
     providers: availability.data?.providers ?? [],
     emailSiteKey: availability.data?.emailTurnstileSiteKey,
     start,

@@ -1,0 +1,146 @@
+/* Shared timing for the shell and official HeroUI overlays, including portals. */
+:root {
+  --admin-motion-fast: 140ms;
+  --admin-motion-enter: 260ms;
+  --admin-motion-exit: 180ms;
+  --admin-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --admin-motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+.admin-shell .admin-sidebar {
+  overflow-x: clip;
+  transition: width var(--admin-motion-enter) var(--admin-motion-ease);
+}
+.admin-shell .admin-main {
+  transition: margin-left var(--admin-motion-enter) var(--admin-motion-ease);
+}
+.admin-shell .admin-brand {
+  overflow: hidden;
+  transition: padding var(--admin-motion-enter) var(--admin-motion-ease);
+}
+.admin-shell .brand-copy {
+  white-space: nowrap;
+}
+@keyframes admin-sidebar-label-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.admin-shell[data-collapsed="false"] .admin-sidebar :is(.nav-label, .brand-copy) {
+  animation: admin-sidebar-label-in 160ms var(--admin-motion-ease) both;
+}
+:root .drawer__dialog {
+  --drawer-enter-duration: var(--admin-motion-enter);
+  --drawer-exit-duration: var(--admin-motion-exit);
+  --drawer-enter-ease: var(--admin-motion-ease);
+  --drawer-exit-ease: var(--admin-motion-ease-exit);
+}
+:root .drawer__backdrop {
+  transition: opacity 180ms var(--admin-motion-ease);
+}
+:root .drawer__backdrop[data-exiting="true"] {
+  transition-duration: var(--admin-motion-fast);
+}
+@keyframes admin-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes admin-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes admin-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes admin-dialog-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+}
+:root .modal__backdrop[data-entering="true"] {
+  animation: admin-overlay-in 180ms var(--admin-motion-ease) both;
+}
+:root .modal__backdrop[data-exiting="true"] {
+  animation: admin-overlay-out var(--admin-motion-fast) ease-out both;
+}
+:root .modal__container[data-entering="true"] {
+  animation: admin-dialog-in 180ms var(--admin-motion-ease) both;
+}
+:root .modal__container[data-exiting="true"] {
+  animation: admin-dialog-out var(--admin-motion-fast) var(--admin-motion-ease-exit) both;
+}
+/* Higher specificity also covers portalled dialogs and the collapsed shell. */
+html[data-admin-motion="off"]
+  :is(.admin-sidebar, .admin-main, .admin-brand, .drawer__backdrop, .drawer__dialog) {
+  transition: none;
+}
+html[data-admin-motion="off"]
+  :is(.modal__backdrop, .modal__container, .admin-sidebar .nav-label, .admin-sidebar .brand-copy) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .admin-shell :is(.admin-sidebar, .admin-main, .admin-brand),
+  :root :is(.drawer__backdrop, .drawer__dialog) {
+    transition: none;
+  }
+  :root .admin-shell[data-collapsed] .admin-sidebar :is(.nav-label, .brand-copy),
+  :root :is(.modal__backdrop, .modal__container)[data-entering],
+  :root :is(.modal__backdrop, .modal__container)[data-exiting] {
+    animation: none;
+  }
+}
+/* React Aria may mount an inner Modal without data-entering. Starting styles
+ * give the panel the same entry transition in that case, without JS timers. */
+@starting-style {
+  :root .drawer__content--right .drawer__dialog {
+    translate: 100% 0;
+  }
+  :root .drawer__content--left .drawer__dialog {
+    translate: -100% 0;
+  }
+  :root .drawer__content--top .drawer__dialog {
+    translate: 0 -100%;
+  }
+  :root .drawer__content--bottom .drawer__dialog {
+    translate: 0 100%;
+  }
+}
+html[data-admin-motion="off"]
+  .admin-shell[data-collapsed]
+  .admin-sidebar
+  :is(.nav-label, .brand-copy) {
+  animation: none;
+}
+
+/* Motion owns these shared layout values; avoid a second CSS interpolation. */
+.admin-shell[data-motion-shell="true"] :is(.admin-sidebar, .admin-main) {
+  transition: none;
+}
+html[data-admin-animation] .admin-shell .page-enter[data-motion-page="true"] {
+  animation: none;
+  transform-origin: center top;
+}

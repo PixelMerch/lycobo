@@ -1,0 +1,45 @@
+---
+import { heroImages, homeCopy } from "../home-content";
+import { appLink, features, type SiteLocale } from "../site-pages";
+import HomePlatformLoop from "./home-platform-loop.astro";
+import "../styles/home-hero.css";
+
+/** 首屏以手提场景铺底，左侧展示同款商品的完整拍摄组图。 */
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const t = homeCopy[locale];
+const { campaign, previews } = heroImages;
+const commerceTool = appLink(locale, features["product-main-image"].tool);
+---
+<div class="home-hero-track" style={`--hero-preview-count: ${previews.length > 1 ? previews.length : 0}`}>
+  <div class="home-hero-scene">
+    <section class="home-hero" aria-labelledby="page-title" data-home-hero>
+      <div class="home-hero-stage">
+        <div class="home-hero-copy">
+          <h1 id="page-title" class="home-hero-heading">{t.hero.headline}{locale === "en" ? " " : ""}<br /><span class="home-hero-accent">{t.hero.headlineAccent}</span></h1>
+          <p class="home-hero-intro">{t.hero.intro}</p>
+          <a class="home-button-primary home-action home-hero-primary" href={commerceTool}>{t.actions[0]}</a>
+        </div>
+        <div class="home-hero-art">
+          <div class="home-hero-campaign">
+            <img src={campaign.src} alt={t.hero.imageAlts.campaign} width={campaign.width} height={campaign.height} fetchpriority="high" decoding="async" draggable="false" />
+          </div>
+          <div class="home-hero-previews">
+            {previews.map(({ shot, src, width, height }, index) => (
+              <img src={src} alt={t.hero.imageAlts[shot]} width={width} height={height} data-hero-preview={shot}
+                data-current={index === 0 ? "" : undefined} aria-hidden={index !== 0 ? "true" : undefined}
+                loading="lazy" decoding="async" draggable="false" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="tools">
+    <div class="home-platform-panel">
+      <HomePlatformLoop locale={locale} />
+    </div>
+  </div>
+</div>

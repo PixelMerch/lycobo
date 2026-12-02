@@ -3,9 +3,9 @@ import { IconAlertCircle, IconFileOff, IconHome, IconRefresh } from "@tabler/ico
 import { useEffect } from "react";
 import { isRouteErrorResponse, useRouteError } from "react-router";
 import { UiIcon } from "../components/ui-icon";
-import { localizedPath } from "../i18n/locale-path";
 import { useLocale } from "../i18n/locale-store";
 import { useMessages } from "../i18n/messages";
+import { publicSiteUrl } from "../lib/public-site-url";
 import { recoverUpdatedApp } from "./recover-updated-app";
 import { shellMessages } from "./shell-messages";
 import "./page-states.css";
@@ -28,7 +28,7 @@ function PageStatus({ canReload }: { canReload: boolean }) {
               {t.reloadPage}
             </Button>
           )}
-          <Link href={localizedPath("/", locale)}>
+          <Link href={publicSiteUrl(locale)}>
             <UiIcon icon={IconHome} />
             {t.backHome}
           </Link>

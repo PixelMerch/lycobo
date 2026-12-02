@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   bigint,
+  boolean,
   check,
   foreignKey,
   index,
@@ -1270,5 +1271,26 @@ export const billingCreditEntries = pgTable(
       or (${t.kind}='refund' and ${t.amount}>0 and num_nonnulls(${t.itemId}, ${t.promptChargeId})=1 and ${t.orderId} is null)
       or (${t.kind}='recharge' and ${t.amount}>0 and ${t.orderId} is not null and ${t.itemId} is null and ${t.promptChargeId} is null)`,
     ),
+  ],
+).enableRLS();
+
+/** 官网公开图片的对象清单；与按用户授权的私有素材分开登记。 */
+export const mediaSiteAssets = pgTable(
+  "media_site_assets",
+  {
+    bucket: text("bucket").notNull(),
+    objectKey: text("object_key").notNull(),
+    sha256: text("sha256").notNull(),
+    mimeType: text("mime_type").notNull(),
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    bytes: integer("bytes").notNull(),
+    inspiration: boolean("inspiration").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.bucket, t.objectKey] }),
+    check("media_site_assets_size", sql`${t.width} > 0 and ${t.height} > 0 and ${t.bytes} > 0`),
+    check("media_site_assets_digest", sql`${t.sha256} ~ '^[a-f0-9]{64}$'`),
   ],
 ).enableRLS();

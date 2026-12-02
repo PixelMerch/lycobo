@@ -1,3 +1,5 @@
+@import "@lycoboai/site-content/brand-accent.css";
+
 /* 隔离首页和应用共用的画布、主操作与顶栏尺寸。 */
 :root {
   --studio-header-height: 60px;

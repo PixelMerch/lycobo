@@ -1,0 +1,59 @@
+---
+import { sitePhotoUrl } from "@lycoboai/site-content";
+import { homeCopy } from "../home-content";
+import type { SiteLocale } from "../site-pages";
+import "../styles/home-photo-proof.css";
+import SplitWords from "./split-words.astro";
+
+interface Props {
+  locale: SiteLocale;
+}
+const { locale } = Astro.props;
+const home = homeCopy[locale];
+---
+<section class="home-photo-proof" aria-labelledby="home-photo-title">
+  <h2 id="home-photo-title" data-blur-words><SplitWords text={home.photoTitle} locale={locale} /></h2>
+  <div class="proof-window">
+    <div class="proof-window-bar" aria-hidden="true">
+      <span class="proof-window-dots"><i></i><i></i><i></i></span>
+      <span class="proof-window-address">app.lycobo.com</span>
+    </div>
+    <video
+      class="proof-film"
+      width="1408"
+      height="968"
+      controls
+      muted
+      playsinline
+      preload="none"
+      poster={sitePhotoUrl("/home/snapshot-to-main-image-poster.webp")}
+      src="/home/snapshot-to-main-image.mp4"
+      aria-label={home.photoVideoLabel}
+    ></video>
+  </div>
+</section>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>(".proof-film");
+  if (video && typeof IntersectionObserver === "function") {
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let shouldPlayOnEntry = true;
+    let wasVisible = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      const visible = Boolean(entry?.isIntersecting);
+      if (visible === wasVisible) return;
+      wasVisible = visible;
+      if (!visible) {
+        shouldPlayOnEntry = !video.paused;
+        video.pause();
+      } else if (shouldPlayOnEntry && !reducedMotion.matches) {
+        // 浏览器若限制自动播放，仍可使用原生播放键。
+        void video.play().catch(() => {});
+      }
+    }, { threshold: 0.25 });
+    observer.observe(video);
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) video.pause();
+    });
+  }
+</script>

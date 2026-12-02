@@ -1,0 +1,30 @@
+/* One radius contract for official HeroUI controls, including portalled content.
+ * The html qualifier wins over legacy page pill selectors without !important.
+ * Keep layout surfaces, avatars, status dots and switch thumbs independent. */
+html:root[data-admin-radius]
+  :is(
+    .button,
+    .input,
+    .textarea,
+    .text-area,
+    .select__trigger,
+    .select__popover,
+    .input-group,
+    .search-field__group,
+    .number-field__group,
+    .date-input-group,
+    .toggle-button-group,
+    .toggle-button,
+    .tabs__list-container,
+    .tabs__list,
+    .tabs__tab,
+    .tabs__indicator,
+    .nav-item,
+    .disabled-table-action,
+    .list-box-item,
+    .dropdown-menu-item
+  ):not(.header-account):not(.admin-tabs-action):not(.radius-choices):not(
+    .radius-choices .toggle-button
+  ) {
+  border-radius: var(--radius-control);
+}

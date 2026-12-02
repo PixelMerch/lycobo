@@ -13,7 +13,9 @@ export function safeLoginReturnTo(input: unknown): string {
     const path = withoutLocale(url.pathname);
     if (
       !isDashboardPath(path) &&
-      !/^\/(?:$|commerce(?:\/|$)|workspace$|assets$|video$|inspiration$|free-canvas$)/.test(path)
+      !/^\/(?:$|commerce(?:\/|$)|checkout\/buy$|workspace$|assets$|video$|inspiration$|free-canvas$)/.test(
+        path,
+      )
     )
       return "/";
     return `${url.pathname}${url.search}${url.hash}`;

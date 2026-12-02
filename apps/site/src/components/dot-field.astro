@@ -1,0 +1,230 @@
+<div class="dot-field" data-dot-field aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<style>
+  :where(.dot-field) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dot-field:not([data-ready]) {
+    background: radial-gradient(circle at center, #18241830 0.95px, transparent 1.45px) 0 0 / 16px 16px;
+  }
+
+  .dot-field:not([data-ready]) canvas {
+    visibility: hidden;
+  }
+</style>
+
+<script>
+  import fragmentSource from "./dot-field.frag.glsl?raw";
+  import vertexSource from "./dot-field.vert.glsl?raw";
+
+  interface Point {
+    x: number;
+    y: number;
+  }
+
+  interface Lens extends Point {
+    strength: number;
+  }
+
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const pixelBudget = 1_400_000;
+  const spacing = 16;
+  let pointer: Point | undefined;
+
+  function compile(gl: WebGL2RenderingContext, type: number, source: string) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+    gl.deleteShader(shader);
+    return null;
+  }
+
+  function createRenderer(gl: WebGL2RenderingContext) {
+    const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
+    const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+    const program = gl.createProgram();
+    if (program && vertex && fragment) {
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+    }
+    if (vertex) gl.deleteShader(vertex);
+    if (fragment) gl.deleteShader(fragment);
+    if (!program || !gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      if (program) gl.deleteProgram(program);
+      return null;
+    }
+
+    const bindProgram = gl.useProgram.bind(gl);
+    bindProgram(program);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    return {
+      size: gl.getUniformLocation(program, "uSize"),
+      columns: gl.getUniformLocation(program, "uColumns"),
+      spacing: gl.getUniformLocation(program, "uSpacing"),
+      lens: gl.getUniformLocation(program, "uLens"),
+    };
+  }
+
+  /** 从展板的实际可见边界换算到点阵坐标，收窄时右侧和左侧留白均不响应。 */
+  function targetFor(surface: HTMLElement, layer: HTMLElement) {
+    if (!pointer) return undefined;
+    const { x, y } = pointer;
+    const bounds = surface.getBoundingClientRect();
+    if (x < bounds.left || x >= bounds.right || y < bounds.top || y >= bounds.bottom) return undefined;
+    const field = layer.getBoundingClientRect();
+    return { x: x - field.left, y: y - field.top };
+  }
+
+  function moveLens(lens: Lens, target: Point | undefined, elapsed: number) {
+    if (target && lens.strength === 0) {
+      lens.x = target.x;
+      lens.y = target.y;
+    }
+    const strength = target ? 1 : 0;
+    const dx = target ? target.x - lens.x : 0;
+    const dy = target ? target.y - lens.y : 0;
+    const change = strength - lens.strength;
+    if (change === 0 && dx === 0 && dy === 0) return false;
+    const ease = 1 - Math.exp(-elapsed / (target ? 55 : 110));
+    lens.x += Math.abs(dx) < 0.4 ? dx : dx * ease;
+    lens.y += Math.abs(dy) < 0.4 ? dy : dy * ease;
+    lens.strength += Math.abs(change) < 0.008 ? change : change * ease;
+    return true;
+  }
+
+  /** 可见时渲染鼠标透镜，圆点复位后无需继续绘制。 */
+  function activateDotField(layer: HTMLElement) {
+    const element = layer.querySelector("canvas");
+    const parent = layer.parentElement;
+    if (!element || !parent) return undefined;
+    const context = element.getContext("webgl2", { antialias: false, depth: false });
+    if (!context) return undefined;
+    const canvas = element;
+    const surface = parent;
+    const gl = context;
+
+    const lens: Lens = { x: 0, y: 0, strength: 0 };
+    let renderer = createRenderer(gl);
+    let visible = false;
+    let dirty = true;
+    let dotCount = 0;
+    let lastFrame = 0;
+    let frame = 0;
+
+    function resize() {
+      if (!renderer) return;
+      const width = layer.clientWidth;
+      const height = layer.clientHeight;
+      dirty = false;
+      if (!width || !height) {
+        dotCount = 0;
+        return;
+      }
+      const ratio = Math.min(devicePixelRatio, Math.sqrt(pixelBudget / (width * height)));
+      canvas.width = Math.max(1, Math.round(width * ratio));
+      canvas.height = Math.max(1, Math.round(height * ratio));
+      const columns = Math.ceil(width / spacing);
+      dotCount = columns * Math.ceil(height / spacing);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(renderer.size, width, height);
+      gl.uniform1f(renderer.spacing, spacing);
+      gl.uniform1i(renderer.columns, columns);
+    }
+
+    function draw() {
+      if (!renderer || !dotCount) return;
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform3f(renderer.lens, lens.x, lens.y, lens.strength);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, dotCount);
+      if (!layer.hasAttribute("data-ready")) layer.setAttribute("data-ready", "");
+    }
+
+    function render(now: number) {
+      frame = 0;
+      const redraw = dirty || !layer.hasAttribute("data-ready");
+      if (dirty) resize();
+      const target = targetFor(surface, layer);
+      const elapsed = lastFrame ? Math.min(now - lastFrame, 50) : 16;
+      const moving = moveLens(lens, target, elapsed);
+      if (redraw || moving) draw();
+      lastFrame = moving ? now : 0;
+      if (moving) schedule();
+    }
+
+    function schedule() {
+      if (renderer && visible && !document.hidden && !motion.matches) {
+        if (!frame) frame = requestAnimationFrame(render);
+        return;
+      }
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastFrame = 0;
+      if (lens.strength) {
+        lens.strength = 0;
+        dirty = true;
+      }
+      if (motion.matches) layer.removeAttribute("data-ready");
+    }
+
+    new IntersectionObserver(([entry]) => {
+      visible = entry?.isIntersecting ?? false;
+      schedule();
+    }).observe(surface);
+    new ResizeObserver(() => {
+      dirty = true;
+      schedule();
+    }).observe(layer);
+
+    document.addEventListener("visibilitychange", schedule);
+    motion.addEventListener("change", schedule);
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();
+      renderer = null;
+      layer.removeAttribute("data-ready");
+      schedule();
+    });
+    canvas.addEventListener("webglcontextrestored", () => {
+      renderer = createRenderer(gl);
+      dirty = true;
+      schedule();
+    });
+    return schedule;
+  }
+
+  const fields = [...document.querySelectorAll<HTMLElement>("[data-dot-field]")].map(activateDotField);
+
+  function scheduleFields() {
+    for (const schedule of fields) schedule?.();
+  }
+
+  function clearPointer() {
+    pointer = undefined;
+    scheduleFields();
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    pointer = { x: event.clientX, y: event.clientY };
+    scheduleFields();
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", clearPointer);
+  window.addEventListener("blur", clearPointer);
+  window.addEventListener("scroll", () => {
+    if (pointer) scheduleFields();
+  }, { passive: true });
+</script>

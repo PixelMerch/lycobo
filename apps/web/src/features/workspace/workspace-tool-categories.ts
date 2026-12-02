@@ -1,9 +1,10 @@
+import { sitePhotoUrl } from "@lycoboai/site-content";
 import { publicImageUrl } from "../../lib/public-image-url";
 import type { CommerceToolId } from "../commerce/commerce-tools";
 
-/** 创作表单和工具菜单使用同一份示例图地址。 */
+/** 创作表单使用的功能封面，菜单可选用同张照片的紧凑裁切。 */
 export const workspaceToolHeroImages = {
-  create: publicImageUrl("/studio/tool-heroes/running-shoe-studio.webp"),
+  create: sitePhotoUrl("/workspace-covers/main-image-citron.webp"),
   variation: publicImageUrl("/studio/tool-heroes/image-set-backpack.webp"),
   replica: publicImageUrl("/studio/tool-heroes/style-match-headphones.webp"),
   textile: publicImageUrl("/landing/comforter-studio.webp"),
@@ -25,7 +26,10 @@ export const workspaceToolCategories = [
       {
         heading: "listingImages",
         entries: [
-          { tool: "create", preview: workspaceToolHeroImages.create },
+          {
+            tool: "create",
+            preview: sitePhotoUrl("/workspace-covers/main-image-citron-thumb.webp"),
+          },
           { tool: "variation", preview: workspaceToolHeroImages.variation },
         ],
       },

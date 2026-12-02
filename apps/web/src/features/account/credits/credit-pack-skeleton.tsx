@@ -10,7 +10,7 @@ export function CreditPackSkeleton() {
     <div role="status" aria-label={t.loadingPacks}>
       <ul className="credit-pack-grid" aria-hidden="true">
         {creditPacks.map(({ id }) => (
-          <li key={id} className="credit-pack">
+          <li key={id} data-pack={id} className="credit-pack">
             <div className="credit-pack-surface credit-pack-skeleton">
               <Skeleton className="h-8 w-2/3" />
               <Skeleton className="h-4 w-5/6" />

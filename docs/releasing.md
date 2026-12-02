@@ -30,6 +30,8 @@ Dependabot 从默认分支读取 `.github/dependabot.yml`，因此该配置推�
 3. 验证健康、真实读写和错误率。
 4. 稳定后才清理旧字段/契约。
 
+Astro 官网可以单独发布，首次域名切换按[官网与工作台上线顺序](public-site.md#上线顺序)执行。
+
 ## 回滚
 
 代码回滚使用已验证产物；数据库迁移不能默认反向执行。
@@ -109,6 +111,8 @@ Node API、Sharp、S3 与 LISTEN/SSE 仅用于隔离本地开发及测试。生�
 ### API 限流
 
 Cloudflare Security rules 的站点级规则 `Lycobo API rate limit` 按来源 IP 限制 `/api/v1/` 每 10 秒 120 次，超出暂停 10 秒。`/api/v1/webhooks/` 继续使用各自的验签。边缘规则由 Cloudflare 管理，独立于 Worker 版本。部署前后从控制台核对规则已启用。 [WAF 限流规则](https://developers.cloudflare.com/waf/rate-limiting-rules/)
+
+Cloudflare Configuration Rules 的 `lycobo_mcp_browser_integrity` 仅对 `lycobo.com/api/v1/enterprise/image-api/mcp` 关闭 Browser Integrity Check，让豆包等 MCP 客户端可直接使用生图 Key 鉴权。该入口仍受边缘 IP 限流和 Worker 账号限流约束。可用无凭据的 `initialize` 请求确认返回 JSON `401`，响应没有 `cf-mitigated: challenge`。 [浏览器完整性检查](https://developers.cloudflare.com/waf/tools/browser-integrity-check/)
 
 主站 Worker 使用 Wrangler 的三组 `ratelimits` 绑定，在鉴权后、模型审核和文件处理前按账号限制。绑定计数按 Cloudflare 节点近似执行。使用 `429` 与 `Retry-After` 观察触发情况，发布后仅做正常调用冒烟，限流验证使用测试环境。 [Worker 限流绑定](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
 

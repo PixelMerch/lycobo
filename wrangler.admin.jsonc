@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lycobo-admin",
+  "main": "apps/admin/src/server/cloudflare.ts",
+  "compatibility_date": "2026-11-06",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./apps/admin/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api", "/api/*", "/model-logos/*"]
+  },
+  "placement": { "region": "aws:ap-southeast-1" },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true },
+    "redact_query_string": true
+  },
+  "vars": { "ADMIN_PUBLIC_WEB_URL": "https://admin.lycobo.com" },
+  "secrets": { "required": ["MODEL_CREDENTIAL_SECRET"] },
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "7ce66ede4e634fab8dc16240a6cedb6c" }],
+  "images": { "binding": "IMAGES" },
+  "r2_buckets": [{ "binding": "MODEL_LOGOS", "bucket_name": "lycobo-admin-model-logos" }],
+  "routes": [{ "pattern": "admin.lycobo.com", "custom_domain": true }]
+}

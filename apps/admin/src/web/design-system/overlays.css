@@ -1,0 +1,71 @@
+/* Shared compact surfaces; component-specific horizontal spacing stays intact. */
+:root {
+  --admin-card-padding-block: 12px;
+  --admin-panel-padding-block: 16px;
+  --admin-heading-content-gap: 16px;
+}
+:root .card,
+:root .admin-shell .card {
+  padding-block: var(--admin-card-padding-block);
+}
+:root .card:has(> .card__header) {
+  row-gap: var(--admin-heading-content-gap);
+}
+:root .modal__dialog {
+  padding-block: var(--admin-panel-padding-block);
+}
+:root .modal__header + :is(.modal__body, .form),
+:root .modal__dialog > .form > .modal__header + .modal__body {
+  margin-top: var(--admin-heading-content-gap);
+}
+
+/* One visual contract for all official right-side HeroUI drawers. */
+:root .drawer__dialog[data-placement="right"] {
+  border-radius: var(--radius-drawer) 0 0 var(--radius-drawer);
+  overflow: hidden;
+}
+:root .drawer__dialog[data-placement="right"] .drawer__header {
+  padding-block: var(--admin-panel-padding-block);
+  flex-shrink: 0;
+}
+:root .drawer__dialog[data-placement="right"] .drawer__body {
+  min-height: 0;
+  overflow-y: auto;
+  padding-block: var(--admin-panel-padding-block);
+}
+:root .drawer__dialog[data-placement="right"] .drawer__heading {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+:root .drawer__dialog[data-placement="right"] .drawer__footer {
+  padding: 12px 24px;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--overlay);
+}
+:root .drawer__dialog[data-placement="right"] .drawer__header .button[slot="close"] {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+@media (max-width: 767px) {
+  :root
+    .drawer__dialog[data-placement="right"]
+    :is(.drawer__header, .drawer__body, .drawer__footer) {
+    padding-inline: 20px;
+  }
+}
+@media (pointer: coarse) {
+  :root
+    .drawer__dialog[data-placement="right"]
+    .drawer__header
+    :is(.button[slot="close"], .access-drawer-close) {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+}
