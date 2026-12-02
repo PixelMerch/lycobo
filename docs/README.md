@@ -6,5 +6,5 @@
 - **查实现约定** — [服务端与 API 响应](node-ts-best-practices.md) · [Web 组件与字体](heroui-components.md) · [实时推送](realtime.md)
 - **处理账号与生成** — [鉴权](enterprise-auth.md) · [钱包与计费](enterprise-wallet.md) · [生成任务与回调](image-generation-api.md) · [模型配置](model-services.md)
 - **发布或排查生产问题** — [Cloudflare 部署与回滚](releasing.md) · [管理后台开发与独立部署](admin.md)
-- **官网与工作台** — [中英文 SEO、域名切换及旧链接兼容](public-site.md)
+- **官网与工作台** — [中英文 SEO、域名切换及旧链接兼容](public-site.md) · [本次官网、域名与支付发布交接](site-rollout.md)
 - **查素材和依赖来源** — [第三方声明与许可](third-party.md)

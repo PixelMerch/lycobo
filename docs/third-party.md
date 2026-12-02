@@ -15,6 +15,8 @@
 来源和准确 SHA 见 .agents/skills-lock.json，未经审查不变更原始材料。
 公开素材 R2 中的工作台样例图由内置 image_gen 生成，不代表真实客户商品或生成结果。参考站研究不构成品牌素材授权。
 
+官网工具菜单沿用工作台所用的 Tabler Icons 3.52.0 线形图标，MIT 许可随[菜单图标文件](../apps/site/public/home/navigation-icons.svg)保留。
+
 页脚的社媒图标取自项目已安装的 Tabler Icons 3.51.0。MIT 许可原文随 [SVG](../apps/web/public/brand/lycobo-footer-socials.svg) 保留。
 
 全局加载动画使用 [react-spinners](https://github.com/davidhu2000/react-spinners) 0.17.1 的 `HashLoader`，依赖遵循 MIT 许可。
@@ -25,7 +27,13 @@
 
 ## 首页展示素材与历史参考
 
-Astro 首页的视频广告概念图由同级 `gen-image` CLI 生成并转换为 WebP，存放于 `apps/site/public/home/video-ad-concept.webp`，用于预告即将推出的带货视频广告。
+2026-12-02，松绿冲锋衣、香柠黄手提包两组商品图由同级 `gen-image` CLI 生成。先以项目原有示例图生成冲锋衣平铺照与手袋棚拍照，再分别以新图为参考生成上身照和包扣特写。白底主图和深孔雀绿手提广告照以手袋棚拍与搭扣特写为参考生成。首屏左侧的正面与侧面图分别取自白底照和侧光棚拍照，均以透明底 WebP 展示。手握提手特写裁自深孔雀绿广告照，连接环和包侧走线取自棚拍原片。这组图片用于演示同款商品的上架素材。
+
+首页收尾区的深绿空棚光影横幅（`closing-studio-light.webp`）使用同级 `gen-image` CLI 通过文生图生成，作为装饰背景随页面提供。
+
+工作台「主图制作」封面由同级 `gen-image` CLI 以项目香柠黄手提包为参考生成。表单横幅和工具菜单缩略图取自同一张钴蓝棚拍图。
+
+商品与家纺工作流的七张 WebP 由同级 `gen-image` CLI 以项目运动鞋宣传图和鼠尾草绿床品场景图为参考生成。鞋履组包含灰底参考图、棚拍侧面、鞋面细节和以新主图为参考单独生成的上脚照。床品组包含卧室、包边和套件叠放三张画面。图片用于官网功能演示。
 
 2026-11-29 新分支 `feat/claid-landing-redesign` 参考 `claid.ai` 视觉结构重构首页，全部 16 张展示图（原图白底小卡、自然光棚拍、街拍穿搭、家纺铺床、微距材质与运动鞋广告）均由同级 `gen-image` CLI 生成并转为 WebP，存放于 `apps/web/public/landing/claid/`。同款商品的原图与场景图使用参考图模式生成以保持形态一致，图片仅用于功能示例。
 
@@ -43,7 +51,7 @@ Lycobo 使用由 C 形与圆点组成的图形标志和独立绘制的几何字�
 
 ## React Bits 许可原文
 
-Astro 首页首屏与商品／家纺展板的鼠标透镜改编自 [React Bits Dot Field](https://www.reactbits.dev/backgrounds/dot-field)。官网构建产物随附 [许可声明](../apps/site/public/home/dot-field-notice.txt)。
+Astro 首页商品／家纺展板的鼠标透镜改编自 [React Bits Dot Field](https://www.reactbits.dev/backgrounds/dot-field)。官网构建产物随附 [许可声明](../apps/site/public/home/dot-field-notice.txt)。
 
 Astro 首屏的素材滑轨参考 [React Bits Flex Carousel](https://reactbits.dev/components/flex-carousel) 的横向过渡与边缘收拢效果，使用 Astro、CSS 和浏览器原生事件实现。
 

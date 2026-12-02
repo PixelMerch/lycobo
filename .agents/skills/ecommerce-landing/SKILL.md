@@ -19,7 +19,7 @@ The user's current request defines the scope. A section the user asks to preserv
 
 ## Project integration
 
-1. Read [root rules](../../../AGENTS.md), [Web rules](../../../apps/web/AGENTS.md), [DESIGN.md](../../../DESIGN.md) and the relevant implementation first. Follow their Git, localization, accessibility and verification rules.
+1. Read [root rules](../../../AGENTS.md), [Web rules](../../../apps/web/AGENTS.md), [DESIGN.md](../../../DESIGN.md) and the relevant implementation first. Follow their Git, localization, accessibility and verification rules. The DESIGN.md section「官网落地页（apps/site）」is the approved spec for section order, backgrounds, cards and product scope; it overrides this skill. Do not add sections, tabs, coming-soon features or new background colors without explicit user approval.
 2. Stack: `apps/site` is Astro with no React; use the framework-agnostic `motion` package (`animate`, `inView`, `scroll`, `stagger`) in `<script>` modules. `apps/web` is React/Vite with HeroUI; use `motion/react`. React Bits components are design references — port their effect into the local stack instead of adding a second UI system. Pin any new dependency to the version already in the lockfile when possible.
 3. Keep one component per section and section styles in their own stylesheet. Respect the code-quality limits (CSS ≤ 500 lines, code ≤ 400 lines per file, no descending-specificity selectors).
 4. Copy lives in the locale catalogs (`apps/site/src/home-content.ts`, `site-pages.ts`, or Web message catalogs) in both English and Simplified Chinese. Split headings into words with the shared `split-words.astro` (Intl.Segmenter) so Chinese and English animate correctly.
@@ -28,7 +28,7 @@ The user's current request defines the scope. A section the user asks to preserv
 
 ## Visual language
 
-- Base: dark page `#121212`, lime `#cbfd6f` primary, mint `#9aefd7` accent, ink `#141812` on light surfaces. Lime/mint gradients and soft lime glows are on-brand; avoid off-palette hues (blue-purple, magenta) except the existing textile workflow accent.
+- Base: dark page `#121212`, lime `#cbfd6f` primary, mint `#9aefd7` accent, ink `#141812` on light surfaces. Only the hero and the scroll-expanding workflow panel (lime → mint-ice) use full color surfaces; every other section sits on the dark page. Soft lime glows are on-brand; avoid off-palette hues (blue-purple, magenta).
 - Hierarchy: large tight headings (weight ~620, letter-spacing about −0.035em in English, −0.02em in Chinese), muted 15–18px supporting text, one primary action per block plus at most one secondary.
 - Surfaces: rounded panels (20–32px), 1px translucent borders, subtle grid or dot textures masked toward the edges, layered card shadows for floating imagery. Glass pills for captions and labels over photos.
 - Imagery is the hero. Prefer overlapping, slightly rotated product cards over uniform card grids. Feature cards are fine when each carries real content (a number, an image, an action).
