@@ -1,4 +1,5 @@
 export { creemBillingProvider } from "./creem";
+export { recoverPromptCredits, settlePromptCredit } from "./prompt-settlement";
 export {
   BillingError,
   type BillingProvider,

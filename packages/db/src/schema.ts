@@ -1125,10 +1125,20 @@ export const promptOptimizations = pgTable(
     inputHash: text("input_hash").notNull(),
     status: text("status").notNull().default("running"),
     result: text("result"),
+    chargeId: uuid("charge_id").unique(),
+    chargeProvider: text("charge_provider"),
+    chargeAccount: text("charge_account"),
+    chargeApproval: text("charge_approval"),
+    chargeTransaction: text("charge_transaction"),
+    chargeClosedAt: timestamp("charge_closed_at", { withTimezone: true }),
+    recoverAt: timestamp("recover_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [
     primaryKey({ columns: [t.organizationId, t.userId, t.key] }),
+    index("prompt_optimizations_recovery_idx")
+      .on(t.chargeProvider, t.recoverAt)
+      .where(sql`${t.recoverAt} is not null`),
     index("prompt_optimizations_scope_created_idx").on(t.organizationId, t.userId, t.createdAt),
     check(
       "prompt_optimizations_result_check",
@@ -1243,10 +1253,12 @@ export const billingCreditEntries = pgTable(
     kind: text("kind").notNull(),
     amount: integer("amount").notNull(),
     itemId: uuid("item_id").references(() => generationJobItems.id),
+    promptChargeId: uuid("prompt_charge_id").references(() => promptOptimizations.chargeId),
     orderId: uuid("order_id").references(() => billingOrders.id),
     createdAt: createdAt(),
   },
   (t) => [
+    unique("billing_entries_prompt_kind").on(t.promptChargeId, t.kind),
     unique("billing_entries_order").on(t.orderId),
     unique("billing_entries_item_kind").on(t.itemId, t.kind),
     index("billing_entries_owner_cursor").on(t.provider, t.organizationId, t.userId, t.id),
@@ -1254,9 +1266,9 @@ export const billingCreditEntries = pgTable(
     index("billing_entries_org").on(t.organizationId),
     check(
       "billing_entries_kind_amount",
-      sql`(${t.kind}='consume' and ${t.amount}<0 and ${t.itemId} is not null and ${t.orderId} is null)
-      or (${t.kind}='refund' and ${t.amount}>0 and ${t.itemId} is not null and ${t.orderId} is null)
-      or (${t.kind}='recharge' and ${t.amount}>0 and ${t.orderId} is not null and ${t.itemId} is null)`,
+      sql`(${t.kind}='consume' and ${t.amount}<0 and num_nonnulls(${t.itemId}, ${t.promptChargeId})=1 and ${t.orderId} is null)
+      or (${t.kind}='refund' and ${t.amount}>0 and num_nonnulls(${t.itemId}, ${t.promptChargeId})=1 and ${t.orderId} is null)
+      or (${t.kind}='recharge' and ${t.amount}>0 and ${t.orderId} is not null and ${t.itemId} is null and ${t.promptChargeId} is null)`,
     ),
   ],
 ).enableRLS();
