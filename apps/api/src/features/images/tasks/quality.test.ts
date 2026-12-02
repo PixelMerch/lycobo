@@ -853,6 +853,7 @@ it("exposes only the offer schedule to visitors and keeps checkout authenticated
 
 it("permits only product page paths as checkout return targets", async () => {
   const offerEnd = "2026-12-01T12:00:00Z";
+  const origin = "https://app.lycobo.com";
   const checkout = vi.fn(async () => ({ url: "https://checkout.creem.io/fixture" }));
   const authenticate = vi.fn(async () => ({
     user: {
@@ -874,7 +875,11 @@ it("permits only product page paths as checkout return targets", async () => {
   const submitCheckout = (returnTo: string, token = "fixture") =>
     app.request("/api/v1/wallet/checkout", {
       method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Origin: origin,
+      },
       body: JSON.stringify({ pack: "offer:trial", key: crypto.randomUUID(), returnTo }),
     });
 
@@ -891,6 +896,7 @@ it("permits only product page paths as checkout return targets", async () => {
     expect.any(String),
     "offer:trial",
     "/en/dashboard/video",
+    origin,
   );
 });
 

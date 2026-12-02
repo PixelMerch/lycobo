@@ -48,7 +48,9 @@ export function registerImageWallet(app: Hono<Env>, deps: ImageApiDependencies) 
     if (!input.success) return fail(c, "VALIDATION_ERROR", "请选择有效的积分包", 400);
     if (!deps.checkout) return fail(c, "BILLING_UNAVAILABLE", "积分购买暂不可用", 503);
     const { key, pack, returnTo } = input.data;
-    return c.json(await deps.checkout.checkout(c.get("principal"), key, pack, returnTo));
+    return c.json(
+      await deps.checkout.checkout(c.get("principal"), key, pack, returnTo, c.req.header("Origin")),
+    );
   });
   app.get("/wallet/entries", async (c) => {
     const parsed = z

@@ -1,9 +1,19 @@
 import { expect, it, vi } from "vitest";
 import { checkoutService } from "./service";
 
+const workspace = "https://app.lycobo.com";
+const website = "https://lycobo.com";
+const trustedOrigins = [workspace, website];
+
 it.each([
   { key: "offer:trial", offset: 60_000, amount: 299, credits: 102, bonusCredits: 2 },
   { key: "regular:trial", offset: -60_000, amount: 449, credits: 102, bonusCredits: 0 },
+  { key: "offer:starter", offset: 60_000, amount: 1999, credits: 700, bonusCredits: 40 },
+  { key: "regular:starter", offset: -60_000, amount: 2999, credits: 700, bonusCredits: 0 },
+  { key: "offer:catalog", offset: 60_000, amount: 3999, credits: 1480, bonusCredits: 120 },
+  { key: "regular:catalog", offset: -60_000, amount: 5999, credits: 1480, bonusCredits: 0 },
+  { key: "offer:production", offset: 60_000, amount: 5999, credits: 2540, bonusCredits: 280 },
+  { key: "regular:production", offset: -60_000, amount: 8999, credits: 2540, bonusCredits: 0 },
   { key: "offer:bulk", offset: 60_000, amount: 9999, credits: 4800, bonusCredits: 680 },
   { key: "regular:bulk", offset: -60_000, amount: 14999, credits: 4800, bonusCredits: 0 },
 ])("pins the actual delivery and local bonus for $key", async (pack) => {
@@ -25,13 +35,31 @@ it.each([
   const checkout = checkoutService(repository, provider, {
     products: JSON.stringify({ [pack.key]: "prod_fixture" }),
     offerEnd: new Date(Date.now() + pack.offset).toISOString(),
-    successUrl: "https://example.com/",
+    successUrl: `${workspace}/`,
+    trustedOrigins,
   });
   const scope = { userId: crypto.randomUUID(), organizationId: crypto.randomUUID() };
   const key = crypto.randomUUID();
 
-  const returnTo = pack.key === "offer:trial" ? "/zh-CN/dashboard/commerce/create" : undefined;
-  expect(await checkout.checkout(scope, key, pack.key, returnTo)).toEqual({ url: reference.url });
+  expect((await checkout.options(scope)).packs).toEqual([pack.key]);
+  const returns = [
+    { path: "/zh-CN/dashboard/commerce/create", origin: workspace, expected: workspace },
+    { path: "/en#pricing", origin: website, expected: website },
+    { path: "/en#pricing", origin: workspace, expected: workspace },
+    { path: "/zh-CN#pricing", origin: "https://checkout.example", expected: workspace },
+    { path: undefined, origin: undefined, expected: workspace },
+  ];
+  for (const { path, origin, expected } of returns) {
+    expect(await checkout.checkout(scope, key, pack.key, path, origin)).toEqual({
+      url: reference.url,
+    });
+    const target = path
+      ? `${expected}/${path.startsWith("/zh-CN") ? "zh-CN" : "en"}/checkout/return?${new URLSearchParams({ flow: key, from: path })}`
+      : `${expected}/`;
+    expect(provider.checkout).toHaveBeenLastCalledWith(
+      expect.objectContaining({ successUrl: target }),
+    );
+  }
   expect(repository.createBillingOrder).toHaveBeenCalledWith(
     scope,
     key,
@@ -46,9 +74,6 @@ it.each([
       orderId,
       amount: pack.amount,
       credits: pack.credits,
-      successUrl: returnTo
-        ? `https://example.com/zh-CN/checkout/return?${new URLSearchParams({ flow: key, from: returnTo })}`
-        : "https://example.com/",
     }),
   );
 });
@@ -66,7 +91,8 @@ it("rejects checkout without current workspace eligibility even for an existing 
   const checkout = checkoutService(repository, provider, {
     products: JSON.stringify({ "offer:trial": "prod_fixture" }),
     offerEnd: new Date(Date.now() + 60_000).toISOString(),
-    successUrl: "https://example.com/",
+    successUrl: `${workspace}/`,
+    trustedOrigins,
   });
   const scope = { userId: crypto.randomUUID(), organizationId: crypto.randomUUID() };
 
