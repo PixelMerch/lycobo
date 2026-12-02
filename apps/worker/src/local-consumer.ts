@@ -1,5 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { creemBillingProvider, settleGenerationCredits } from "@lycoboai/billing";
+import {
+  creemBillingProvider,
+  recoverPromptCredits,
+  settleGenerationCredits,
+} from "@lycoboai/billing";
 import { openImageRepository } from "@lycoboai/db";
 import { readImagePolicy, standaloneModels } from "@lycoboai/generation";
 import { objectImageStore } from "@lycoboai/storage/object-images";
@@ -30,7 +34,10 @@ try {
     if (policy.enabled)
       try {
         await repository.expireClaims();
-        if (billingProvider) await settleGenerationCredits(billingProvider, repository);
+        if (billingProvider) {
+          await settleGenerationCredits(billingProvider, repository);
+          await recoverPromptCredits(billingProvider, repository.promptCharges);
+        }
         await drainImageOutbox({
           repository,
           stopStartingAt: Date.now() + 5000,

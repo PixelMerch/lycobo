@@ -7,6 +7,7 @@ import {
 } from "@lycoboai/contracts";
 import type { ImageRepository } from "@lycoboai/db";
 import type postgres from "postgres";
+import { verifyPromptCredits } from "./verify-prompt-credits";
 
 async function verifyBillingContact(
   repository: ImageRepository,
@@ -122,6 +123,7 @@ async function verifySplitOrder(
 /** 在隔离数据库验证结账权限、订单赠送分账、逐图消费、冲正和重放。 */
 export async function verifyBilling(repository: ImageRepository, sql: postgres.Sql) {
   const scope = await repository.provision(`billing-${crypto.randomUUID()}`, "billing-fixture", 10);
+  await verifyPromptCredits(repository, sql);
   const buyer = { customerId: "cust_fixture", accountId: "cca_fixture" };
   const providerId = "billing-fixture";
   await verifyBillingContact(repository, sql, scope);

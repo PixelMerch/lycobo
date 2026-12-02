@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { BillingError } from "@lycoboai/billing";
 import type { ImageScope } from "@lycoboai/contracts";
 import { openProviderKey, readPlannerStream } from "@lycoboai/generation";
 import { z } from "zod";
@@ -32,6 +33,14 @@ function isImprovedPrompt(prompt: string, result: string) {
 /** 优化提示词并按实际结果结算，失败保留幂等退款语义。 */
 export function promptOptimization(deps: ImageApiDependencies) {
   const repository = deps.repository.promptOptimization;
+  async function finish(scope: ImageScope, key: string, result: string | null) {
+    const settled = await repository.finish(scope, key, result);
+    if (settled.chargeId) {
+      if (!deps.billing) throw new BillingError("BILLING_UNAVAILABLE");
+      await deps.billing.settlePrompt(settled.chargeId);
+    }
+    return settled.status === "ready" ? (settled.result ?? null) : null;
+  }
   return {
     async prepare() {
       const config = await deps.repository.variation.config();
@@ -48,9 +57,21 @@ export function promptOptimization(deps: ImageApiDependencies) {
       if (!secret) return null;
 
       return {
-        begin(scope: ImageScope, key: string, input: Input) {
+        async begin(scope: ImageScope, key: string, input: Input, signal: AbortSignal) {
           const hash = createHash("sha256").update(JSON.stringify(input)).digest("hex");
-          return repository.begin(scope, key, hash);
+          const local = await repository.begin(scope, key, hash);
+          if (local.status !== "insufficient" || !deps.billing) return local;
+          const account = await deps.billing.generationAccount(scope, 1);
+          const approvals = await deps.moderate?.([input.prompt], key, signal, true);
+          if (!approvals?.[0]) throw new BillingError("CREDIT_APPROVAL_INVALID");
+          const reserved = await repository.begin(scope, key, hash, {
+            ...account,
+            approval: approvals[0],
+          });
+          // 再次领取时仍由数据库加锁选择钱包；并发重放不能重复调用模型。
+          if (reserved.chargeId && !(await deps.billing.settlePrompt(reserved.chargeId)))
+            throw new BillingError("BILLING_UNAVAILABLE");
+          return reserved;
         },
         async run(
           scope: ImageScope,
@@ -115,8 +136,7 @@ export function promptOptimization(deps: ImageApiDependencies) {
               aborted: signal.aborted,
             });
           }
-          const settled = await repository.finish(scope, key, result);
-          return settled.status === "ready" ? (settled.result ?? null) : null;
+          return finish(scope, key, result);
         },
       };
     },

@@ -185,8 +185,8 @@ export function creemBillingProvider(
       });
       return { id: result.id, url: result.checkout_url };
     },
-    async debit({ itemId, accountId, approval, amount }) {
-      const reference = `image:${itemId}`;
+    async debit({ itemId, accountId, approval, amount, purpose }) {
+      const reference = `${purpose ?? "image"}:${itemId}`;
       const idempotencyKey = `debit_${itemId}`;
       const matches = (value: z.infer<typeof transaction>) =>
         value.reversal_of === null &&

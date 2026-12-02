@@ -47,3 +47,47 @@ it.each([302, 403])(
     expect(JSON.stringify(log.mock.calls)).not.toMatch(/private-/);
   },
 );
+
+it("falls back to one purchased credit before running a variation rewrite", async () => {
+  const begin = vi
+    .fn()
+    .mockResolvedValueOnce({ status: "insufficient" })
+    .mockResolvedValueOnce({ status: "started", chargeId: "charge" });
+  const billing = {
+    generationAccount: vi.fn(async () => ({ provider: "fixture", accountId: "buyer" })),
+    settlePrompt: vi.fn(async () => true),
+  };
+  const moderate = vi.fn(async () => ["allowed"]);
+  const service = await promptOptimization({
+    repository: {
+      promptOptimization: { begin },
+      variation: {
+        config: async () => ({
+          origin: "https://api.deepseek.com",
+          protocol: "openai-chat",
+          model: "deepseek-flash",
+        }),
+      },
+    },
+    plannerKey: "fixture",
+    billing,
+    moderate,
+  }).prepare();
+  const input = { prompt: "fixture", tool: "variation" };
+  const scope = { userId: crypto.randomUUID(), organizationId: crypto.randomUUID() };
+  const signal = new AbortController().signal;
+  await service.begin(scope, "key", input, signal);
+  expect(billing.generationAccount).toHaveBeenCalledWith(scope, 1);
+  expect(moderate).toHaveBeenCalledWith(["fixture"], "key", signal, true);
+  expect(begin.mock.calls[1]).toEqual([
+    ...begin.mock.calls[0],
+    { provider: "fixture", accountId: "buyer", approval: "allowed" },
+  ]);
+  expect(billing.settlePrompt).toHaveBeenCalledExactlyOnceWith("charge");
+  begin.mockResolvedValue({ status: "insufficient" });
+  billing.generationAccount.mockRejectedValueOnce(new Error("INSUFFICIENT_CREDITS"));
+  await expect(service.begin(scope, "other", input, signal)).rejects.toThrow(
+    "INSUFFICIENT_CREDITS",
+  );
+  expect(billing.settlePrompt).toHaveBeenCalledTimes(1);
+});
