@@ -169,6 +169,8 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await expect(secondInput).toBeDisabled();
   const secondNote = viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true });
   await secondNote.fill("去掉脚袋，颜色参考 @图片2");
+  // 桌面端悬停缩略图后才显示角上的删除按钮。
+  await secondArea.locator(".reference-tile").first().hover();
   await secondArea
     .getByRole("button", { name: /^移除参考图/ })
     .first()
@@ -379,7 +381,7 @@ test("closing with unsubmitted regions asks first and then clears the draft", as
   // Escape asks before discarding the unsubmitted region.
   await page.keyboard.press("Escape");
   await expect(exit).toBeVisible();
-  await expect(exit).toContainText("不会保存");
+  await expect(exit).toContainText("参考图将清空");
   await expect(viewer).toBeVisible();
   await exit.getByRole("button", { name: "取消", exact: true }).click();
   await expect(exit).toHaveCount(0);
