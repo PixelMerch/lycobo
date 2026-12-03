@@ -79,7 +79,7 @@ test("the focused prompt loops the wand hint and canceling never requests optimi
     .toBeLessThanOrEqual(2);
   const confirm = dialog.getByRole("button", { name: "确认优化" });
   await expect(confirm).toHaveCSS("height", "24px");
-  await expect(dialog).toHaveCSS("background-color", "rgb(36, 36, 43)");
+  await expect(dialog).toHaveCSS("background-color", "rgb(37, 37, 37)");
   await expect(dialog).toHaveCSS("animation-name", "none");
   const [promptBounds, confirmationBounds] = await Promise.all([
     prompt.boundingBox(),

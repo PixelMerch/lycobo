@@ -340,6 +340,88 @@ test("repair regions remain usable on a narrow screen", async ({ page }) => {
   expect(await viewer.evaluate((element) => element.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
+test("local edit optimizes only the selected region and can restore its prompt", async ({
+  page,
+}) => {
+  await mockImageApi(page);
+  await page.route("**/api/v1/image-assets?*", (route) =>
+    route.fulfill({
+      json: apiFixture({
+        data: [
+          {
+            id: sourceId,
+            public_id: "P00000001",
+            kind: "output",
+            width: 1024,
+            height: 1024,
+            bytes: 1024,
+            created_at: "2026-10-21T01:00:00.000Z",
+            model: "gpt-image-2.6",
+            prompt: "原始商品图",
+          },
+        ],
+      }),
+    }),
+  );
+  await page.route("**/api/v1/image-assets/**/content*", (route) =>
+    route.fulfill({ contentType: "image/svg+xml", body: svg }),
+  );
+  const original = "给被子加上 @图片1 的圣诞图案";
+  const rewritten = "只在被面转印 @图片1 的圣诞图案，保留褶皱、纹理和光影。";
+  const requests: unknown[] = [];
+  let release = () => {};
+  const canRespond = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/prompt-optimizations", async (route) => {
+    requests.push(route.request().postDataJSON());
+    await canRespond;
+    await route.fulfill({
+      contentType: "text/event-stream",
+      body: `event: complete\ndata: ${JSON.stringify({ text: rewritten })}\n\n`,
+    });
+  });
+
+  await page.goto("/commerce/create");
+  await page.getByRole("button", { name: "打开素材库", exact: true }).click();
+  await page.getByRole("button", { name: "查看图片：原始商品图", exact: true }).click();
+  const viewer = page.getByRole("dialog", { name: "图片预览", exact: true });
+  await viewer.getByRole("button", { name: "局部编辑", exact: true }).click();
+  const add = viewer.getByRole("button", { name: "添加区域", exact: true });
+  await add.click();
+  await add.click();
+  const area = viewer.getByRole("region", { name: "区域 1", exact: true });
+  const first = area.getByRole("textbox", { name: "区域 1 修改说明", exact: true });
+  const second = viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true });
+  await first.fill(original);
+  await second.fill("保留盒子");
+  const generate = viewer.getByRole("button", { name: /立即生成/ });
+  await expect(generate).toBeEnabled();
+  const optimize = area.getByRole("button", { name: "AI 优化提示词" });
+  const confirm = area.getByRole("group", { name: "确认优化提示词" });
+  await optimize.click();
+  await expect(confirm.getByText(/消耗 1 积分/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(confirm).toBeHidden();
+  await expect(viewer).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "退出局部编辑？", exact: true })).toBeHidden();
+  expect(requests).toEqual([]);
+  await optimize.click();
+  await confirm.getByRole("button", { name: "确认优化" }).click();
+  try {
+    await expect.poll(() => requests).toEqual([{ tool: "local-edit", prompt: original }]);
+    await expect(generate).toBeDisabled();
+    await second.fill("保留礼盒的原有颜色");
+  } finally {
+    release();
+  }
+  await expect(first).toHaveValue(rewritten);
+  await expect(second).toHaveValue("保留礼盒的原有颜色");
+  await expect(generate).toBeEnabled();
+  await area.getByRole("button", { name: "恢复优化前的提示词" }).click();
+  await expect(first).toHaveValue(original);
+});
+
 test("closing with unsubmitted regions asks first and then clears the draft", async ({ page }) => {
   await mockImageApi(page);
   await page.route("**/api/v1/image-assets?*", (route) =>

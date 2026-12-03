@@ -80,12 +80,18 @@ export function repairOutput(
 /** 按发送顺序编排任务图片，使每个区域的编号只指向本区域的参考图。 */
 export function repairPrompt(regions: RepairRegion[], width: number, height: number) {
   const hasReferences = regions.some((region) => region.references?.length);
-  const source = hasReferences ? "第1张图片（原图）" : "唯一参考图";
   let position = 1;
   return [
-    `请基于${source}生成一张局部修改版。原图坐标尺寸为 ${width}×${height}，坐标原点为左上角，x 向右、y 向下，单位为原图像素。`,
-    ...(hasReferences ? ["其余图片只用于它们所属的区域。@图片编号在每个区域内独立计算。"] : []),
-    "按以下各区域说明修改，尽量保留区域外内容、人物身份、商品、构图和光线。不要绘制选框、编号或批注文字。",
+    "第1张图片（原图）是唯一编辑底图。输出一张保持原图画幅和构图的完整图片。",
+    "只修改框选范围内被明确指定的对象或表面。保持选区外全部内容和选区内其他对象原样。",
+    ...(hasReferences
+      ? [
+          "其余图片仅供各自区域参考。只提取该区域要求的图案、颜色、材质或元素，不要移入参考图的背景、构图或无关物品。",
+          "区域说明中的 @图片编号只按该区域的参考图映射解释。",
+        ]
+      : []),
+    "选区边缘与原图自然衔接。在物体表面添加图案时，让图案随原表面的透视、褶皱、纹理和光影贴合，保留物体的轮廓和位置。",
+    `原图尺寸为 ${width}×${height}，坐标原点在左上角，x 向右、y 向下，单位为原图像素。不要绘制选框、编号或批注文字。`,
     ...regions.flatMap((region, index) => [
       `区域 ${index + 1}：左上角 (${Math.round(region.x)}, ${Math.round(region.y)})，宽 ${Math.round(region.width)}，高 ${Math.round(region.height)}。修改要求：${region.prompt.trim()}`,
       ...(region.references ?? []).map(

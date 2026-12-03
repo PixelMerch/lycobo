@@ -680,14 +680,22 @@ it("expired original download fallback redirects to the original capability", as
   ).toBe(404);
 });
 
-it("streams DeepSeek text and only completes after the result is settled", async () => {
-  const rewritten = "晨光照亮浅色床品，使用侧光突出纹理，参考 @图片1。";
+it.each([
+  { tool: "create", rewritten: "晨光照亮浅色床品，参考 @图片1。", valid: true },
+  {
+    tool: "local-edit",
+    rewritten: "只在被面印上 @图片1 的雪花，保留原有褶皱。",
+    valid: true,
+  },
+  { tool: "local-edit", rewritten: "只在被面印上 @图片2 的雪花。", valid: false },
+  { tool: "local-edit", rewritten: `用 @图片1 替换${"花".repeat(900)}`, valid: false },
+])("settles $tool prompt optimization where valid=$valid", async ({ tool, rewritten, valid }) => {
   const begin = vi
     .fn<ImageRepository["promptOptimization"]["begin"]>()
     .mockResolvedValue({ status: "started" });
   const finish = vi
     .fn<ImageRepository["promptOptimization"]["finish"]>()
-    .mockResolvedValue({ status: "ready", result: rewritten });
+    .mockResolvedValue(valid ? { status: "ready", result: rewritten } : { status: "failed" });
   const request = vi
     .fn<typeof fetch>()
     .mockResolvedValue(
@@ -715,7 +723,7 @@ it("streams DeepSeek text and only completes after the result is settled", async
     },
   });
   const key = crypto.randomUUID();
-  const optimize = () =>
+  const optimize = (prompt = "床品 @图片1") =>
     app.request("/api/v1/prompt-optimizations", {
       method: "POST",
       headers: {
@@ -723,14 +731,28 @@ it("streams DeepSeek text and only completes after the result is settled", async
         "Content-Type": "application/json",
         "Idempotency-Key": key,
       },
-      body: JSON.stringify({ tool: "create", prompt: "床品 @图片1" }),
+      body: JSON.stringify({ tool, prompt }),
     });
+  if (tool === "local-edit" && valid) {
+    expect((await optimize("被".repeat(901))).status).toBe(400);
+    expect(begin).not.toHaveBeenCalled();
+  }
   const response = await optimize();
   const stream = await response.text();
   expect(response.headers.get("Content-Type")).toContain("text/event-stream");
+  expect(stream).not.toContain("private");
+  if (tool === "local-edit") {
+    expect(request.mock.calls[0]?.[1]?.body).toContain("只改写一处框选区域");
+    expect(request.mock.calls[0]?.[1]?.body).toContain("最多 900 字符");
+  }
+  if (!valid) {
+    expect(stream).toContain("event: failed");
+    expect(stream).not.toContain("event: complete");
+    expect(finish).toHaveBeenCalledExactlyOnceWith(expect.anything(), key, null);
+    return;
+  }
   expect(stream).toContain(`event: delta\ndata: ${JSON.stringify({ text: rewritten })}`);
   expect(stream).toContain(`event: complete\ndata: ${JSON.stringify({ text: rewritten })}`);
-  expect(stream).not.toContain("private");
   expect(finish).toHaveBeenCalledWith(expect.anything(), key, rewritten);
   begin.mockResolvedValue({ status: "ready", result: rewritten });
   expect(await (await optimize()).text()).toContain("event: complete");

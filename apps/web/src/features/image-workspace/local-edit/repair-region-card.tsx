@@ -1,13 +1,18 @@
 import { Button, TextArea, TextField } from "@heroui/react";
+import { localEditPromptLimit } from "@lycoboai/contracts";
 import { IconTrash } from "@tabler/icons-react";
+import { useLayoutEffect } from "react";
 import { UiIcon } from "../../../components/ui-icon";
 import { useMessages } from "../../../i18n/messages";
+import { PromptOptimizeActions } from "../../generation/references/prompt-optimize-actions";
 import { ReferencePicker } from "../../generation/references/reference-picker";
+import { usePromptOptimizer } from "../../generation/references/use-prompt-optimizer";
 import type { ReferenceImage } from "../../generation/studio-state";
 import { imageWorkspaceMessages } from "../image-workspace-messages";
 import type { RepairRegion } from "./local-repair-state";
+import "../../../components/reference-prompt/reference-prompt.css";
 
-/** 区域卡片在提示词下方显示该区域的上传入口、缩略图和预览。 */
+/** 编辑和优化单个区域的提示词，并管理该区域自己的参考图。 */
 export function RepairRegionCard({
   region,
   number,
@@ -16,6 +21,8 @@ export function RepairRegionCard({
   showReferences,
   referenceLimit,
   referencesDisabled,
+  optimizationDisabled,
+  onOptimizationChange,
   onSelect,
   onRemove,
   onPrompt,
@@ -29,6 +36,8 @@ export function RepairRegionCard({
   showReferences: boolean;
   referenceLimit: number;
   referencesDisabled: boolean;
+  optimizationDisabled: boolean;
+  onOptimizationChange: (id: string, running: boolean) => void;
   onSelect: () => void;
   onRemove: () => void;
   onPrompt: (prompt: string) => void;
@@ -36,6 +45,19 @@ export function RepairRegionCard({
   onReadingChange: (reading: boolean) => void;
 }) {
   const t = useMessages(imageWorkspaceMessages);
+  const optimizer = usePromptOptimizer({
+    value: region.prompt,
+    onChange: onPrompt,
+    maxLength: localEditPromptLimit,
+    tool: "local-edit",
+    disabled: locked || optimizationDisabled,
+  });
+  const { running } = optimizer;
+  useLayoutEffect(() => {
+    if (!running) return;
+    onOptimizationChange(region.id, true);
+    return () => onOptimizationChange(region.id, false);
+  }, [region.id, running, onOptimizationChange]);
   return (
     <section
       className="repair-region-card"
@@ -63,7 +85,7 @@ export function RepairRegionCard({
           isIconOnly
           className="repair-region-remove"
           aria-label={t.deleteRegion(number)}
-          isDisabled={locked}
+          isDisabled={locked || running}
           onPress={onRemove}
         >
           <UiIcon icon={IconTrash} />
@@ -72,13 +94,19 @@ export function RepairRegionCard({
       <TextField
         aria-label={t.regionNote(number)}
         isRequired
-        value={region.prompt}
+        value={optimizer.preview ?? region.prompt}
         isDisabled={locked}
+        isReadOnly={running}
         onFocus={onSelect}
         onChange={onPrompt}
       >
-        <TextArea rows={4} maxLength={900} placeholder={t.regionPlaceholder} />
+        <TextArea rows={4} maxLength={localEditPromptLimit} placeholder={t.regionPlaceholder} />
       </TextField>
+      {(optimizer.canStart || running || optimizer.canUndo) && (
+        <div className="repair-prompt-actions">
+          <PromptOptimizeActions optimizer={optimizer} prompt={region.prompt} />
+        </div>
+      )}
       {showReferences && (
         <div className="repair-references">
           <ReferencePicker

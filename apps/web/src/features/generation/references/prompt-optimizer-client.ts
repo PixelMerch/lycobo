@@ -4,7 +4,7 @@ import { ImageApiError, imageRequest } from "../generation-client";
 import { referencesMessages } from "./references-messages";
 
 export const promptOptimizeCredits = 1;
-export type PromptOptimizeTool = "create" | "variation" | "video";
+export type PromptOptimizeTool = "create" | "variation" | "video" | "local-edit";
 
 export class PromptOptimizeRejected extends Error {}
 class PromptOptimizeError extends Error {}
