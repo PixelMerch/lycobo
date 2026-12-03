@@ -242,8 +242,6 @@ interface PricingCopy {
   perImage: (price: string) => string;
   save: (rate: number) => string;
   buy: string;
-  unavailable: string;
-  checkoutError: string;
   baseline: string;
   bonus: (credits: string, rate: string) => string;
   estimate: (credits: number) => string;
@@ -276,8 +274,6 @@ export const pricingCopy: Record<"en" | "zh-CN", PricingCopy> = {
     perImage: (price) => `${price} / image`,
     save: (rate) => `${rate}% less per image`,
     buy: "Buy credits",
-    unavailable: "This pack is currently unavailable for this account.",
-    checkoutError: "Couldn’t open checkout. Please try again.",
     baseline: "Baseline cost per image",
     bonus: (credits, rate) => `${credits} bonus credits · +${rate}`,
     estimate: (credits) =>
@@ -308,8 +304,6 @@ export const pricingCopy: Record<"en" | "zh-CN", PricingCopy> = {
     perImage: (price) => `${price} / 张`,
     save: (rate) => `单张便宜 ${rate}%`,
     buy: "购买积分",
-    unavailable: "此账号暂时无法购买该积分包。",
-    checkoutError: "暂时无法打开收银台，请重试。",
     baseline: "单张成本比较基准",
     bonus: (credits, rate) => `赠 ${credits} 积分 · +${rate}`,
     estimate: (credits) =>
