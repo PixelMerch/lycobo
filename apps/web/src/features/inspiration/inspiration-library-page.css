@@ -7,17 +7,6 @@
     var(--space-3)
   );
 }
-.studio-app:has(.inspiration-library)
-  > .public-site-header
-  :is(.account-trigger .account-avatar, .account-avatar .avatar__fallback) {
-  border-radius: var(--control-radius);
-}
-.studio-app:has(.inspiration-library) > .topbar.public-site-header::before {
-  background: var(--studio-canvas);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
-}
 .main-content:has(> .inspiration-library) {
   padding: 0;
 }

@@ -1,6 +1,6 @@
 ---
+import { siteHeaderMessages } from "@lycoboai/site-content";
 import { creationGuideMessages } from "../creation-guide-content";
-import { homeCopy } from "../home-content";
 import { appLink, features, type SiteLocale } from "../site-pages";
 import ReadingLayout from "./reading-layout.astro";
 
@@ -25,7 +25,7 @@ const sections = [
   { id: "results", heading: guide.results, steps: guide.resultSteps, href: undefined },
 ];
 ---
-<ReadingLayout title={homeCopy[locale].header.guide} intro={guide.intro} contents={guide.contents} sections={sections}>
+<ReadingLayout title={siteHeaderMessages[locale].guide} intro={guide.intro} contents={guide.contents} sections={sections}>
   {sections.map(({ id, heading, steps, href }) => (
     <section aria-labelledby={id}>
       <h2 id={id} tabindex="-1">{heading}</h2>

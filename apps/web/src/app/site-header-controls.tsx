@@ -1,4 +1,5 @@
-import { Skeleton } from "@heroui/react";
+import { Link, Skeleton } from "@heroui/react";
+import { siteHeaderMessages } from "@lycoboai/site-content";
 import { IconBook, IconLayoutDashboard } from "@tabler/icons-react";
 import { useState } from "react";
 import { RouteLink } from "../components/router-link";
@@ -7,8 +8,10 @@ import { AccountMenu } from "../features/account/menu/account-menu";
 import { HeaderBenefits } from "../features/account/menu/header-benefits";
 import type { useEnterpriseSession } from "../features/auth/auth-client";
 import { creationGuidePath } from "../features/guide/creation-guide-path";
+import { useLocale } from "../i18n/locale-store";
 import { useMessages } from "../i18n/messages";
 import { dashboardPath } from "../lib/dashboard-paths";
+import { publicSiteUrl } from "../lib/public-site-url";
 import { LanguageMenu } from "./language-menu";
 import { shellMessages } from "./shell-messages";
 import "./site-header-controls.css";
@@ -28,24 +31,40 @@ export function SiteHeaderControls({
   publicMenus?: boolean;
 }) {
   const t = useMessages(shellMessages);
+  const locale = useLocale();
+  const guide = siteHeaderMessages[locale].guide;
   const [languageAnchor, setLanguageAnchor] = useState<HTMLDivElement | null>(null);
   return (
     <div className="landing-header-controls">
-      <RouteLink
-        to={creationGuidePath}
-        className="header-creation-guide"
-        aria-label={t.creationHelp}
-      >
-        <UiIcon icon={IconBook} size="navigation" />
-      </RouteLink>
+      {publicMenus ? (
+        <Link
+          href={publicSiteUrl(locale, "/creation-guide")}
+          className="header-creation-guide"
+          aria-label={guide}
+        >
+          <UiIcon icon={IconBook} size="navigation" />
+        </Link>
+      ) : (
+        <RouteLink
+          to={creationGuidePath}
+          className="header-creation-guide"
+          aria-label={t.creationHelp}
+        >
+          <UiIcon icon={IconBook} size="navigation" />
+        </RouteLink>
+      )}
       <div ref={setLanguageAnchor} className="landing-language-control">
         <LanguageMenu
           account={account}
           portalContainer={languageAnchor ?? undefined}
           homeGlass={!publicMenus}
-          popoverClassName="landing-control-popover landing-language-popover"
+          popoverClassName={
+            publicMenus
+              ? "home-header-panel public-site-language-popover"
+              : "landing-control-popover landing-language-popover"
+          }
           hoverCloseDelay={100}
-          popoverOffset={popoverOffset}
+          popoverOffset={publicMenus ? 4 : popoverOffset}
         />
       </div>
       {accountPending && <HeaderAccountSkeleton />}

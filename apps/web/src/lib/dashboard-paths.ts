@@ -1,10 +1,7 @@
 /** 工作区入口及登录后页面的标准路径。 */
 export const dashboardPath = "/dashboard";
 export const dashboardToolPaths = {
-  create: `${dashboardPath}/commerce/create`,
-  textile: `${dashboardPath}/commerce/textile-set`,
-  variation: `${dashboardPath}/commerce/smart-variation`,
-  replica: `${dashboardPath}/commerce/replica`,
+  ...siteToolPaths,
   video: `${dashboardPath}/video`,
 } as const;
 export const freeCanvasPath = `${dashboardPath}/free-canvas`;
@@ -21,3 +18,5 @@ export function isDashboardPath(pathname: string) {
   const path = pathname.replace(/\/+$/, "");
   return path === dashboardPath || dashboardPages.some((page) => page === path);
 }
+
+import { siteToolPaths } from "@lycoboai/site-content";

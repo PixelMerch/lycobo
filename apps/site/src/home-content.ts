@@ -65,15 +65,6 @@ export const homeCopy = {
   en: {
     platforms: "E-commerce platforms",
     platformsTitle: "For online sellers",
-    header: {
-      textile: "Textile Variations",
-      textileSet: "Home Textile Image Set",
-      styleMatch: "Style Match",
-      inspiration: "Inspiration",
-      guide: "Creation guide",
-      language: "Language",
-      shortLocale: "EN",
-    },
     seoDescription:
       "Create studio shots, lifestyle photos, and image sets for your online store with Lycobo.",
     hero: {
@@ -143,21 +134,10 @@ export const homeCopy = {
     ],
     closingTitle: "Start with one product photo",
     closingIntro: "Choose a shooting style and generate your first image.",
-    menu: "Menu",
-    skip: "Skip to content",
   },
   "zh-CN": {
     platforms: "电商平台",
     platformsTitle: "为电商卖家制作商品图",
-    header: {
-      textile: "家纺裂变",
-      textileSet: "家纺套图",
-      styleMatch: "复制爆款",
-      inspiration: "灵感库",
-      guide: "创作指南",
-      language: "语言",
-      shortLocale: "中文",
-    },
     seoDescription: "用 Lycobo 制作商品主图、场景图和风格一致的上架套图。",
     hero: {
       headline: "让商品图",
@@ -214,8 +194,6 @@ export const homeCopy = {
     ],
     closingTitle: "从一张商品原图开始",
     closingIntro: "选好拍摄风格，生成第一张商品图。",
-    menu: "菜单",
-    skip: "跳到正文",
   },
 } as const;
 

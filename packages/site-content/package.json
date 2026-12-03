@@ -7,6 +7,7 @@
     ".": "./src/index.ts",
     "./brand-accent.css": "./src/brand-accent.css",
     "./site-footer.css": "./src/site-footer.css",
+    "./site-header.css": "./src/site-header.css",
     "./page-scrollbar": "./src/page-scrollbar.ts",
     "./page-scrollbar.css": "./src/page-scrollbar.css"
   },
