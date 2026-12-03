@@ -5,6 +5,7 @@ import { DataSkeleton } from "../../../components/data-skeleton";
 import { InfiniteLoad } from "../../../components/infinite-load";
 import { MentionHighlight } from "../../../components/reference-prompt/mention-highlight";
 import { mentionSprings } from "../../../components/reference-prompt/mention-motion";
+import type { PromptReference } from "../../../components/reference-prompt/reference-prompt-dom";
 import { useMessages } from "../../../i18n/messages";
 import { assetContentUrl } from "../asset-delivery-client";
 import { useImageAssets } from "../generation-client";
@@ -30,20 +31,13 @@ export function ReferenceMentionOptions({
   allowHistory,
 }: {
   maxReferences?: number;
-  references: readonly {
-    id: string;
-    src: string;
-    name?: string;
-    assetId?: string;
-    sourceKind?: "reference" | "output";
-  }[];
+  references: readonly PromptReference[];
   usedIds: Set<string>;
   onSelect: (images: ReferenceImage[]) => void;
   allowHistory: boolean;
 }) {
   const [category, setCategory] = useState("images");
   const [search, setSearch] = useState("");
-  const reduceMotion = useReducedMotion();
   const t = useMessages(referencesMessages);
   const isCurrent = (image: ReferenceImage) =>
     references.some(
@@ -128,38 +122,12 @@ export function ReferenceMentionOptions({
       </TextField>
       <div className="reference-mention-scroll">
         {filtered.length ? (
-          <div className="reference-mention-list">
-            <MentionHighlight />
-            <ListBox
-              aria-label={t.selectable}
-              disabledKeys={disabled}
-              onAction={(key) => {
-                const image = filtered.find((item) => item.id === key);
-                if (image) onSelect([image]);
-              }}
-            >
-              {filtered.map((image) => (
-                <ListBox.Item key={image.id} id={image.id} textValue={image.name}>
-                  <motion.div
-                    className="reference-mention-row"
-                    layout={reduceMotion ? false : "position"}
-                    initial={reduceMotion ? false : { opacity: 0, scale: 0.92, y: -8 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{
-                      layout: mentionSprings.soft,
-                      y: mentionSprings.soft,
-                      opacity: mentionSprings.fade,
-                      scale: mentionSprings.fade,
-                    }}
-                  >
-                    <img src={image.src} alt="" loading="lazy" />
-                    <span>{image.name}</span>
-                    {alreadyUsed(image, usedIds) ? <small>{t.alreadyUsed}</small> : null}
-                  </motion.div>
-                </ListBox.Item>
-              ))}
-            </ListBox>
-          </div>
+          <ReferenceMentionList
+            options={filtered}
+            disabled={disabled}
+            usedIds={usedIds}
+            onSelect={onSelect}
+          />
         ) : (
           !loading && <p className="reference-mention-empty">{emptyLabel}</p>
         )}
@@ -178,6 +146,81 @@ export function ReferenceMentionOptions({
           />
         )}
       </div>
+    </div>
+  );
+}
+
+/** 局部编辑只列出当前区域已上传的参考图，按区域内的引用顺序显示。 */
+export function CurrentReferenceMentionOptions({
+  references,
+  usedIds,
+  onSelect,
+}: {
+  references: readonly PromptReference[];
+  usedIds: Set<string>;
+  onSelect: (images: ReferenceImage[]) => void;
+}) {
+  const t = useMessages(referencesMessages);
+  if (!references.length) return <p className="reference-mention-empty">{t.uploadBeforeMention}</p>;
+  const options = references.map((image, index) => ({ ...image, name: t.imageName(index + 1) }));
+  const disabled = options.filter((image) => alreadyUsed(image, usedIds)).map(({ id }) => id);
+  return (
+    <div className="reference-mention-scroll">
+      <ReferenceMentionList
+        options={options}
+        disabled={disabled}
+        usedIds={usedIds}
+        onSelect={onSelect}
+      />
+    </div>
+  );
+}
+
+function ReferenceMentionList({
+  options,
+  disabled,
+  usedIds,
+  onSelect,
+}: {
+  options: ReferenceImage[];
+  disabled: string[];
+  usedIds: Set<string>;
+  onSelect: (images: ReferenceImage[]) => void;
+}) {
+  const reduceMotion = useReducedMotion();
+  const t = useMessages(referencesMessages);
+  return (
+    <div className="reference-mention-list">
+      <MentionHighlight />
+      <ListBox
+        aria-label={t.selectable}
+        disabledKeys={disabled}
+        onAction={(key) => {
+          const image = options.find((item) => item.id === key);
+          if (image) onSelect([image]);
+        }}
+      >
+        {options.map((image) => (
+          <ListBox.Item key={image.id} id={image.id} textValue={image.name}>
+            <motion.div
+              className="reference-mention-row"
+              layout={reduceMotion ? false : "position"}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.92, y: -8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{
+                layout: mentionSprings.soft,
+                y: mentionSprings.soft,
+                opacity: mentionSprings.fade,
+                scale: mentionSprings.fade,
+              }}
+            >
+              <img src={image.src} alt="" loading="lazy" />
+              <span>{image.name}</span>
+              {alreadyUsed(image, usedIds) ? <small>{t.alreadyUsed}</small> : null}
+            </motion.div>
+          </ListBox.Item>
+        ))}
+      </ListBox>
     </div>
   );
 }

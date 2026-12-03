@@ -11,11 +11,13 @@ export function RichReferencePrompt({
   countId,
   autoGrow,
   busy,
+  readOnly,
   maxLength,
   value,
   composing,
   handleRichInput,
   noteTextPaste,
+  onFocus,
 }: {
   editorRef: RefObject<HTMLDivElement | null>;
   label: string | undefined;
@@ -23,18 +25,20 @@ export function RichReferencePrompt({
   countId: string | undefined;
   autoGrow: boolean;
   busy: boolean;
+  readOnly: boolean;
   maxLength: number;
   value: string;
   composing: RefObject<boolean>;
   handleRichInput: () => void;
-  noteTextPaste: (text: string) => void;
+  noteTextPaste: ((text: string) => void) | undefined;
+  onFocus: (() => void) | undefined;
 }) {
   const t = useMessages(componentsMessages);
   function pasteText(event: ClipboardEvent<HTMLDivElement>) {
     event.preventDefault();
     const editor = editorRef.current;
     const selection = window.getSelection();
-    if (busy || !editor || !selection?.rangeCount) return;
+    if (busy || readOnly || !editor || !selection?.rangeCount) return;
     const range = selection.getRangeAt(0);
     if (!editor.contains(range.commonAncestorContainer)) return;
     const text = event.clipboardData
@@ -48,7 +52,7 @@ export function RichReferencePrompt({
     selection.removeAllRanges();
     selection.addRange(range);
     handleRichInput();
-    noteTextPaste(text);
+    noteTextPaste?.(text);
   }
   return (
     // biome-ignore lint/a11y/useSemanticElements: Native contenteditable is required for atomic image chips, which a textarea cannot render.
@@ -61,11 +65,13 @@ export function RichReferencePrompt({
       aria-required={isRequired || undefined}
       aria-describedby={countId}
       aria-busy={busy || undefined}
-      contentEditable={!busy}
+      aria-readonly={busy || readOnly || undefined}
+      contentEditable={!busy && !readOnly}
       suppressContentEditableWarning
       className="textarea reference-rich-editor"
       data-auto-grow={autoGrow ? "" : undefined}
       onInput={handleRichInput}
+      onFocus={onFocus}
       onCompositionStart={() => {
         composing.current = true;
       }}
@@ -83,6 +89,7 @@ export function RichReferencePrompt({
         );
       }}
       onCut={(event) => {
+        if (busy || readOnly) return;
         const editor = editorRef.current;
         const selection = window.getSelection();
         if (!editor || !selection?.rangeCount) return;
