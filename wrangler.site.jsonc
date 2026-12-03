@@ -4,6 +4,7 @@
   "main": "apps/site/src/cloudflare.ts",
   "account_id": "9a65fad90669d9c27b58d856ab3ce410",
   "compatibility_date": "2026-11-06",
+  "compatibility_flags": ["assets_navigation_has_no_effect"],
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "lycobo.com/*", "zone_name": "lycobo.com" }],

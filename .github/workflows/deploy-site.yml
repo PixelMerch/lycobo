@@ -38,12 +38,18 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: "false"
-        run: pnpm exec wrangler deploy --config wrangler.site.jsonc --message "$GITHUB_SHA"
+        run: |
+          set -euo pipefail
+          # 主域路由由 Cloudflare 控制台管理，发布仅切换已上传的 Worker 版本。
+          version_tag="site-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          pnpm exec wrangler versions upload --config wrangler.site.jsonc --tag "$version_tag" --message "$GITHUB_SHA"
+          pnpm exec wrangler versions deploy --config wrangler.site.jsonc --version-tag "$version_tag" --percentage 100 --message "$GITHUB_SHA" --yes
       - name: Verify the public website and legacy entry points
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --max-time 15 https://lycobo.com/sitemap.xml | grep -F 'https://lycobo.com/zh-CN'
           curl --fail --silent --show-error --max-time 15 https://lycobo.com/en/privacy | grep -F 'Privacy Policy' >/dev/null
           curl --fail --silent --show-error --max-time 15 https://lycobo.com/api/health/live
-          location="$(curl --silent --show-error --max-time 15 -o /dev/null -w '%{redirect_url}' 'https://lycobo.com/dashboard/commerce/smart-variation?task=route-check')"
+          curl --fail --silent --show-error --max-time 15 -H 'Sec-Fetch-Mode: navigate' 'https://lycobo.com/en/checkout/return' >/dev/null
+          location="$(curl --silent --show-error --max-time 15 -H 'Sec-Fetch-Mode: navigate' -o /dev/null -w '%{redirect_url}' 'https://lycobo.com/dashboard/commerce/smart-variation?task=route-check')"
           test "$location" = 'https://app.lycobo.com/dashboard/commerce/smart-variation?task=route-check'
