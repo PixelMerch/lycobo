@@ -26,3 +26,46 @@ export function claimSiteCheckoutIntent(id: string, quote: string, current: stri
     return false;
   }
 }
+
+function loginCheckoutIntent(returnTo: string) {
+  const target = new URL(returnTo, "https://lycobo.invalid");
+  const [, locale] = /^\/(en|zh-CN)\/checkout\/buy$/.exec(target.pathname) ?? [];
+  if (target.origin !== "https://lycobo.invalid" || !locale) return;
+  const { searchParams } = target;
+  if (searchParams.get("failed") === "1") return;
+  const key = searchParams.get("intent") ?? "";
+  const pack = `${searchParams.get("price")}:${searchParams.get("pack")}`;
+  return { locale, key, pack };
+}
+
+/** 表单访客直达登录页时，把官网发起的购买意图保存在同一标签页。 */
+export function rememberCheckoutLoginIntent(returnTo: string, referrer: string) {
+  const intent = loginCheckoutIntent(returnTo);
+  if (intent) rememberSiteCheckoutIntent(intent.key, intent.pack, referrer);
+}
+
+/** 登录成功后在当前标签页提交原购买表单，由服务端校验最新报价并跳转。 */
+export function resumeCheckoutLogin(returnTo: string) {
+  const intent = loginCheckoutIntent(returnTo);
+  if (!intent || !claimSiteCheckoutIntent(intent.key, intent.pack, intent.pack)) return false;
+  const form = document.createElement("form");
+  form.method = "post";
+  form.action = "/api/v1/wallet/checkout/start";
+  form.hidden = true;
+  for (const [name, value] of Object.entries(intent)) {
+    const field = document.createElement("input");
+    field.type = "hidden";
+    field.name = name;
+    field.value = value;
+    form.append(field);
+  }
+  document.body.append(form);
+  form.submit();
+  return true;
+}
+
+/** 只为相同报价重用失败表单的幂等键。确认新报价时生成新的订单请求编号。 */
+export function checkoutRetryKey(params: URLSearchParams, quote: string, current: string) {
+  if (params.get("failed") !== "1" || quote !== current) return;
+  return checkoutReturnSchema.shape.flow.safeParse(params.get("intent")).data;
+}

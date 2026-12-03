@@ -11,6 +11,8 @@ interface Props {
 }
 const { locale } = Astro.props;
 const copy = pricingCopy[locale];
+const checkoutAction = new URL("/api/v1/wallet/checkout/start", appLink(locale)).href;
+const checkoutNavigation = { target: "_blank", rel: "noopener" } as const;
 const home = homeCopy[locale];
 const plans = creditPacks.map((pack) => ({
   id: pack.id,
@@ -67,7 +69,12 @@ const factIcons = [
             <span class="home-plan-bar"><span style={{ "--regular-width": `${(regular.savingsPercent ?? 0) / maxRegular * 100}%`, "--offer-width": `${(offer.savingsPercent ?? 0) / maxOffer * 100}%` }} data-plan-bar></span></span>
             <small>{periods.map(({phase, display}) => <span data-phase={phase}>{plan.id === "trial" ? copy.baseline : copy.save(display.savingsPercent ?? 0)}</span>)}</small>
           </div>
-          <a class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]} href={appLink(locale, `/checkout/buy?pack=${plan.id}`)} data-buy-pack={plan.id} target="_blank" rel="noopener" referrerpolicy="origin">{copy.buy}</a>
+          <form action={checkoutAction} method="post" {...checkoutNavigation} data-buy-pack={plan.id}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="pack" value={regular.checkoutKey} />
+            <input type="hidden" name="key" value="" />
+            <button type="submit" class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]}>{copy.buy}</button>
+          </form>
         </li>
       );
     })}
@@ -107,21 +114,14 @@ const factIcons = [
     }
   }
   void syncPricing();
-  /** 在原生新标签导航前记录用户看到的价格与本次点击编号，保留当前首页。 */
-  function bindHomeCheckout() {
-    const pricing = document.querySelector(".home-pricing");
-    if (!pricing) return;
-    const addIntent = (event: Event) => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLAnchorElement>("a[data-buy-pack]");
-      if (!link) return;
-      const url = new URL(link.href);
-      url.searchParams.set("price", pricing.hasAttribute("data-offer-active") ? "offer" : "regular");
-      url.searchParams.set("intent", crypto.randomUUID());
-      link.href = url.href;
-    };
-    pricing.addEventListener("click", addIntent);
-    pricing.addEventListener("auxclick", addIntent);
-  }
-  bindHomeCheckout();
+  const pricing = document.querySelector(".home-pricing");
+  pricing?.addEventListener("submit", ({ target }) => {
+    if (!(target instanceof HTMLFormElement) || !target.hasAttribute("data-buy-pack")) return;
+    const pack = target.querySelector<HTMLInputElement>('input[name="pack"]');
+    const key = target.querySelector<HTMLInputElement>('input[name="key"]');
+    if (!pack || !key) return;
+    const phase = pricing.hasAttribute("data-offer-active") ? "offer" : "regular";
+    pack.value = `${phase}:${target.dataset.buyPack}`;
+    key.value = crypto.randomUUID();
+  });
 </script>

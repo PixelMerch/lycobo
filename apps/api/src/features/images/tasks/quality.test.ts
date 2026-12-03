@@ -900,6 +900,84 @@ it("permits only product page paths as checkout return targets", async () => {
   );
 });
 
+function siteCheckoutFixture() {
+  const site = "https://lycobo.com";
+  const workspace = "https://app.lycobo.com";
+  const checkoutUrl = "https://checkout.creem.io/fixture";
+  const key = crypto.randomUUID();
+  const user = {
+    userId: crypto.randomUUID(),
+    organizationId: crypto.randomUUID(),
+    account: "fixture",
+    role: "member" as const,
+  };
+  const checkout = vi.fn<CheckoutService["checkout"]>().mockResolvedValue({ url: checkoutUrl });
+  const authenticate = vi.fn(async () => ({
+    user,
+    sessionId: crypto.randomUUID(),
+    expiresAt: 60,
+  }));
+  const { app } = fixture(false, false, {
+    auth: {
+      config: { origins: [site, workspace], secret: "fixture", secureCookie: true },
+      authenticate,
+    },
+    checkout: { offerEnd: "2026-12-01T12:00:00Z", options: unexpected, checkout },
+  });
+  const submit = (origin: string, cookie?: string, site = "same-site") =>
+    app.request(`${workspace}/api/v1/wallet/checkout/start`, {
+      method: "POST",
+      headers: { Origin: origin, "Sec-Fetch-Site": site, ...(cookie && { Cookie: cookie }) },
+      body: new URLSearchParams({ locale: "zh-CN", pack: "offer:trial", key }),
+    });
+  return { site, workspace, checkout, checkoutUrl, submit, authenticate, key, user };
+}
+
+it("redirects the homepage purchase and the signed-in resume directly to Creem", async () => {
+  const { site, workspace, checkout, checkoutUrl, submit, key, user } = siteCheckoutFixture();
+  for (const origin of [site, workspace]) {
+    const response = await submit(origin, "lycobo_enterprise_session=fixture");
+    expect(response.status).toBe(303);
+    expect(response.headers.get("Location")).toBe(checkoutUrl);
+    expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
+    expect(await response.text()).toBe("");
+    expect(checkout).toHaveBeenLastCalledWith(user, key, "offer:trial", "/zh-CN#pricing", origin);
+  }
+});
+
+it("takes visitors directly to login with their selected quote and the homepage origin", async () => {
+  const { site, workspace, checkout, submit, key } = siteCheckoutFixture();
+  const response = await submit(site);
+  expect(response.status).toBe(303);
+  expect(response.headers.get("Referrer-Policy")).toBe("origin");
+  const login = new URL(response.headers.get("Location") ?? "", workspace);
+  expect(login.pathname).toBe("/zh-CN/login");
+  expect(login.searchParams.get("returnTo")).toBe(
+    `/zh-CN/checkout/buy?pack=trial&price=offer&intent=${key}`,
+  );
+  expect(checkout).not.toHaveBeenCalled();
+});
+
+it("rejects purchases from untrusted origins before using the session", async () => {
+  const { site, checkout, authenticate, submit } = siteCheckoutFixture();
+  const cookie = "lycobo_enterprise_session=fixture";
+  expect((await submit("https://example.com", cookie)).status).toBe(403);
+  expect((await submit(site, cookie, "cross-site")).status).toBe(403);
+  expect(authenticate).not.toHaveBeenCalled();
+  expect(checkout).not.toHaveBeenCalled();
+});
+
+it("requires user action after a rejected checkout and preserves the request key", async () => {
+  const { site, checkout, submit, key } = siteCheckoutFixture();
+  checkout.mockRejectedValue(new BillingError("BILLING_UNAVAILABLE"));
+  const response = await submit(site, "lycobo_enterprise_session=fixture");
+  expect(response.status).toBe(303);
+  expect(response.headers.get("Location")).toBe(
+    `/zh-CN/checkout/buy?pack=trial&price=offer&intent=${key}&failed=1`,
+  );
+  expect(checkout).toHaveBeenCalledOnce();
+});
+
 it("returns a flat MCP authentication failure with actionable details", async () => {
   const { app } = fixture(false, false, {
     automation: {

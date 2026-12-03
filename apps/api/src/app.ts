@@ -21,6 +21,7 @@ import {
 } from "./features/images/webhooks/provider-webhook";
 import { type RealtimeDependencies, realtimeRoutes } from "./features/realtime/routes";
 import { type VideoApiDependencies, videoRoutes } from "./features/videos/routes";
+import { siteCheckoutStartPath } from "./features/wallet/checkout-redirect";
 import { errorCategory, safeRequestPath } from "./request-diagnostics";
 
 const mappedCode = (code: string) => (Object.hasOwn(businessCodes, code) ? code : "INTERNAL_ERROR");
@@ -123,6 +124,8 @@ const requestBodyLimits: Readonly<Record<string, number>> = {
   "/api/v1/video-storyboards": 64,
   [`/api/v1${imageAutomationMcpPath}`]: 256,
 };
+const apiHeaders = secureHeaders();
+const checkoutHeaders = secureHeaders({ referrerPolicy: false });
 
 /** 组装 API 路由、统一响应和可注入的业务服务。 */
 export function createApp(
@@ -135,7 +138,11 @@ export function createApp(
 ) {
   const app = new Hono<ApiEnv>();
   app.use("*", responseEnvelope(reportError));
-  app.use("*", secureHeaders());
+  app.use("*", (c, next) =>
+    c.req.method === "POST" && c.req.path === `/api/v1${siteCheckoutStartPath}`
+      ? checkoutHeaders(c, next)
+      : apiHeaders(c, next),
+  );
   const referenceUploadPath = `/api/v1${imageAutomationReferenceUploadPath}`;
   const isAutomationUpload = (c: Context<ApiEnv>) =>
     c.req.method === "PUT" && c.req.path === referenceUploadPath;

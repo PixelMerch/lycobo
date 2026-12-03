@@ -223,6 +223,9 @@
   font-size: 12px;
 }
 .home-plan-action {
+  width: 100%;
+  color: inherit;
+  cursor: pointer;
   margin-top: 14px;
   border: 1px solid #ffffff26;
   background: #ffffff0a;

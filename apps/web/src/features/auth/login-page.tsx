@@ -2,8 +2,8 @@ import { Button, Link, Skeleton } from "@heroui/react";
 import type { EnterpriseIdentity } from "@lycoboai/contracts";
 import { IconBuilding, IconChevronRight, IconX } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
-import { Navigate, useNavigate, useSearchParams } from "react-router";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router";
 import { UiIcon } from "../../components/ui-icon";
 import { parseLocale } from "../../i18n/locale";
 import { localizedPath } from "../../i18n/locale-path";
@@ -11,6 +11,7 @@ import { useLocale } from "../../i18n/locale-store";
 import { currentMessages, useMessages } from "../../i18n/messages";
 import { publicSiteUrl } from "../../lib/public-site-url";
 import { toast } from "../../lib/toast";
+import { rememberCheckoutLoginIntent, resumeCheckoutLogin } from "../account/site-checkout-intent";
 import { type LegalDocumentId, legalPaths } from "../legal/legal-document";
 import { legalMessages } from "../legal/legal-messages";
 import { useEnterpriseSession } from "./auth-client";
@@ -28,6 +29,10 @@ export function LoginPage() {
   const locale = useLocale();
   const backdropPress = useRef<{ id: number; x: number; y: number } | null>(null);
   const returnTo = safeLoginReturnTo(params.get("returnTo"));
+  const purchase = new URL(returnTo, window.location.origin).pathname.endsWith("/checkout/buy");
+  useLayoutEffect(() => {
+    rememberCheckoutLoginIntent(returnTo, document.referrer);
+  }, [returnTo]);
   const destination = (user: EnterpriseIdentity) =>
     localizedPath(returnTo, parseLocale(user.preferredLocale) ?? locale);
   if (session.data && params.get("reauth") !== "1")
@@ -38,7 +43,6 @@ export function LoginPage() {
       />
     );
   const closeLogin = () => {
-    const purchase = new URL(returnTo, window.location.origin).pathname.endsWith("/checkout/buy");
     window.location.replace(publicSiteUrl(locale, purchase ? "#pricing" : ""));
   };
   return (
@@ -75,7 +79,7 @@ export function LoginPage() {
             socialFailed={params.get("oauth") === "failed"}
             onClose={closeLogin}
             onLoginSuccess={(user) => {
-              void navigate(destination(user), { replace: true });
+              if (!purchase) void navigate(destination(user), { replace: true });
             }}
           />
         </section>
@@ -114,18 +118,20 @@ function LoginMediaPanel() {
 }
 
 /**
- * 已登录时离开登录页。Google、Apple 登录由服务端带 oauth=success 跳回这里，
- * 先用 Toast 提示“登录成功”，与邮箱、企业账号登录一致；其他情况直接离开、不提示。
+ * 登录成功时优先续接本标签页的购买操作，普通登录返回原页面。
+ * Google、Apple 登录回跳时由 oauth 参数决定是否提示登录成功。
  */
 function SignedInRedirect({ to, socialSignedIn }: { to: string; socialSignedIn: boolean }) {
-  // 开发模式下 StrictMode 会把副作用跑两遍，记一笔避免弹出两条提示。
-  const announced = useRef(false);
+  const navigate = useNavigate();
+  const redirected = useRef<string>(undefined);
   useEffect(() => {
-    if (!socialSignedIn || announced.current) return;
-    announced.current = true;
-    toast.success(currentMessages(authMessages).signedIn);
-  }, [socialSignedIn]);
-  return <Navigate to={to} replace />;
+    if (redirected.current === to) return;
+    redirected.current = to;
+    if (resumeCheckoutLogin(to)) return;
+    if (socialSignedIn) toast.success(currentMessages(authMessages).signedIn);
+    void navigate(to, { replace: true });
+  }, [navigate, socialSignedIn, to]);
+  return null;
 }
 
 /** 右侧登录容器：正面依次为 Google、Apple、邮箱与企业账号入口，切换后显示企业账号表单。 */
