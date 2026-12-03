@@ -743,6 +743,9 @@ it.each([
   expect(stream).not.toContain("private");
   if (tool === "local-edit") {
     expect(request.mock.calls[0]?.[1]?.body).toContain("只改写一处框选区域");
+    expect(request.mock.calls[0]?.[1]?.body).toContain("移除瑕疵或替换文字时，只描述对应的改动");
+    expect(request.mock.calls[0]?.[1]?.body).toContain("只有用户要求添加图案时");
+    expect(request.mock.calls[0]?.[1]?.body).toContain("不猜测选区、品类、具体内容");
     expect(request.mock.calls[0]?.[1]?.body).toContain("最多 900 字符");
   }
   if (!valid) {

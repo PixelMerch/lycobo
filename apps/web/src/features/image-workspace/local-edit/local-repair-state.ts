@@ -77,7 +77,7 @@ export function repairOutput(
   };
 }
 
-/** 生成区域说明和对应的参考图列表，同一历史素材在多个区域复用时只发送一次。 */
+/** 按区域说明组装出图提示词，另保留用户原文和实际发送的参考图。 */
 export function buildRepairInput(regions: RepairRegion[], width: number, height: number) {
   const references: ReferenceImage[] = [];
   const positions = new Map<string, number>();
@@ -100,16 +100,16 @@ export function buildRepairInput(regions: RepairRegion[], width: number, height:
   ]);
   const prompt = [
     "第1张图片（原图）是唯一编辑底图。输出一张保持原图画幅和构图的完整图片。",
-    "只修改框选范围内被明确指定的对象或表面。保持选区外全部内容和选区内其他对象原样。",
+    "按各区域的修改要求执行。保留选区外画面及选区内未要求修改的内容，使修改处与原图自然衔接。",
     ...(references.length
       ? [
-          "其余图片仅供各自区域参考。只提取该区域要求的图案、颜色、材质或元素，不要移入参考图的背景、构图或无关物品。",
+          "其余图片仅供各自区域参考，只使用与该区域修改要求直接相关的细节。不要把参考图当作底图或带入无关内容。",
           "区域说明中的 @图片编号只按该区域的参考图映射解释。",
         ]
       : []),
-    "选区边缘与原图自然衔接。在物体表面添加图案时，让图案随原表面的透视、褶皱、纹理和光影贴合，保留物体的轮廓和位置。",
     `原图尺寸为 ${width}×${height}，坐标原点在左上角，x 向右、y 向下，单位为原图像素。不要绘制选框、编号或批注文字。`,
     ...instructions,
   ].join("\n");
-  return { references, prompt };
+  const userPrompt = regions.map((region) => region.prompt.trim()).join("\n");
+  return { references, prompt, userPrompt };
 }

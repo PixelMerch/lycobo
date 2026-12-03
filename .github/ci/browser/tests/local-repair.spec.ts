@@ -242,6 +242,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted?.prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
   expect(submitted?.prompt).toContain("去掉脚袋，颜色参考 @图片1");
   expect(submitted?.prompt).toContain("将标题改成柔软舒适");
+  expect(submitted?.userPrompt).toBe("将标题改成柔软舒适@图片1\n去掉脚袋，颜色参考 @图片1");
   expect(submitted?.prompt).toContain("区域 2：");
   const firstRegion = String(submitted?.prompt).match(
     /区域 1：左上角 \((\d+), (\d+)\)，宽 (\d+)，高 (\d+)/,

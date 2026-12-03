@@ -253,12 +253,13 @@ function useRepairSubmission({
   const submissionLock = useRef(false);
   return async () => {
     if (submissionLock.current || !ready) return false;
-    const { prompt, references } = buildRepairInput(regions, width, height);
+    const { prompt, userPrompt, references } = buildRepairInput(regions, width, height);
     if (!ownPending && prompt.length > 9000) return false;
     submissionLock.current = true;
     try {
       const submitted = await generate.mutateAsync({
         model: repairModel,
+        userPrompt,
         source: `repair:${assetId}`,
         localEdit: {
           sourceAssetId: assetId,
