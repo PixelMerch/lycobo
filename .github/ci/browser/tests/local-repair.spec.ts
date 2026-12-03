@@ -12,25 +12,30 @@ test("multiple repair regions retain original coordinates, submit one image and 
   page,
 }) => {
   await mockImageEvents(page);
-  await page.route("**/api/v1/image-assets?*", (route) =>
-    route.fulfill({
-      json: apiFixture({
-        data: [
-          {
-            id: sourceId,
-            public_id: "P00000001",
-            kind: "output",
-            width: 1024,
-            height: 1024,
-            bytes: 1024,
-            created_at: "2026-10-21T01:00:00.000Z",
-            model: "gpt-image-2.6",
-            prompt: "原始商品图",
-          },
-        ],
-      }),
-    }),
-  );
+  const original = {
+    id: sourceId,
+    public_id: "P00000001",
+    task_public_id: null,
+    kind: "output",
+    width: 1024,
+    height: 1024,
+    bytes: 1024,
+    created_at: "2026-10-21T01:00:00.000Z",
+    model: "gpt-image-2.6",
+    prompt: "原始商品图",
+  };
+  const saved = {
+    ...original,
+    id: "a5587123-0000-4000-8000-000000000004",
+    public_id: "P00000004",
+    kind: "reference",
+    prompt: "圣诞印花",
+  };
+  await page.route("**/api/v1/image-assets?*", (route) => {
+    const params = new URL(route.request().url()).searchParams;
+    const uploads = params.get("kind") === "reference" || params.has("favorite");
+    return route.fulfill({ json: apiFixture({ data: uploads ? [saved] : [original] }) });
+  });
   await page.route("**/api/v1/image-assets/**/content*", (route) =>
     route.fulfill({
       contentType: "image/svg+xml",
@@ -151,10 +156,23 @@ test("multiple repair regions retain original coordinates, submit one image and 
   const mentionMenu = page.getByRole("dialog", { name: "引用图片" });
   await secondNote.press("End");
   await page.keyboard.insertText("@");
-  await expect(mentionMenu).toContainText("先上传当前区域的参考图");
+  await mentionMenu.getByRole("tab", { name: "素材", exact: true }).click();
+  await expect(mentionMenu.getByRole("option", { name: /P00000001/ })).toBeDisabled();
+  await mentionMenu.getByRole("tab", { name: "收藏", exact: true }).click();
+  await expect(mentionMenu.getByRole("option", { name: saved.public_id })).toBeEnabled();
   await page.keyboard.press("Escape");
   await expect(mentionMenu).toBeHidden();
   await expect(viewer).toBeVisible();
+  const firstNote = firstArea.getByRole("textbox", { name: "区域 1 修改说明", exact: true });
+  await firstNote.press("End");
+  await page.keyboard.insertText("@");
+  await mentionMenu.getByRole("tab", { name: "图片", exact: true }).click();
+  await mentionMenu.getByRole("textbox", { name: "搜索图片" }).fill("圣诞印花");
+  await mentionMenu.getByRole("option", { name: saved.public_id }).click();
+  await expect(firstNote.locator('[data-reference="@图片1"]')).toHaveCount(1);
+  await expect(firstNote).toBeFocused();
+  await expect(firstArea.locator(".reference-tile")).toHaveCount(1);
+  await expect(secondArea.locator(".reference-tile")).toHaveCount(0);
   const firstInput = firstArea.locator("input[type=file]");
   const secondInput = secondArea.locator("input[type=file]");
   const files = ["angled-level", "angled-overhead", "bed-end", "close-up", "draped", "fabric"].map(
@@ -166,7 +184,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
       ),
     }),
   );
-  await firstInput.setInputFiles(files.slice(0, 3));
+  await firstInput.setInputFiles(files.slice(0, 2));
   await expect(firstArea.locator(".reference-tile")).toHaveCount(3);
   await secondInput.setInputFiles(files.slice(3));
   await expect(secondArea.getByRole("alert")).toContainText("最多添加 2 张参考图");
@@ -178,8 +196,8 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await secondNote.fill("去掉脚袋，颜色参考 ");
   await secondNote.press("End");
   await page.keyboard.insertText("@");
-  await expect(mentionMenu.getByRole("option")).toHaveCount(2);
-  await mentionMenu.getByRole("option", { name: "图片2", exact: true }).click();
+  await expect(mentionMenu.getByRole("option", { name: saved.public_id })).toBeDisabled();
+  await mentionMenu.getByRole("option", { name: "draped.webp", exact: true }).click();
   await expect(secondNote.locator('[data-reference="@图片2"]')).toHaveCount(1);
   await expect(secondNote).toBeFocused();
   // 桌面端悬停缩略图后才显示角上的删除按钮。
@@ -213,11 +231,12 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted).toMatchObject({
     model: "gpt-image-2.5",
     count: 1,
-    referenceAssetIds: expect.arrayContaining([sourceId, ...uploaded]),
+    referenceAssetIds: expect.arrayContaining([sourceId, saved.id, ...uploaded]),
     resolution: "1.5K",
     aspectRatio: "1:1",
   });
-  expect(uploaded).toHaveLength(5);
+  expect(uploaded).toHaveLength(4);
+  expect(submitted).toHaveProperty("referenceAssetIds.1", saved.id);
   expect(submitted?.referenceAssetIds).toHaveLength(6);
   expect(submitted).toHaveProperty("referenceAssetIds.0", sourceId);
   expect(submitted?.prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
@@ -281,7 +300,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(top).toBeGreaterThanOrEqual(60);
   expect(top).toBeLessThan(180);
   expect(attempts).toBe(2);
-  expect(uploaded).toHaveLength(5);
+  expect(uploaded).toHaveLength(4);
 });
 
 test("repair regions remain usable on a narrow screen", async ({ page }) => {

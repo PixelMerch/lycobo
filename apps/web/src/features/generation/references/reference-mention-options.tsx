@@ -150,32 +150,6 @@ export function ReferenceMentionOptions({
   );
 }
 
-/** 局部编辑只列出当前区域已上传的参考图，按区域内的引用顺序显示。 */
-export function CurrentReferenceMentionOptions({
-  references,
-  usedIds,
-  onSelect,
-}: {
-  references: readonly PromptReference[];
-  usedIds: Set<string>;
-  onSelect: (images: ReferenceImage[]) => void;
-}) {
-  const t = useMessages(referencesMessages);
-  if (!references.length) return <p className="reference-mention-empty">{t.uploadBeforeMention}</p>;
-  const options = references.map((image, index) => ({ ...image, name: t.imageName(index + 1) }));
-  const disabled = options.filter((image) => alreadyUsed(image, usedIds)).map(({ id }) => id);
-  return (
-    <div className="reference-mention-scroll">
-      <ReferenceMentionList
-        options={options}
-        disabled={disabled}
-        usedIds={usedIds}
-        onSelect={onSelect}
-      />
-    </div>
-  );
-}
-
 function ReferenceMentionList({
   options,
   disabled,

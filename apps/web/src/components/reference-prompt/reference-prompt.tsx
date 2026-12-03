@@ -2,10 +2,7 @@ import { Button, Label, Popover, TextArea, TextField } from "@heroui/react";
 import { type ReactNode, type RefObject, useId } from "react";
 import { PromptOptimizeActions } from "../../features/generation/references/prompt-optimize-actions";
 import type { PromptOptimizeTool } from "../../features/generation/references/prompt-optimizer-client";
-import {
-  CurrentReferenceMentionOptions,
-  ReferenceMentionOptions,
-} from "../../features/generation/references/reference-mention-options";
+import { ReferenceMentionOptions } from "../../features/generation/references/reference-mention-options";
 import { usePromptOptimizer } from "../../features/generation/references/use-prompt-optimizer";
 import type { ReferenceImage } from "../../features/generation/studio-state";
 import "./reference-prompt.css";
@@ -47,7 +44,6 @@ type ReferencePromptFieldProps = {
   readOnly?: boolean;
   busy?: boolean;
   rows?: number;
-  currentReferencesOnly?: boolean;
   onFocus?: () => void;
   onReferencesInsert?: (images: ReferenceImage[], prompt: string) => void;
   unavailableReferenceIds?: readonly string[] | undefined;
@@ -105,7 +101,6 @@ export function ReferencePromptField({
   readOnly = false,
   busy = false,
   rows,
-  currentReferencesOnly = false,
   onFocus,
   onReferencesInsert,
   unavailableReferenceIds,
@@ -179,7 +174,6 @@ export function ReferencePromptField({
         references={references}
         maxReferences={maxReferences}
         allowHistory={Boolean(onReferencesInsert)}
-        currentOnly={currentReferencesOnly}
         readOnly={readOnly || busy}
         unavailableReferenceIds={unavailableReferenceIds}
       />
@@ -227,7 +221,6 @@ function PromptMentionPopover({
   references,
   maxReferences,
   allowHistory,
-  currentOnly,
   readOnly,
   unavailableReferenceIds,
 }: {
@@ -235,7 +228,6 @@ function PromptMentionPopover({
   references: readonly PromptReference[];
   maxReferences: number;
   allowHistory: boolean;
-  currentOnly: boolean;
   readOnly: boolean;
   unavailableReferenceIds: readonly string[] | undefined;
 }) {
@@ -260,21 +252,13 @@ function PromptMentionPopover({
         style={mentionMotionStyle}
       >
         <Popover.Dialog aria-label={t.insertImage}>
-          {currentOnly ? (
-            <CurrentReferenceMentionOptions
-              references={references}
-              usedIds={disabledIds}
-              onSelect={insert}
-            />
-          ) : (
-            <ReferenceMentionOptions
-              maxReferences={maxReferences}
-              references={references}
-              usedIds={disabledIds}
-              onSelect={insert}
-              allowHistory={allowHistory}
-            />
-          )}
+          <ReferenceMentionOptions
+            maxReferences={maxReferences}
+            references={references}
+            usedIds={disabledIds}
+            onSelect={insert}
+            allowHistory={allowHistory}
+          />
         </Popover.Dialog>
       </Popover.Content>
     </Popover>

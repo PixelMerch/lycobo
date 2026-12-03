@@ -16,6 +16,7 @@ import type { RepairRegion } from "./local-repair-state";
 export function RepairRegionCard({
   region,
   number,
+  sourceId,
   selected,
   locked,
   showReferences,
@@ -31,6 +32,7 @@ export function RepairRegionCard({
 }: {
   region: RepairRegion;
   number: number;
+  sourceId: string;
   selected: boolean;
   locked: boolean;
   showReferences: boolean;
@@ -53,6 +55,7 @@ export function RepairRegionCard({
     disabled: locked || optimizationDisabled,
   });
   const { running } = optimizer;
+  const references = region.references ?? [];
   useLayoutEffect(() => {
     if (!running) return;
     onOptimizationChange(region.id, true);
@@ -100,8 +103,12 @@ export function RepairRegionCard({
         busy={running}
         onFocus={onSelect}
         onChange={onPrompt}
-        references={region.references ?? []}
-        currentReferencesOnly
+        references={references}
+        maxReferences={referencesDisabled ? references.length : referenceLimit}
+        unavailableReferenceIds={[sourceId]}
+        onReferencesInsert={(images, prompt) =>
+          onReferencesChange([...references, ...images], prompt)
+        }
         rows={4}
         maxLength={localEditPromptLimit}
         placeholder={t.regionPlaceholder}
@@ -116,7 +123,7 @@ export function RepairRegionCard({
           <ReferencePicker
             label={t.editReferences}
             addLabel={t.uploadReference}
-            references={region.references ?? []}
+            references={references}
             limit={referenceLimit}
             showCount={false}
             disabled={referencesDisabled}

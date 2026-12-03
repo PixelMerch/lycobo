@@ -21,11 +21,11 @@ import type { ReferenceImage } from "../../generation/studio-state";
 import type { PreviewImage } from "../image-preview";
 import { imageWorkspaceMessages } from "../image-workspace-messages";
 import {
+  buildRepairInput,
   emptyRepairDraft,
   type RepairRegion,
   repairDraftKey,
   repairOutput,
-  repairPrompt,
   useRepairDrafts,
 } from "./local-repair-state";
 
@@ -250,7 +250,7 @@ function useRepairSubmission({
   const submissionLock = useRef(false);
   return async () => {
     if (submissionLock.current || !ready) return false;
-    const prompt = repairPrompt(regions, width, height);
+    const { prompt, references } = buildRepairInput(regions, width, height);
     if (!ownPending && prompt.length > 9000) return false;
     submissionLock.current = true;
     try {
@@ -273,7 +273,7 @@ function useRepairSubmission({
               name: currentMessages(imageWorkspaceMessages).original,
               src: assetContentUrl(assetId),
             },
-            ...regions.flatMap((region) => region.references ?? []),
+            ...references,
           ],
           ratio: output.ratio,
           resolution: output.resolution,

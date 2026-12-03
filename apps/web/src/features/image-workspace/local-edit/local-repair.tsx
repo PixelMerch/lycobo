@@ -76,6 +76,7 @@ export function LocalRepairPanel({
           <RepairRegionCard
             key={region.id}
             region={region}
+            sourceId={source.id}
             number={index + 1}
             selected={selected === region.id}
             locked={locked}

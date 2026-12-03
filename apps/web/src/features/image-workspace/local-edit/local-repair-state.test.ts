@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  buildRepairInput,
   constrainRegion,
   type RepairRegion,
   repairOutput,
-  repairPrompt,
 } from "./local-repair-state";
 
 const region: RepairRegion = {
@@ -28,7 +28,7 @@ describe("local repair image coordinates", () => {
     });
   });
   it("pairs each instruction with its original pixel rectangle without drawing annotations", () => {
-    const prompt = repairPrompt(
+    const { prompt } = buildRepairInput(
       [region, { ...region, id: "two", x: 20, prompt: "修改标题" }],
       2048,
       1024,
@@ -49,7 +49,7 @@ describe("local repair image coordinates", () => {
       src: "fixture",
       name: "fixture",
     }));
-    const prompt = repairPrompt(
+    const { prompt } = buildRepairInput(
       [
         { ...region, references: images.slice(0, 3) },
         { ...region, id: "two", references: images.slice(3), prompt: "袖口改成 @图片2 的材质" },
@@ -62,8 +62,28 @@ describe("local repair image coordinates", () => {
     expect(prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
     expect(prompt).toContain("袖口改成 @图片2 的材质");
   });
+  it("reuses a saved reference across regions with independent mention numbers", () => {
+    const saved = { id: "saved", assetId: "holiday", src: "thumb", name: "holiday" };
+    const detail = { id: "detail", src: "local", name: "detail" };
+    const { references, prompt } = buildRepairInput(
+      [
+        { ...region, references: [detail, saved], prompt: "杯身印上 @图片2 的图案" },
+        {
+          ...region,
+          id: "two",
+          references: [{ ...saved, id: "holiday" }],
+          prompt: "用 @图片1 的颜色",
+        },
+      ],
+      1254,
+      1254,
+    );
+    expect(references).toEqual([detail, saved]);
+    expect(prompt).toContain("区域 1 的参考图2（@图片2）是第3张图片");
+    expect(prompt).toContain("区域 2 的参考图1（@图片1）是第3张图片");
+  });
   it("keeps a pattern transfer on the selected original surface instead of copying the reference scene", () => {
-    const prompt = repairPrompt(
+    const { prompt } = buildRepairInput(
       [
         {
           ...region,
