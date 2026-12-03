@@ -3,7 +3,7 @@
 - `lycobo.com` 的公开页面由 [Astro 官网](../apps/site) 在构建时生成 HTML。根路径提供英文首页，规范地址为 `/en`。中英文页面使用 `/en` 和 `/zh-CN` 前缀，各自拥有规范网址和交叉语言标注。站点地图仅包含规范公开地址。
 - `app.lycobo.com` 由现有 `lycobo` Worker 提供 React/Vite 工作台和同域 API，不再保留旧版 React 落地页。官网顶栏统一显示「进入工作台」，链接到当前语言的工作台。工作台检查已有会话，访客先登录再返回目标页面；工具入口直接打开对应工具地址；工作台根路径 `/:locale` 自动跳转到最近使用的工具，关闭登录页、退出登录以及品牌/价格/FAQ 入口统一回到官网（本地开发 `http://localhost:8081`，生产 `https://lycobo.com`）。工作台使用原有登录回跳校验保留任务链接的路径、查询参数和页面定位。会话 Cookie 属于登录域名，已有主域会话在首次进入工作台子域时需要重新登录。
 - 官网与工作台共用 [政策文案](../packages/site-content)。官网的用户协议、隐私政策和退款政策复用首页顶栏与荧光绿页脚。页脚版权旁的联系邮箱取自[官网联系方式](../packages/site-content/src/site-contact.ts)，点击可写邮件。政策页使用实色顶栏和章节目录，从顶栏切换语言可保留当前政策与章节。示例、价格和 FAQ 链接回到对应语言的首页区块。原 `/en/privacy`、`/en/terms` 继续公开访问，供 Google 品牌验证读取。
-- [官网 Worker](../wrangler.site.jsonc) 使用主域 Worker 路由覆盖同名 Custom Domain。它通过服务绑定转发现有 `/api/*`、`/images/*`、Skill 文件和品牌资源，原请求及响应直接由工作台 Worker 处理。原任务记录及其它工作台页面用 307 跳转，并保留查询参数。旧支付回调页继续在原域名响应，方便已经打开的支付窗口完成回跳。
+- [官网 Worker](../wrangler.site.jsonc) 使用主域 Worker 路由覆盖同名 Custom Domain。它通过服务绑定转发现有 `/api/*`、`/images/*`、Skill 文件和品牌资源，原请求及响应直接由工作台 Worker 处理。原任务记录及其它工作台页面用 307 跳转，并保留查询参数。旧支付回调页继续在原域名响应，方便已经打开的支付窗口完成回跳。官网 Worker 禁用导航请求优先套用静态 404 的兼容行为，确保浏览器打开支付回跳与旧路径时进入分流。
 
 ## 本地开发与验证
 
@@ -46,7 +46,7 @@ docker compose -f compose.yaml -f compose.meshy.yaml up -d --no-deps site
 
 1. 在 Supabase 增加 `https://app.lycobo.com/api/v1/auth/oauth/callback`，保留原主域条目。现有 Google OAuth 客户端仍通过同一个 Supabase Auth 回调。把 `app.lycobo.com` 加入对应 Turnstile 站点，核对应用域名的 API 边缘限流和支付允许的回跳地址。
 2. 通过现行主站发布流程部署工作台 Worker，确认 `app.lycobo.com` 的健康接口、Google 登录、验证码、原任务记录和媒体访问。旧主域此时继续由工作台 Worker 服务。
-3. 在 GitHub Actions 手动运行 **Deploy Lycobo Site**，部署 Astro 官网并启用主域路由。此工作流只部署官网 Worker。再确认中英文官网、品牌审核地址、旧任务链接和 MCP 入口，最后在已验证的 Search Console 域名资源提交 `https://lycobo.com/sitemap.xml`。
+3. 在 GitHub Actions 手动运行 **Deploy Lycobo Site**，部署 Astro 官网。首次发布先准备官网 Worker，在 Cloudflare 控制台把 `lycobo.com/*` 路由绑定到 `lycobo-site`。后续发布只更新 Worker 版本，使用已绑定的路由。再确认中英文官网、品牌审核地址、旧任务链接和 MCP 入口，最后在已验证的 Search Console 域名资源提交 `https://lycobo.com/sitemap.xml`。
 
 官网回滚可重新部署上个已验收的官网版本。首次切换如需立刻恢复原主域入口，可解除 `lycobo.com/*` 的官网 Worker 路由，由原 `lycobo` Custom Domain 恢复服务。
 
