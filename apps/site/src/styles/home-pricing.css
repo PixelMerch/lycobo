@@ -233,9 +233,13 @@
     background-color 250ms ease,
     color 250ms ease;
 }
-.home-plan-action:hover {
+.home-plan-action:enabled:hover {
   background: var(--home-lime);
   color: var(--home-ink);
+}
+.home-plan-action:disabled {
+  cursor: default;
+  opacity: 0.55;
 }
 .home-plan-badge {
   position: static;
@@ -297,7 +301,7 @@
   background: var(--home-ink);
   color: var(--home-lime);
 }
-.home-plan-featured .home-plan-action:hover {
+.home-plan-featured .home-plan-action:enabled:hover {
   background: var(--home-primary);
   color: var(--home-lime);
 }
@@ -330,6 +334,19 @@
   font-size: 13px;
   text-align: center;
   text-wrap: balance;
+}
+.home-pricing-note p {
+  margin: 0;
+}
+.home-pricing-retry {
+  margin-top: 12px;
+  border: 1px solid var(--home-line);
+  background: #ffffff0a;
+  color: var(--home-primary-ink);
+  cursor: pointer;
+}
+.home-pricing-retry[hidden] {
+  display: none;
 }
 
 [data-motion] [data-plan-bar] {
