@@ -11,10 +11,15 @@ import "./generate-button.css";
 const minimumLoadingMs = 240;
 const successHoldMs = 2000;
 
+function displayedPhase(phase: SubmissionPhase, submitting: boolean, processing: boolean) {
+  return processing || (phase === "idle" && submitting) ? "loading" : phase;
+}
+
 /** 创作工作区的提交按钮，以请求回执驱动反馈并锁住重复点击。 */
 export function GenerateButton({
   label,
   submitting,
+  processing = false,
   isDisabled,
   submittingLabel,
   successLabel,
@@ -27,6 +32,8 @@ export function GenerateButton({
 }: {
   label: string;
   submitting: boolean;
+  /** 已提交的任务仍在排队或执行时，持续显示状态反馈。 */
+  processing?: boolean;
   isDisabled: boolean;
   submittingLabel: string;
   successLabel?: string | undefined;
@@ -42,7 +49,7 @@ export function GenerateButton({
   const [phase, setPhase] = useState<SubmissionPhase>("idle");
   const locked = useRef(false);
   const reducedMotion = !!useReducedMotion();
-  const state = phase === "idle" && submitting ? "loading" : phase;
+  const state = displayedPhase(phase, submitting, processing);
   const feedbackLabel = successLabel ?? t.submitted;
   const status = { idle: "", loading: submittingLabel, success: feedbackLabel }[state];
   const defaultCostDescription = cost !== undefined && !describedBy ? t.runCost(cost) : undefined;
@@ -60,7 +67,7 @@ export function GenerateButton({
 
   async function submit() {
     // 同一帧里的二次点击可能早于 React 更新按钮状态，先同步上锁。
-    if (locked.current || submitting || isDisabled) return;
+    if (locked.current || submitting || processing || isDisabled) return;
     locked.current = true;
     setPhase("loading");
     const startedAt = performance.now();
@@ -85,6 +92,7 @@ export function GenerateButton({
         fullWidth={!compact}
         className={`primary-action generation-submit animated-generate${compact ? " animated-generate-compact" : ""}`}
         data-submit-state={state}
+        data-processing={processing || undefined}
         isPending={state === "loading"}
         isDisabled={state === "idle" && isDisabled}
         {...(state === "success" ? { "aria-disabled": true } : {})}
@@ -97,6 +105,7 @@ export function GenerateButton({
       >
         <GenerationButtonMotion
           phase={state}
+          loadingLabel={processing ? submittingLabel : undefined}
           successLabel={feedbackLabel}
           reducedMotion={reducedMotion}
         >

@@ -1,7 +1,8 @@
-import { Button, TextArea, TextField } from "@heroui/react";
+import { Button } from "@heroui/react";
 import { localEditPromptLimit } from "@lycoboai/contracts";
 import { IconTrash } from "@tabler/icons-react";
 import { useLayoutEffect } from "react";
+import { ReferencePromptField } from "../../../components/reference-prompt/reference-prompt";
 import { UiIcon } from "../../../components/ui-icon";
 import { useMessages } from "../../../i18n/messages";
 import { PromptOptimizeActions } from "../../generation/references/prompt-optimize-actions";
@@ -10,7 +11,6 @@ import { usePromptOptimizer } from "../../generation/references/use-prompt-optim
 import type { ReferenceImage } from "../../generation/studio-state";
 import { imageWorkspaceMessages } from "../image-workspace-messages";
 import type { RepairRegion } from "./local-repair-state";
-import "../../../components/reference-prompt/reference-prompt.css";
 
 /** 编辑和优化单个区域的提示词，并管理该区域自己的参考图。 */
 export function RepairRegionCard({
@@ -91,17 +91,21 @@ export function RepairRegionCard({
           <UiIcon icon={IconTrash} />
         </Button>
       </div>
-      <TextField
-        aria-label={t.regionNote(number)}
+      <ReferencePromptField
+        className="repair-prompt-field"
+        ariaLabel={t.regionNote(number)}
         isRequired
         value={optimizer.preview ?? region.prompt}
-        isDisabled={locked}
-        isReadOnly={running}
+        readOnly={locked || running}
+        busy={running}
         onFocus={onSelect}
         onChange={onPrompt}
-      >
-        <TextArea rows={4} maxLength={localEditPromptLimit} placeholder={t.regionPlaceholder} />
-      </TextField>
+        references={region.references ?? []}
+        currentReferencesOnly
+        rows={4}
+        maxLength={localEditPromptLimit}
+        placeholder={t.regionPlaceholder}
+      />
       {(optimizer.canStart || running || optimizer.canUndo) && (
         <div className="repair-prompt-actions">
           <PromptOptimizeActions optimizer={optimizer} prompt={region.prompt} />

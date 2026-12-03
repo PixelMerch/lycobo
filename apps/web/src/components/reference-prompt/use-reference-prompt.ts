@@ -156,11 +156,10 @@ export function useReferencePrompt({
     const next = event.target.value.slice(0, maxLength);
     const cursor = Math.min(event.currentTarget.selectionStart, next.length);
     cursorRef.current = cursor;
+    // 粘贴完整引用也会切换为富文本，保留原光标以便继续输入。
+    focusPending.current = !composing.current && next.includes("@");
     onChange(next);
     if (!composing.current) detect(next, cursor);
-  }
-  function beginComposition() {
-    composing.current = true;
   }
   function endTextComposition(event: CompositionEvent<HTMLTextAreaElement>) {
     composing.current = false;
@@ -218,7 +217,9 @@ export function useReferencePrompt({
     setMention,
     mentionAnchor,
     handleTextChange,
-    beginComposition,
+    beginComposition: () => {
+      composing.current = true;
+    },
     endTextComposition,
     handleRichInput,
     clear,

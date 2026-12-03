@@ -126,7 +126,7 @@
   background: var(--interaction-active);
   color: #eee;
 }
-.repair-region-card textarea {
+.repair-prompt-field :is(textarea, .reference-rich-editor.textarea) {
   width: 100%;
   min-height: 96px;
   padding: 10px var(--space-3);
@@ -139,11 +139,11 @@
   line-height: var(--leading-base);
   box-shadow: none;
 }
-.repair-region-card textarea::placeholder {
+.repair-prompt-field textarea::placeholder {
   color: var(--field-placeholder);
 }
-.repair-region-card textarea:focus,
-.repair-region-card textarea[data-focused="true"] {
+.repair-prompt-field
+  :is(textarea, .reference-rich-editor.textarea):is(:focus, [data-focused="true"]) {
   outline: none;
   border-color: #ffffff29;
   box-shadow: none;
@@ -202,7 +202,7 @@
     min-height: 44px;
   }
   /* Reaching a 16px field size stops mobile browsers zooming on focus. */
-  .repair-region-card textarea {
+  .repair-prompt-field :is(textarea, .reference-rich-editor.textarea) {
     font-size: var(--text-lg);
     line-height: var(--leading-lg);
   }

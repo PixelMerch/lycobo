@@ -147,6 +147,14 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true }).fill("去掉脚袋");
   const firstArea = viewer.getByRole("region", { name: "区域 1", exact: true });
   const secondArea = viewer.getByRole("region", { name: "区域 2", exact: true });
+  const secondNote = secondArea.getByRole("textbox", { name: "区域 2 修改说明", exact: true });
+  const mentionMenu = page.getByRole("dialog", { name: "引用图片" });
+  await secondNote.press("End");
+  await page.keyboard.insertText("@");
+  await expect(mentionMenu).toContainText("先上传当前区域的参考图");
+  await page.keyboard.press("Escape");
+  await expect(mentionMenu).toBeHidden();
+  await expect(viewer).toBeVisible();
   const firstInput = firstArea.locator("input[type=file]");
   const secondInput = secondArea.locator("input[type=file]");
   const files = ["angled-level", "angled-overhead", "bed-end", "close-up", "draped", "fabric"].map(
@@ -167,15 +175,20 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await expect(secondArea.locator(".reference-tile")).toHaveCount(2);
   await expect(firstInput).toBeDisabled();
   await expect(secondInput).toBeDisabled();
-  const secondNote = viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true });
-  await secondNote.fill("去掉脚袋，颜色参考 @图片2");
+  await secondNote.fill("去掉脚袋，颜色参考 ");
+  await secondNote.press("End");
+  await page.keyboard.insertText("@");
+  await expect(mentionMenu.getByRole("option")).toHaveCount(2);
+  await mentionMenu.getByRole("option", { name: "图片2", exact: true }).click();
+  await expect(secondNote.locator('[data-reference="@图片2"]')).toHaveCount(1);
+  await expect(secondNote).toBeFocused();
   // 桌面端悬停缩略图后才显示角上的删除按钮。
   await secondArea.locator(".reference-tile").first().hover();
   await secondArea
     .getByRole("button", { name: /^移除参考图/ })
     .first()
     .click();
-  await expect(secondNote).toHaveValue("去掉脚袋，颜色参考 @图片1");
+  await expect(secondNote.locator('[data-reference="@图片1"]')).toHaveCount(1);
   await secondInput.setInputFiles(files.slice(5));
   await expect(secondArea.locator(".reference-tile")).toHaveCount(2);
   await secondArea
@@ -189,9 +202,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await viewer.getByRole("button", { name: "关闭图片预览", exact: true }).click();
   await page.getByRole("button", { name: "查看图片：原始商品图", exact: true }).click();
   await viewer.getByRole("button", { name: "局部编辑", exact: true }).click();
-  await expect(viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true })).toHaveValue(
-    "去掉脚袋，颜色参考 @图片1",
-  );
+  await expect(secondNote.locator('[data-reference="@图片1"]')).toHaveCount(1);
   await expect(firstArea.locator(".reference-tile")).toHaveCount(3);
   await expect(secondArea.locator(".reference-tile")).toHaveCount(2);
   await viewer.getByRole("button", { name: "区域 2", exact: true }).click();
@@ -210,6 +221,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted?.referenceAssetIds).toHaveLength(6);
   expect(submitted).toHaveProperty("referenceAssetIds.0", sourceId);
   expect(submitted?.prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
+  expect(submitted?.prompt).toContain("去掉脚袋，颜色参考 @图片1");
   expect(submitted?.prompt).toContain("将标题改成柔软舒适");
   expect(submitted?.prompt).toContain("区域 2：");
   const firstRegion = String(submitted?.prompt).match(
@@ -223,6 +235,10 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted?.prompt).toContain("区域 2：左上角 (307, 307)，宽 307，高 307");
   await viewer.getByRole("button", { name: "确认上次提交", exact: true }).click();
   await expect.poll(() => details).toBe(1);
+  const generatingButton = viewer.getByRole("button", { name: "正在生成", exact: true });
+  await expect(generatingButton).toHaveAttribute("data-submit-state", "loading");
+  await expect(generatingButton).toHaveText("正在生成");
+  await expect(generatingButton.locator('[data-slot="spinner"]')).toBeVisible();
   await new Promise((resolve) => setTimeout(resolve, 6500));
   expect(details).toBe(1);
   completed = true;
@@ -415,11 +431,11 @@ test("local edit optimizes only the selected region and can restore its prompt",
   } finally {
     release();
   }
-  await expect(first).toHaveValue(rewritten);
+  await expect(first).toHaveText(rewritten);
   await expect(second).toHaveValue("保留礼盒的原有颜色");
   await expect(generate).toBeEnabled();
   await area.getByRole("button", { name: "恢复优化前的提示词" }).click();
-  await expect(first).toHaveValue(original);
+  await expect(first).toHaveText(original);
 });
 
 test("closing with unsubmitted regions asks first and then clears the draft", async ({ page }) => {

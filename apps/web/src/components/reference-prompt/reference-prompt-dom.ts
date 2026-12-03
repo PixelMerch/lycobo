@@ -67,7 +67,13 @@ export function placeCursor(editor: HTMLElement, offset: number) {
   selection?.addRange(range);
 }
 
-export type PromptReference = { id: string; src: string; name?: string; assetId?: string };
+export type PromptReference = {
+  id: string;
+  src: string;
+  name?: string;
+  assetId?: string;
+  sourceKind?: "reference" | "output";
+};
 export type MentionInsertion = { start: number; end: number; value: string };
 
 export function referenceFor(text: string, references: readonly PromptReference[]) {

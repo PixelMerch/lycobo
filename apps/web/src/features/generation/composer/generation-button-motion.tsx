@@ -17,11 +17,13 @@ const checkSpring = { type: "spring", stiffness: 120, damping: 20, delay: 0.15 }
 export function GenerationButtonMotion({
   phase,
   reducedMotion,
+  loadingLabel,
   successLabel,
   children,
 }: {
   phase: SubmissionPhase;
   reducedMotion: boolean;
+  loadingLabel?: string | undefined;
   successLabel: string;
   children: ReactNode;
 }) {
@@ -35,7 +37,12 @@ export function GenerationButtonMotion({
       transition={reducedMotion ? noMotion : contentTransitions[phase]}
     >
       {phase === "idle" && children}
-      {phase === "loading" && <Spinner size="sm" color="current" />}
+      {phase === "loading" && (
+        <>
+          {(!reducedMotion || !loadingLabel) && <Spinner size="sm" color="current" />}
+          {loadingLabel}
+        </>
+      )}
       {phase === "success" && (
         <>
           <svg
