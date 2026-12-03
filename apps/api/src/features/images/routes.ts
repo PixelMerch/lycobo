@@ -11,6 +11,7 @@ import { ImageRepositoryError, VariationError, WalletError } from "@lycoboai/db"
 import { type Context, Hono } from "hono";
 import { enterprisePrincipal } from "../auth/principal";
 import { ModerationError } from "../moderation/service";
+import { registerSiteCheckoutRedirect } from "../wallet/checkout-redirect";
 import { registerImageWallet } from "../wallet/wallet-routes";
 import { registerImageAssetDelivery, registerImageAssetLibrary } from "./assets/asset-routes";
 import { imageDeliveries } from "./assets/delivery";
@@ -125,6 +126,7 @@ export function imageRoutes(deps: ImageApiDependencies) {
   app.get("/credit-pricing", (c) =>
     c.json({ offerEnd: deps.checkout?.offerEnd ?? defaultCreditOfferEnd }),
   );
+  registerSiteCheckoutRedirect(app, deps);
   registerAutomationReferenceUpload(app, deps);
   registerAutomationTaskDownloads(app, deps);
   app.use("*", async (c, next) => {
