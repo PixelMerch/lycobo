@@ -41,7 +41,6 @@ export function PublicSiteHeader({
       <header
         className="site-header home-header public-site-header"
         data-dark=""
-        data-header-glass={inspiration ? "" : undefined}
         data-signed-in={!!account || undefined}
         data-reading={!inspiration || undefined}
       >
