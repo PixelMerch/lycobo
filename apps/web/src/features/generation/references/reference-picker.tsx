@@ -25,7 +25,7 @@ const ImageViewer = lazy(() =>
   })),
 );
 
-/** 删除图片引用，并按新顺序调整后续引用的编号。 */
+/** 删除指定图片的提示词引用，并按剩余图片顺序调整编号。 */
 function promptAfterReferenceRemoval(prompt: string, removedNumber: number) {
   return prompt
     .replace(new RegExp(`@图片${removedNumber}(?!\\d)`, "g"), "")
@@ -36,6 +36,8 @@ function promptAfterReferenceRemoval(prompt: string, removedNumber: number) {
     .replace(/[ \t]{2,}/g, " ")
     .replace(/^[ \t]+/gm, "");
 }
+
+/** 清空参考图时删除提示词里的图片编号。 */
 function promptWithoutReferences(prompt: string) {
   return prompt
     .replace(/@图片[1-9]\d*/g, "")
@@ -56,6 +58,7 @@ type PickerProps = {
   isRequired?: boolean;
   showCount?: boolean;
   disabled?: boolean;
+  onReadingChange?: (reading: boolean) => void;
   references: Draft["references"];
 } & (
   | { model: ModelId; prompt?: never; onChange?: never }
@@ -117,6 +120,7 @@ export function ReferencePicker({
   openRef,
   prompt = "",
   onChange,
+  onReadingChange,
 }: PickerProps) {
   const {
     requireLogin,
@@ -129,7 +133,7 @@ export function ReferencePicker({
     currentDraft,
     change,
     readFiles,
-  } = useReferencePicker({ model, references, prompt, onChange, disabled, limit });
+  } = useReferencePicker({ model, references, prompt, onChange, onReadingChange, disabled, limit });
   const t = useMessages(referencesMessages);
   const addText = addLabel ?? (compact ? t.uploadProduct : t.addImages);
   const openFiles = () => {
@@ -264,6 +268,7 @@ function useReferencePicker({
   references,
   prompt,
   onChange,
+  onReadingChange,
   disabled,
   limit,
 }: {
@@ -271,6 +276,7 @@ function useReferencePicker({
   references: ReferenceImage[];
   prompt: string;
   onChange: PickerProps["onChange"];
+  onReadingChange: PickerProps["onReadingChange"];
   disabled: boolean;
   limit: number;
 }) {
@@ -278,6 +284,20 @@ function useReferencePicker({
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState("");
   const [reading, setReading] = useState(false);
+  const activeRead = useRef<symbol | null>(null);
+  const callbacks = useRef({ onChange, onReadingChange });
+  useLayoutEffect(() => {
+    callbacks.current = { onChange, onReadingChange };
+  }, [onChange, onReadingChange]);
+  useLayoutEffect(
+    () => () => {
+      // 返回详情或关闭面板时忽略尚未解码的文件，避免覆盖已丢弃的草稿。
+      if (!activeRead.current) return;
+      activeRead.current = null;
+      callbacks.current.onReadingChange?.(false);
+    },
+    [],
+  );
   const [preview, setPreview] = useState<number | null>(null);
   const updateDraft = useStudioStore((s) => s.updateDraft);
   const latestDraft = useRef({ references, prompt });
@@ -289,7 +309,7 @@ function useReferencePicker({
     model !== undefined ? useStudioStore.getState().drafts[model] : latestDraft.current;
   function change(next: ReferenceImage[], text: string) {
     if (model !== undefined) updateDraft(model, { references: next, prompt: text });
-    else onChange?.(next, text);
+    else callbacks.current.onChange?.(next, text);
   }
   function appendImages(current: ReferenceImage[], unique: ReferenceImage[], duplicates: number) {
     if (duplicates > 0) toast.warning(currentMessages(referencesMessages).duplicatesFiltered);
@@ -300,28 +320,41 @@ function useReferencePicker({
     }
     change([...current, ...unique], currentDraft()?.prompt ?? "");
   }
+  function finishRead(read: symbol) {
+    if (activeRead.current !== read) return;
+    activeRead.current = null;
+    setReading(false);
+    callbacks.current.onReadingChange?.(false);
+    clearReferenceInput(input.current);
+  }
+  function reportReadError(read: symbol, error: unknown) {
+    if (activeRead.current !== read) return;
+    setError(
+      error instanceof Error ? error.message : currentMessages(referencesMessages).unreadable,
+    );
+  }
   async function readFiles(files: File[]) {
-    const unavailable = reading || disabled;
-    if (!requireLogin() || unavailable) return;
+    if (!requireLogin() || activeRead.current || disabled || !files.length) return;
     const issue = referenceFileError(files);
     if (issue) {
       setError(issue);
       return;
     }
+    const read = Symbol();
+    activeRead.current = read;
     setReading(true);
+    callbacks.current.onReadingChange?.(true);
     setError("");
     try {
       const images = await readReferenceImages(files);
+      if (activeRead.current !== read) return;
       const current = currentDraft()?.references ?? [];
       const { unique, duplicates } = uniqueReferenceImages(current, images);
       appendImages(current, unique, duplicates);
     } catch (error) {
-      setError(
-        error instanceof Error ? error.message : currentMessages(referencesMessages).unreadable,
-      );
+      reportReadError(read, error);
     } finally {
-      setReading(false);
-      clearReferenceInput(input.current);
+      finishRead(read);
     }
   }
   return {

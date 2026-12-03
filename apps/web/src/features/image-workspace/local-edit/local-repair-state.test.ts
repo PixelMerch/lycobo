@@ -43,4 +43,23 @@ describe("local repair image coordinates", () => {
     expect(repairOutput(1024, 768)).toEqual({ ratio: "4:3", resolution: "1.5K" });
     expect(repairOutput(4096, 4096)).toEqual({ ratio: "1:1", resolution: "4K" });
   });
+  it("numbers references per area while mapping them to the actual input order", () => {
+    const images = Array.from({ length: 5 }, (_, index) => ({
+      id: String(index),
+      src: "fixture",
+      name: "fixture",
+    }));
+    const prompt = repairPrompt(
+      [
+        { ...region, references: images.slice(0, 3) },
+        { ...region, id: "two", references: images.slice(3), prompt: "袖口改成 @图片2 的材质" },
+      ],
+      1024,
+      1024,
+    );
+    expect(prompt).toContain("基于第1张图片（原图）");
+    expect(prompt).toContain("区域 1 的参考图1（@图片1）是第2张图片");
+    expect(prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
+    expect(prompt).toContain("袖口改成 @图片2 的材质");
+  });
 });

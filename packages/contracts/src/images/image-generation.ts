@@ -27,6 +27,8 @@ export const publicImageResolutions = ["1.5K", "2K", "4K"] as const;
 export type ImageResolution = z.infer<typeof imageResolutionSchema>;
 export const imageQualitySchema = z.enum(["low", "medium", "high"]);
 export type ImageQuality = z.infer<typeof imageQualitySchema>;
+/** 局部编辑中除原图之外可添加的参考图数量。 */
+export const localEditReferenceLimit = 5;
 export const imageLocalEditSchema = z
   .strictObject({
     sourceAssetId: z.uuid(),
@@ -158,12 +160,13 @@ export const imageGenerationInputSchema = z
     if (
       input.localEdit &&
       (input.count !== 1 ||
-        input.referenceAssetIds.length !== 1 ||
+        input.referenceAssetIds.length > localEditReferenceLimit + 1 ||
         input.referenceAssetIds[0] !== input.localEdit.sourceAssetId)
     )
       ctx.addIssue({
         code: "custom",
-        message: "Local edits require exactly their source reference and one output",
+        message:
+          "Local edits require the source first, up to five other references, and one output",
       });
   });
 export type ImageGenerationInput = z.infer<typeof imageGenerationInputSchema>;

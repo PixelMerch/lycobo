@@ -109,11 +109,19 @@ it("validates persisted local edit lineage and original pixel bounds", () => {
     localEdit: { sourceAssetId: source, width: 100, height: 100, regions: [region] },
   };
   expect(imageGenerationInputSchema.parse(input).localEdit?.regions).toEqual([region]);
+  const references = Array.from({ length: 6 }, () => crypto.randomUUID());
+  const valid = [source, ...references.slice(0, 5)];
+  expect(
+    imageGenerationInputSchema.parse({ ...input, referenceAssetIds: valid }).referenceAssetIds,
+  ).toEqual(valid);
   expect(
     imageGenerationInputSchema.parse({ model: "gpt-image-2", prompt: "legacy" }),
   ).not.toHaveProperty("localEdit");
   for (const invalid of [
     { ...input, count: 2 },
+    { ...input, referenceAssetIds: [source, ...references] },
+    { ...input, referenceAssetIds: [references[0], source] },
+    { ...input, referenceAssetIds: [source, source] },
     { ...input, referenceAssetIds: [crypto.randomUUID()] },
     { ...input, localEdit: { ...input.localEdit, regions: [region, region] } },
     { ...input, localEdit: { ...input.localEdit, regions: [{ ...region, x: 90 }] } },

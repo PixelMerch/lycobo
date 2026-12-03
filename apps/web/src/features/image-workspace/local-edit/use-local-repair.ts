@@ -1,4 +1,8 @@
-import { imageJobSchema, latestImageEditResponseSchema } from "@lycoboai/contracts";
+import {
+  imageJobSchema,
+  latestImageEditResponseSchema,
+  localEditReferenceLimit,
+} from "@lycoboai/contracts";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { currentMessages } from "../../../i18n/messages";
@@ -13,6 +17,7 @@ import {
   usePendingSubmission,
 } from "../../generation/generation-client";
 import { modelCapabilities, supportsReferences } from "../../generation/models/model-capabilities";
+import type { ReferenceImage } from "../../generation/studio-state";
 import type { PreviewImage } from "../image-preview";
 import { imageWorkspaceMessages } from "../image-workspace-messages";
 import {
@@ -46,10 +51,13 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
     inputsReady,
   } = useRepairTasks(source.id, imageError);
   const [tool, setTool] = useState(initialTool);
+  const [readingRegion, setReadingRegion] = useState<string | null>(null);
+  const referenceCount = repairReferenceCount(draft.regions);
   const width = source.width ?? image?.naturalWidth ?? 1;
   const height = source.height ?? image?.naturalHeight ?? 1;
   const output = repairOutput(width, height);
   const capabilities = modelCapabilities(models.data, repairModel, "local-edit");
+  const referenceLimit = sharedReferenceLimit(capabilities?.maxReferences);
   // 待确认任务重放已保存的请求，不受新任务的模型能力限制。
   const available =
     inputsReady &&
@@ -59,17 +67,15 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
   // 新任务至少需要一个选区，且每个选区都要填写修改说明。
   const canGenerate =
     ownPending ||
-    (draft.regions.length > 0 && draft.regions.every((region) => region.prompt.trim().length > 0));
+    (!readingRegion &&
+      referenceCount <= referenceLimit &&
+      draft.regions.length > 0 &&
+      draft.regions.every((region) => region.prompt.trim().length > 0));
   const { change, undo, redo, resetHistory, canUndo, canRedo } = useRepairHistory(
     draft.regions,
     locked,
     (patch) => update(key, patch),
   );
-  const select = (id: string) => {
-    setSelected(id);
-    if (window.matchMedia("(min-width: 768px)").matches)
-      document.getElementById(`repair-region-${id}`)?.scrollIntoView({ block: "nearest" });
-  };
   const add = () => {
     const region = defaultRepairRegion(width, height);
     change([...draft.regions, region]);
@@ -110,6 +116,11 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
     pending,
     ownPending,
     canGenerate,
+    referenceLimit,
+    referenceCount,
+    changeReferences: regionReferenceChange(key, referenceLimit, change),
+    readingRegion,
+    setReadingRegion,
     job,
     result,
     generate,
@@ -118,7 +129,7 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
     tool,
     setTool,
     change,
-    select,
+    select: (id: string) => selectRepairRegion(id, setSelected),
     add,
     submit,
     undo,
@@ -128,6 +139,38 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
   };
 }
 export type LocalRepairEditor = ReturnType<typeof useLocalRepair>;
+
+function repairReferenceCount(regions: RepairRegion[]) {
+  return regions.reduce((total, region) => total + (region.references?.length ?? 0), 0);
+}
+
+function sharedReferenceLimit(maxReferences = 1) {
+  // 渠道的输入上限包含原图，所有区域共享剩余名额。
+  return Math.min(localEditReferenceLimit, Math.max(0, maxReferences - 1));
+}
+
+function selectRepairRegion(id: string, setSelected: (id: string) => void) {
+  setSelected(id);
+  if (window.matchMedia("(min-width: 768px)").matches)
+    document.getElementById(`repair-region-${id}`)?.scrollIntoView({ block: "nearest" });
+}
+
+function regionReferenceChange(
+  key: string,
+  referenceLimit: number,
+  change: (regions: RepairRegion[]) => void,
+) {
+  return (regionId: string, references: ReferenceImage[], prompt: string) => {
+    // 解码期间其他区域的草稿可能已变化，从最新状态计算整次编辑的剩余容量。
+    const regions = useRepairDrafts.getState().drafts[key]?.regions ?? [];
+    const region = regions.find(({ id }) => id === regionId);
+    if (!region) return;
+    const before = region.references?.length ?? 0;
+    const total = repairReferenceCount(regions);
+    if (references.length > before && total - before + references.length > referenceLimit) return;
+    change(regions.map((item) => (item.id === regionId ? { ...item, references, prompt } : item)));
+  };
+}
 
 function useRepairImage(assetId: string) {
   const [image, setImage] = useState<HTMLImageElement | null>(null);
@@ -214,7 +257,13 @@ function useRepairSubmission({
       const submitted = await generate.mutateAsync({
         model: repairModel,
         source: `repair:${assetId}`,
-        localEdit: { sourceAssetId: assetId, width, height, regions: regions },
+        localEdit: {
+          sourceAssetId: assetId,
+          width,
+          height,
+          // 任务快照只保存选区参数；参考图经过共享上传后按区域顺序写入素材 ID。
+          regions: regions.map(({ references: _references, ...region }) => region),
+        },
         draft: {
           prompt,
           references: [
@@ -224,6 +273,7 @@ function useRepairSubmission({
               name: currentMessages(imageWorkspaceMessages).original,
               src: assetContentUrl(assetId),
             },
+            ...regions.flatMap((region) => region.references ?? []),
           ],
           ratio: output.ratio,
           resolution: output.resolution,

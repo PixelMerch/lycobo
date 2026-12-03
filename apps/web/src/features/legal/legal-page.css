@@ -1,9 +1,6 @@
-/* 法律阅读区统一黑底灰白文字，目录与正文分栏，不使用品牌色光晕。 */
+/* 政策阅读区沿用页面底色和灰白文字，目录与正文分栏。 */
 html:has(.legal-page) {
   scroll-behavior: smooth;
-}
-body:has(.legal-page) {
-  background: #000;
 }
 .main-content:has(> .legal-page) {
   padding: 0;
@@ -12,7 +9,6 @@ body:has(.legal-page) {
   display: flex;
   flex-direction: column;
   min-height: calc(100dvh - var(--header-height));
-  background: #000;
 }
 .legal-layout {
   display: grid;

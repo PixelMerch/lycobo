@@ -58,7 +58,7 @@ async function configuredReferences(
   if (deliver && fixedFluxPort && snapshot.adapter === "fluxport-images" && usesSunburst) {
     try {
       const urls = await mapProviderReferences(job, deps.repository, (asset) =>
-        deliver(asset, !!job.input.localEdit),
+        deliver(asset, asset.id === job.input.localEdit?.sourceAssetId),
       );
       return { bytes: [], urls };
     } catch {

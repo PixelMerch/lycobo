@@ -1,4 +1,8 @@
-import { type imageModelsResponseSchema, publicImageModel } from "@lycoboai/contracts";
+import {
+  type imageModelsResponseSchema,
+  localEditReferenceLimit,
+  publicImageModel,
+} from "@lycoboai/contracts";
 
 type ModelsResponse = ReturnType<typeof imageModelsResponseSchema.parse>;
 
@@ -15,6 +19,7 @@ export function modelCapabilities(
     candidates?.find((entry) => entry.id === publicImageModel(model));
   if (!match) return undefined;
   let defaultMaxReferences = tool === "textile-set" ? 6 : 5;
+  if (tool === "local-edit") defaultMaxReferences = localEditReferenceLimit + 1;
   if (tool === "replica") defaultMaxReferences = 11;
   return {
     enabledResolutions: match.enabledResolutions,
