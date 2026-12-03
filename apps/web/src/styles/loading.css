@@ -8,7 +8,7 @@
 .public-page-fallback {
   min-height: 100vh;
   padding: clamp(24px, 6vw, 72px) max(24px, calc((100% - 720px) / 2));
-  background: #0b0b0b;
+  background: var(--studio-canvas, #121212);
   color: #f5f5f5;
   font:
     1rem / 1.65 system-ui,
