@@ -6,8 +6,6 @@
   position: sticky;
   z-index: 15;
   height: var(--header-height);
-}
-.site-header.home-header.public-site-header[data-reading="true"] {
   background: #000;
 }
 .public-site-header .public-site-category {
