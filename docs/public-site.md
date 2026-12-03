@@ -32,6 +32,8 @@ pnpm exec wrangler deploy --config wrangler.site.jsonc --dry-run
 
 官网首页、政策页和工作台灵感库的页脚共用 `@lycoboai/site-content` 中的双语文案、导航、字标和样式。官网在当前语言页内导航，灵感库的示例、价格和 FAQ 链接到同语言的官网首页区块。
 
+官网和灵感库顶栏共用同一共享包中的品牌尺寸、菜单样式、文案和工具路径。灵感库的价格与 FAQ 指向同语言的官网首页区块，语言切换和登录后的工作台、积分及头像入口由工作台的会话控件管理。
+
 ### Meshy 录制回放
 
 Astro 本地开发的 [Meshy 预览入口](http://localhost:4321/meshy) 会打开独立的 `meshy.localhost`。回放直接读取 PageTake 导出的 HTML、素材及浏览器脚本，保留原始资源路径。默认读取同级项目 `../page-take/recordings/meshy/source`，也可用 `MESHY_RECORDING_DIR` 指定包含 `serve.mjs` 的目录。

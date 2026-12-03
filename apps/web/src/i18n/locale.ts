@@ -1,4 +1,5 @@
 import { type AccountLocale, accountLocales } from "@lycoboai/contracts";
+import { siteHeaderLanguageNames, siteHeaderLanguageShortNames } from "@lycoboai/site-content";
 
 /** 站点支持的界面语言，第一项是中文。 */
 export const locales = accountLocales;
@@ -7,10 +8,10 @@ export const locales = accountLocales;
 export type Locale = AccountLocale;
 
 /** 语言菜单里的名称：每种语言用它自己的文字书写，看不懂当前界面的人也能认出来。 */
-export const localeNames: Record<Locale, string> = { "zh-CN": "简体中文", en: "English" };
+export const localeNames = siteHeaderLanguageNames;
 
 /** 顶部栏语言入口上的短名称。 */
-export const localeShortNames: Record<Locale, string> = { "zh-CN": "中文", en: "EN" };
+export const localeShortNames = siteHeaderLanguageShortNames;
 
 /** 把存储里读到的值收窄成支持的语言；其他值一律视为没有保存过。 */
 export function parseLocale(value: unknown): Locale | null {

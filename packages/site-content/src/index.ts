@@ -10,5 +10,13 @@ export {
   siteFooterGroups,
   siteFooterMessages,
 } from "./site-footer";
+export {
+  siteHeaderBrand,
+  siteHeaderLanguageNames,
+  siteHeaderLanguageShortNames,
+  siteHeaderMessages,
+  siteHeaderNavigation,
+  siteToolPaths,
+} from "./site-header";
 export { sitePhotoExamples, sitePhotoUrl } from "./site-photos";
 export { termsMessages } from "./terms-messages";

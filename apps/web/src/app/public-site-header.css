@@ -1,128 +1,186 @@
-/* 公共页面共用顶栏布局。 */
-.topbar.public-site-header {
-  gap: 16px;
+/* 工作台公共顶栏使用官网的布局，在文档流中给分类栏留出高度。 */
+.studio-app > .home-skip {
+  z-index: 16;
 }
-/* 阅读区滚动到吸顶导航后方时，实色底板遮住正文与目录。 */
-.studio-app:has(.legal-page) > .topbar.public-site-header {
+.site-header.home-header.public-site-header {
+  position: sticky;
+  z-index: 15;
+  height: var(--header-height);
+}
+.site-header.home-header.public-site-header[data-reading="true"] {
   background: #000;
 }
-.topbar.public-site-header[data-scrolled="true"] {
-  height: var(--header-height);
-  margin-bottom: 0;
-}
-.topbar.public-site-header[data-scrolled="true"]::before {
-  background: var(--site-header-scroll-background);
-  -webkit-backdrop-filter: var(--site-header-scroll-blur);
-  backdrop-filter: var(--site-header-scroll-blur);
-  box-shadow: none;
-}
-.public-site-brand-art {
-  position: relative;
-  display: block;
-  height: 100%;
-}
-.public-site-brand-art > img {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.public-site-desktop-nav .nav-row {
-  padding-inline: 12px;
-  border-radius: var(--control-radius);
-}
-.public-site-category {
+.public-site-header .public-site-category {
   position: relative;
 }
-/* 弹层挂在触发按钮内，宽度上限按视口计算。 */
-.public-site-category .topbar-menu {
-  width: max-content;
-  max-width: calc(100svw - 2 * var(--public-site-header-gutter));
-  overscroll-behavior-y: auto; /* 滚轮到菜单边界时继续滚动正文。 */
+.public-site-header .home-header-control {
+  color: inherit;
+  font-family: inherit;
+  line-height: inherit;
 }
-.public-site-category .topbar-menu-item {
-  white-space: nowrap;
+.public-site-header .home-header-control[aria-expanded="true"] .home-header-chevron {
+  rotate: 180deg;
+}
+.public-site-header .landing-header-controls {
+  --landing-control-gap: 4px;
+  --landing-control-color: inherit;
+  --landing-control-hover-color: #fff;
+  --landing-text-control-padding: 11px;
+  --site-header-button-fill: transparent;
+  --site-header-nav-hover-fill: var(--home-header-control-hover);
+}
+.public-site-header .landing-header-controls :is(.language-trigger, .header-creation-guide.link) {
+  border-radius: var(--home-header-control-radius);
+  font-family: inherit;
+  font-weight: 600;
 }
 .public-site-header
-  .public-site-desktop-nav
-  .nav-row:is(:hover, [data-hovered="true"], [aria-expanded="true"], :focus-visible) {
-  background-color: var(--site-header-button-fill);
+  .landing-header-controls
+  :is(.language-trigger, .header-creation-guide.link)::before {
+  height: 44px;
+  width: 100%;
 }
-@media (max-width: 1159px) {
-  .studio-app:has(.legal-page) > .public-site-header .mobile-menu {
-    display: inline-flex;
-    flex: none;
-  }
-  .studio-app:has(.legal-page) > .public-site-header .public-site-desktop-nav {
-    display: none;
-  }
+.public-site-header .landing-account-controls {
+  --site-header-button-fill: #ffffff14;
 }
-.public-site-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  margin-inline-start: auto;
+.public-site-header .landing-account-controls .account-avatar {
+  border-radius: var(--control-radius);
 }
-.public-site-start.link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  height: var(--control-height-md);
-  padding-inline: var(--control-padding-md);
-  border-radius: 999px;
-  background: #f2f2f2;
-  color: var(--studio-canvas);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  white-space: nowrap;
+.public-site-header .landing-language-control .language-trigger-chevron {
+  scale: none;
 }
-.studio-app:has(:is(.inspiration-library, .legal-page)) > .topbar.public-site-header {
-  .public-site-brand-art {
-    --site-brand-wordmark-offset: 0%;
-  }
-  .public-site-start.link {
-    border-radius: var(--control-radius);
-  }
+.public-site-header
+  .home-header-panel:is(
+    .public-site-tool-popover,
+    .public-site-language-popover,
+    .public-site-mobile-panel
+  ) {
+  --glass-tint: var(--home-header-panel-tint);
+  --glass-fill: linear-gradient(transparent, transparent);
+  --glass-blur: blur(24px) saturate(1.1) brightness(0.72);
+  width: max-content;
+  max-width: calc(100svw - 24px);
+  border: 0;
 }
-@media (hover: hover) and (pointer: fine) {
-  .public-site-start.link:hover {
-    background: #d4d4d4;
-    text-decoration: none;
-  }
+.public-site-header .home-header-panel [role="menuitemradio"] {
+  padding-inline: 11px;
+  min-height: 44px;
+  border-radius: var(--home-header-control-radius);
+  font: inherit;
+  font-weight: 500;
 }
-.public-site-mobile-nav .nav-row {
-  white-space: normal;
+.public-site-header .home-header-menu-item:is([data-hovered="true"], [data-focused="true"]),
+.public-site-header
+  .home-header-panel
+  [role="menuitemradio"]:is([data-hovered="true"], [data-focused="true"], [aria-checked="true"]) {
+  background: var(--home-header-panel-hover);
 }
-.public-site-mobile-nav .disclosure__trigger {
+.public-site-header .home-mobile-menu .mobile-menu {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.public-site-header .home-mobile-menu .mobile-menu:is(:hover, [aria-expanded="true"]) {
+  background: var(--home-header-control-hover);
+}
+.public-site-header .home-header-panel.public-site-mobile-panel {
+  width: min(282px, calc(100svw - 24px));
+  max-height: calc(100svh - var(--home-header-height) - 12px);
+  overflow: auto;
+}
+.public-site-header .public-site-mobile-panel .popover__dialog {
+  padding: 0;
+}
+.public-site-header .public-site-mobile-panel .home-mobile-nav {
+  position: static;
+  display: grid;
+  width: 100%;
+  max-height: none;
+}
+.public-site-header .public-site-mobile-nav :is(.disclosure, .disclosure-group) {
+  background: transparent;
+}
+.public-site-header .public-site-mobile-nav .disclosure__trigger {
+  width: 100%;
   justify-content: space-between;
 }
-@media (max-width: 1023px) {
-  .topbar.public-site-header {
-    gap: 6px;
-  }
-  .public-site-header .mobile-menu {
-    display: inline-flex;
-    flex: none;
-  }
-  .public-site-header .public-site-desktop-nav {
-    display: none;
-  }
-}
 @media (max-width: 1279px) {
-  .public-site-header[data-signed-in="true"] .mobile-menu {
-    display: inline-flex;
-    flex: none;
-  }
-  .public-site-header[data-signed-in="true"] .public-site-desktop-nav {
-    display: none;
-  }
-}
-@media (max-width: 767px) {
-  .public-site-actions {
+  .site-header.home-header.public-site-header[data-signed-in="true"] {
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 4px;
   }
-  .public-site-header .landing-account-controls .account-header {
-    display: flex;
+  .public-site-header[data-signed-in="true"] .home-header-nav {
+    display: none;
+  }
+  .public-site-header[data-signed-in="true"] .home-mobile-menu {
+    display: block;
+  }
+}
+@media (max-width: 1159px) {
+  .site-header.home-header.public-site-header[data-reading="true"] {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px;
+  }
+  .public-site-header[data-reading="true"] .home-header-nav {
+    display: none;
+  }
+  .public-site-header[data-reading="true"] .home-mobile-menu {
+    display: block;
+  }
+}
+@media (max-width: 1040px) {
+  .public-site-header .landing-language-control {
+    flex-basis: 44px;
+  }
+  .public-site-header .landing-language-control .language-trigger {
+    width: 44px;
+    padding: 0;
+  }
+  .public-site-header
+    .landing-language-control
+    .language-trigger
+    :is(.language-trigger-name, .language-trigger-chevron) {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .public-site-header .header-credit-purchase.button {
+    display: none;
+  }
+  .public-site-header .landing-header-controls .header-credits {
+    max-width: 68px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 410px) {
+  .public-site-header .landing-header-controls .header-creation-guide.link {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .public-site-header[data-signed-in="true"] .landing-header-controls {
+    gap: 2px;
+  }
+  .public-site-header .landing-account-controls .header-credits {
+    width: 44px;
+    justify-content: center;
+  }
+  .public-site-header .header-credits-value {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .public-site-header
+    .home-header-panel:is(
+      .public-site-tool-popover,
+      .public-site-language-popover,
+      .public-site-mobile-panel
+    ) {
+    --glass-tint: #2b2b2b;
+    --glass-blur: none;
   }
 }

@@ -97,12 +97,17 @@ export function StudioShell() {
           account={session.data}
           accountPending={session.isPending}
           showStartCreating={!session.isPending && !signedIn}
+          inspiration={pathname === inspirationLibraryPath}
         />
       )}
       {!publicNavigation && !workspace && (
         <StudioHeader account={session.data} accountPending={session.isPending} />
       )}
-      <main className="main-content">
+      <main
+        className="main-content"
+        id={publicNavigation ? "main-content" : undefined}
+        tabIndex={publicNavigation ? -1 : undefined}
+      >
         <Outlet />
       </main>
       <RealtimeEvents />

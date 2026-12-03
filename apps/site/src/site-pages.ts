@@ -5,6 +5,8 @@ import {
   refundMessages,
   siteFeatureLabels,
   siteFooterMessages,
+  siteHeaderMessages,
+  siteToolPaths,
   termsMessages,
 } from "@lycoboai/site-content";
 import { creationGuideMessages } from "./creation-guide-content";
@@ -15,7 +17,7 @@ export type SiteLocale = (typeof locales)[number];
 
 export const features = {
   "product-main-image": {
-    tool: "/dashboard/commerce/create",
+    tool: siteToolPaths.create,
     image: "/studio/tool-heroes/running-shoe-studio.webp",
     en: [
       siteFeatureLabels.en["product-main-image"],
@@ -27,7 +29,7 @@ export const features = {
     ],
   },
   "product-image-set": {
-    tool: "/dashboard/commerce/smart-variation",
+    tool: siteToolPaths.variation,
     image: "/studio/tool-heroes/image-set-backpack.webp",
     en: [
       siteFeatureLabels.en["product-image-set"],
@@ -39,7 +41,7 @@ export const features = {
     ],
   },
   "style-match": {
-    tool: "/dashboard/commerce/replica",
+    tool: siteToolPaths.replica,
     image: "/studio/tool-heroes/style-match-headphones.webp",
     en: [
       siteFeatureLabels.en["style-match"],
@@ -51,7 +53,7 @@ export const features = {
     ],
   },
   "textile-variations": {
-    tool: "/dashboard/commerce/textile-set",
+    tool: siteToolPaths.textile,
     image: "/landing/comforter-studio.webp",
     en: [
       siteFeatureLabels.en["textile-variations"],
@@ -91,7 +93,7 @@ export type PolicySlug = (typeof policySlugs)[number];
 export const copy = {
   en: {
     home: "AI creative studio",
-    tools: "Product Images",
+    tools: siteHeaderMessages.en.tools,
     pricing: siteFooterMessages.en.pricing,
     pricingDescription: `Buy credits in one-time packs for image generation and editing. Each image uses ${imageUnitCredits} credits.`,
     regularPrices: "Standard pack prices",
@@ -101,10 +103,10 @@ export const copy = {
     faq: "Frequently asked questions",
     faqDescription:
       "Learn how to choose reference photos, plan product image sets, and use credits in Lycobo.",
-    workspace: "Open workspace",
+    workspace: siteHeaderMessages.en.workspace,
     start: siteFooterMessages.en.start,
     language: "简体中文",
-    navigation: "Main navigation",
+    navigation: siteHeaderMessages.en.navigation,
     legal: legalMessages.en,
     examples: siteFooterMessages.en.examples,
     questions: [
@@ -146,7 +148,7 @@ export const copy = {
   },
   "zh-CN": {
     home: "AI 素材创作平台",
-    tools: "商品图片",
+    tools: siteHeaderMessages["zh-CN"].tools,
     pricing: siteFooterMessages["zh-CN"].pricing,
     pricingDescription: `一次性购买积分，用于图片生成和编辑。每张图消耗 ${imageUnitCredits} 积分。`,
     regularPrices: "积分包常规价格",
@@ -155,10 +157,10 @@ export const copy = {
     topUp: "选择积分包",
     faq: "常见问题",
     faqDescription: "了解如何选参考图、规划商品套图，以及 Lycobo 积分如何使用。",
-    workspace: "进入工作台",
+    workspace: siteHeaderMessages["zh-CN"].workspace,
     start: siteFooterMessages["zh-CN"].start,
     language: "English",
-    navigation: "主导航",
+    navigation: siteHeaderMessages["zh-CN"].navigation,
     legal: legalMessages["zh-CN"],
     examples: siteFooterMessages["zh-CN"].examples,
     questions: [
@@ -221,7 +223,7 @@ export function pageDetails(locale: SiteLocale, slug?: SiteSlug) {
   const policy = policySlugs.find((name) => name === slug);
   if (policy) return [policies[policy][locale].title, policies[policy][locale].intro] as const;
   if (slug === "creation-guide")
-    return [homeCopy[locale].header.guide, creationGuideMessages[locale].intro] as const;
+    return [siteHeaderMessages[locale].guide, creationGuideMessages[locale].intro] as const;
   if (slug === "pricing") return [t.pricing, t.pricingDescription] as const;
   if (slug === "faq") return [t.faq, t.faqDescription] as const;
   return [t.home, homeCopy[locale].seoDescription] as const;

@@ -12,13 +12,16 @@
   transform: translateY(-150%);
   border-radius: 8px;
   background: #fff;
-  color: var(--home-ink);
+  color: var(--brand-accent-ink);
 }
 .home-skip:focus {
   transform: none;
 }
 
 .site-header.home-header {
+  --home-control-height: 44px;
+  --home-header-height: 60px;
+  --home-header-control-radius: 9px;
   --home-header-inset: 12px;
   --home-nav-padding: 11px;
   --home-header-control-hover: #ffffff14;
@@ -41,33 +44,48 @@
   box-sizing: border-box;
   padding: 7px var(--home-header-inset);
   background: transparent;
-  color: var(--home-hero-ink);
+  color: #f5f7ee;
   color-scheme: dark;
+  align-items: center;
+  font:
+    14px / 1.5 system-ui,
+    sans-serif;
 }
 
 .home-header .home-header-nav {
+  display: flex;
+  align-items: center;
   flex-wrap: nowrap;
   gap: 2px;
 }
 .home-header .home-header-actions {
+  display: flex;
   flex-wrap: nowrap;
   justify-content: flex-end;
   align-items: center;
   gap: 4px;
 }
-.home-header :is(a, summary):focus-visible {
-  outline-color: currentColor;
+.home-header :is(a, summary, button):focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 .home-header-control,
-.home-header-links a {
+.home-header-links a,
+.home-header-menu-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  box-sizing: border-box;
+  min-height: var(--home-control-height);
   padding-inline: 11px;
-  border-radius: 9px;
+  border-radius: var(--home-header-control-radius);
   white-space: nowrap;
   font-weight: 600;
+}
+.home-header :where(a) {
+  min-height: var(--home-control-height);
+  color: inherit;
+  text-decoration: none;
 }
 .home-header-nav .home-header-control {
   padding-inline: var(--home-nav-padding);
@@ -105,7 +123,7 @@
 .home-header a:hover {
   text-decoration: none;
 }
-.home-header-control:hover,
+.home-header-control:is(:hover, [aria-expanded="true"]),
 .home-header details[open] > summary {
   background: var(--home-header-control-hover);
 }
@@ -160,7 +178,8 @@
 .home-header-panel details[open] > summary {
   background: var(--home-header-panel-hover);
 }
-.home-header-links a {
+.home-header-links a,
+.home-header-menu-item {
   display: flex;
   gap: 9px;
   font-size: 14px;
@@ -171,14 +190,27 @@
   color: #e0e1de;
 }
 .home-header-actions > .home-header-start {
-  background: var(--home-hero-ink);
-  color: var(--home-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding-inline: 20px;
+  border-radius: 12px;
+  background: #f5f7ee;
+  color: var(--brand-accent-ink);
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
 }
 .home-header-actions > .home-header-start:hover {
   background: #fff;
 }
 .home-header .home-brand {
   justify-self: start;
+}
+.home-header .wordmark {
+  display: block;
+  object-fit: contain;
 }
 .home-header[data-dark] {
   --home-header-control-hover: #ffffff18;
@@ -187,7 +219,7 @@
   color: #f2f2f2;
 }
 /* 顶栏单独采样背景，让悬浮面板能继续模糊下方的照片和正文。 */
-.home-page .home-header[data-dark]::before {
+.home-header[data-dark][data-header-glass]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -197,11 +229,11 @@
   -webkit-backdrop-filter: blur(20px) saturate(0.85);
   backdrop-filter: blur(20px) saturate(0.85);
 }
-.home-header[data-dark] .header-actions > .home-header-start {
-  background: var(--home-lime);
-  color: var(--home-ink);
+.home-header[data-dark] .home-header-actions > .home-header-start {
+  background: var(--brand-accent-lime);
+  color: var(--brand-accent-ink);
 }
-.home-header[data-dark] .header-actions > .home-header-start:hover {
+.home-header[data-dark] .home-header-actions > .home-header-start:hover {
   background: #e5ffba;
 }
 .home-mobile-menu {
@@ -213,7 +245,7 @@
   display: none;
 }
 @media (prefers-reduced-transparency: reduce) {
-  .home-page .home-header[data-dark]::before {
+  .home-header[data-dark][data-header-glass]::before {
     background: #191d17;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -274,11 +306,23 @@
     padding: 0 0 4px 12px;
   }
 }
-@media (max-width: 385px) {
+@media (max-width: 410px) {
   .home-header-actions > .home-header-guide {
     display: none;
   }
   .home-mobile-guide {
     display: inline-flex;
+  }
+}
+@media (max-width: 355px) {
+  .site-header.home-header {
+    --home-header-inset: 10px;
+    gap: 2px;
+  }
+  .home-header .home-header-actions {
+    gap: 2px;
+  }
+  .home-header-actions > .home-header-start {
+    padding-inline: 7px;
   }
 }
