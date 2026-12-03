@@ -57,9 +57,28 @@ describe("local repair image coordinates", () => {
       1024,
       1024,
     );
-    expect(prompt).toContain("基于第1张图片（原图）");
+    expect(prompt).toContain("第1张图片（原图）是唯一编辑底图");
     expect(prompt).toContain("区域 1 的参考图1（@图片1）是第2张图片");
     expect(prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
     expect(prompt).toContain("袖口改成 @图片2 的材质");
+  });
+  it("keeps a pattern transfer on the selected original surface instead of copying the reference scene", () => {
+    const prompt = repairPrompt(
+      [
+        {
+          ...region,
+          prompt: "在被子表面加上 @图片1 的圣诞节图案",
+          references: [{ id: "holiday", src: "fixture", name: "holiday" }],
+        },
+      ],
+      1254,
+      1254,
+    );
+    expect(prompt).toContain("第1张图片（原图）是唯一编辑底图");
+    expect(prompt).toContain("只修改框选范围内被明确指定的对象或表面");
+    expect(prompt).toContain("不要移入参考图的背景、构图或无关物品");
+    expect(prompt).toContain("让图案随原表面的透视、褶皱、纹理和光影贴合");
+    expect(prompt).toContain("在被子表面加上 @图片1 的圣诞节图案");
+    expect(prompt).toContain("区域 1 的参考图1（@图片1）是第2张图片");
   });
 });
