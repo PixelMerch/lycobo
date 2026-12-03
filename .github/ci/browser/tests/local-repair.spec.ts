@@ -242,6 +242,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted?.prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
   expect(submitted?.prompt).toContain("去掉脚袋，颜色参考 @图片1");
   expect(submitted?.prompt).toContain("将标题改成柔软舒适");
+  expect(submitted?.userPrompt).toBe("将标题改成柔软舒适@图片1\n去掉脚袋，颜色参考 @图片1");
   expect(submitted?.prompt).toContain("区域 2：");
   const firstRegion = String(submitted?.prompt).match(
     /区域 1：左上角 \((\d+), (\d+)\)，宽 (\d+)，高 (\d+)/,
@@ -258,6 +259,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await expect(generatingButton).toHaveAttribute("data-submit-state", "loading");
   await expect(generatingButton).toHaveText("正在生成");
   await expect(generatingButton.locator('[data-slot="spinner"]')).toBeVisible();
+  await expect(page.locator(".toast-region--bottom-end .toast")).toHaveCount(0);
   await new Promise((resolve) => setTimeout(resolve, 6500));
   expect(details).toBe(1);
   completed = true;
@@ -599,30 +601,42 @@ test("submitted repairs clear their draft and reopen without discard warnings wh
     latestJobId = jobId;
     return route.fulfill({ status: 202, json: apiFixture({ id: latestJobId, replayed: false }) });
   });
-  const openEditor = async () => {
-    await page.getByRole("button", { name: "打开素材库", exact: true }).click();
+  const openEditorFromLibrary = async () => {
     await page.getByRole("button", { name: "查看图片：原始商品图", exact: true }).click();
     await page.getByRole("button", { name: "局部编辑", exact: true }).click();
+  };
+  const openEditor = async () => {
+    await page.getByRole("button", { name: "打开素材库", exact: true }).click();
+    await openEditorFromLibrary();
   };
   await page.goto("/commerce/create");
   await openEditor();
   const viewer = page.getByRole("dialog", { name: "图片预览", exact: true });
   const prompt = viewer.getByRole("textbox", { name: "区域 1 修改说明", exact: true });
+  const notices = page.locator(".toast-region--bottom-end .toast");
   await expect(prompt).toHaveCount(0);
   await expect(viewer.getByRole("button", { name: "查看修改版", exact: true })).toBeVisible();
+  await expect(notices).toHaveCount(0);
   await viewer.getByRole("button", { name: "添加区域", exact: true }).click();
   await prompt.fill("改成绿色被子");
   await viewer.getByRole("button", { name: "立即生成", exact: true }).click();
   await expect.poll(() => latestJobId).toBe(jobId);
   await expect(prompt).toHaveCount(0);
   await expect(viewer.getByRole("button", { name: "立即生成", exact: true })).toBeDisabled();
+  await expect(notices).toHaveText("修改版已生成");
   await viewer.getByRole("button", { name: "关闭图片预览", exact: true }).click();
   await expect(viewer).toHaveCount(0);
   await expect(page.getByRole("dialog", { name: "退出局部编辑？", exact: true })).toHaveCount(0);
+  const viewEdited = viewer.getByRole("button", { name: "查看修改版", exact: true });
+  await openEditorFromLibrary();
+  await expect(viewEdited).toBeVisible();
+  await expect(notices).toHaveCount(0);
   await page.reload();
   await openEditor();
   await expect(prompt).toHaveCount(0);
-  await viewer.getByRole("button", { name: "查看修改版", exact: true }).click();
+  await expect(viewEdited).toBeVisible();
+  await expect(notices).toHaveCount(0);
+  await viewEdited.click();
   await expect(viewer).toHaveCount(0);
   await expect(page.locator(`#job-${jobId}`)).toContainText("WREPAIR02");
 });

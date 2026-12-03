@@ -9,7 +9,7 @@ import type { PreviewImage, PreviewMeta } from "./image-preview";
 import { ImagePreviewDetails } from "./image-preview-details";
 import { LocalRepairPanel } from "./local-edit/local-repair";
 import { RepairCanvas } from "./local-edit/repair-canvas";
-import { RepairNoticeRegion, useRepairNotice } from "./local-edit/repair-notice";
+import { RepairNoticeRegion } from "./local-edit/repair-notice";
 import { useLocalRepair } from "./local-edit/use-local-repair";
 import { PreviewCanvasToolbar } from "./preview-canvas-toolbar";
 import { PreviewDotGrid } from "./preview-dot-grid";
@@ -39,12 +39,6 @@ export default function PreviewWorkspace({
   const locale = useLocale();
   const editor = useLocalRepair(source, repairing ? "rect" : "select");
   const { zoom, setZoom, wheelZoom } = usePreviewZoom();
-  /* 任务进度在右下角提示里播报，表单里只留输入和提交。 */
-  useRepairNotice({
-    jobId: editor.draft.jobId,
-    status: editor.job.data?.status,
-    succeeded: !!editor.result,
-  });
   const { stage, tool, pan, setPan, dragging, startPan, movePan, endPan } = usePreviewPan(
     editor.tool,
     repairing,
@@ -141,7 +135,7 @@ export default function PreviewWorkspace({
           onRepair={enterRepair}
         />
       )}
-      <RepairNoticeRegion />
+      <RepairNoticeRegion job={editor.noticeJob} />
     </>
   );
 }

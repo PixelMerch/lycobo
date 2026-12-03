@@ -28,7 +28,7 @@ describe("local repair image coordinates", () => {
     });
   });
   it("pairs each instruction with its original pixel rectangle without drawing annotations", () => {
-    const { prompt } = buildRepairInput(
+    const { prompt, userPrompt, references } = buildRepairInput(
       [region, { ...region, id: "two", x: 20, prompt: "修改标题" }],
       2048,
       1024,
@@ -37,6 +37,9 @@ describe("local repair image coordinates", () => {
     expect(prompt).toContain("区域 1：左上角 (100, 200)，宽 300，高 400。修改要求：去掉脚袋");
     expect(prompt).toContain("区域 2：左上角 (20, 200)，宽 300，高 400。修改要求：修改标题");
     expect(prompt).toContain("不要绘制选框、编号或批注文字");
+    expect(prompt).not.toMatch(/参考图|添加图案|褶皱/);
+    expect(userPrompt).toBe("去掉脚袋\n修改标题");
+    expect(references).toEqual([]);
   });
   it("uses the closest supported output ratio and source resolution tier", () => {
     expect(repairOutput(2048, 1024)).toEqual({ ratio: "2:1", resolution: "2K" });
@@ -82,12 +85,12 @@ describe("local repair image coordinates", () => {
     expect(prompt).toContain("区域 1 的参考图2（@图片2）是第3张图片");
     expect(prompt).toContain("区域 2 的参考图1（@图片1）是第3张图片");
   });
-  it("keeps a pattern transfer on the selected original surface instead of copying the reference scene", () => {
+  it("uses a reference only for the requested local change", () => {
     const { prompt } = buildRepairInput(
       [
         {
           ...region,
-          prompt: "在被子表面加上 @图片1 的圣诞节图案",
+          prompt: "只把线头修掉，线的颜色参考 @图片1",
           references: [{ id: "holiday", src: "fixture", name: "holiday" }],
         },
       ],
@@ -95,10 +98,10 @@ describe("local repair image coordinates", () => {
       1254,
     );
     expect(prompt).toContain("第1张图片（原图）是唯一编辑底图");
-    expect(prompt).toContain("只修改框选范围内被明确指定的对象或表面");
-    expect(prompt).toContain("不要移入参考图的背景、构图或无关物品");
-    expect(prompt).toContain("让图案随原表面的透视、褶皱、纹理和光影贴合");
-    expect(prompt).toContain("在被子表面加上 @图片1 的圣诞节图案");
+    expect(prompt).toContain("保留选区外画面及选区内未要求修改的内容");
+    expect(prompt).toContain("不要把参考图当作底图或带入无关内容");
+    expect(prompt).not.toMatch(/添加图案|褶皱/);
+    expect(prompt).toContain("只把线头修掉，线的颜色参考 @图片1");
     expect(prompt).toContain("区域 1 的参考图1（@图片1）是第2张图片");
   });
 });

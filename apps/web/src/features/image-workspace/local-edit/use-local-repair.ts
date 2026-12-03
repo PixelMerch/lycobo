@@ -31,7 +31,7 @@ import {
 
 const repairModel = "gpt-image-2.5";
 
-/** 管理局部编辑选区，并用专用模型提交新任务。 */
+/** 管理局部编辑选区，并跟踪当前预览提交的新任务。 */
 export function useLocalRepair(source: PreviewImage, initialTool = "select") {
   const { image, imageError } = useRepairImage(source.id);
   const {
@@ -50,6 +50,7 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
     locked,
     inputsReady,
   } = useRepairTasks(source.id, imageError);
+  const [submittedJobId, setSubmittedJobId] = useState<string>();
   const [tool, setTool] = useState(initialTool);
   const [readingRegion, setReadingRegion] = useState<string | null>(null);
   const referenceCount = repairReferenceCount(draft.regions);
@@ -98,6 +99,7 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
     height,
     output,
     onAccepted: (jobId) => {
+      setSubmittedJobId(jobId);
       update(key, { regions: [], jobId });
       setSelected(null);
       resetHistory();
@@ -122,6 +124,7 @@ export function useLocalRepair(source: PreviewImage, initialTool = "select") {
     readingRegion,
     setReadingRegion,
     job,
+    noticeJob: job.data?.id === submittedJobId ? job.data : undefined,
     result,
     generate,
     selected,
@@ -250,12 +253,13 @@ function useRepairSubmission({
   const submissionLock = useRef(false);
   return async () => {
     if (submissionLock.current || !ready) return false;
-    const { prompt, references } = buildRepairInput(regions, width, height);
+    const { prompt, userPrompt, references } = buildRepairInput(regions, width, height);
     if (!ownPending && prompt.length > 9000) return false;
     submissionLock.current = true;
     try {
       const submitted = await generate.mutateAsync({
         model: repairModel,
+        userPrompt,
         source: `repair:${assetId}`,
         localEdit: {
           sourceAssetId: assetId,

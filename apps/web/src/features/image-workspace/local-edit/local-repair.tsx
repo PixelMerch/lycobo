@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { DialogClose } from "../../../components/overlays/dialog-close";
 import { UiIcon } from "../../../components/ui-icon";
 import { GenerateButton } from "../../generation/composer/generate-button";
+import { userHistoryPrompt } from "../../generation/prompt-display";
 import type { PreviewImage } from "../image-preview";
 import { RepairRegionCard } from "./repair-region-card";
 import type { LocalRepairEditor } from "./use-local-repair";
@@ -183,7 +184,7 @@ function RepairResultButton({
             taskId: task.id,
             taskPublicId: task.public_id,
             model: task.model,
-            prompt: task.prompt,
+            prompt: userHistoryPrompt(task),
             createdAt: task.created_at,
             references: task.input?.referenceAssetIds ?? [sourceId],
           },
