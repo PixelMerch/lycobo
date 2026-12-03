@@ -30,6 +30,8 @@ pnpm exec wrangler deploy --config wrangler.site.jsonc --dry-run
 
 发布前检查首页、政策页、站点地图与抓取规则的首个 HTTP 响应。核对不存在的官网地址返回 404，旧任务记录的查询参数完整，豆包 MCP 保留原有响应和鉴权行为。MCP 验收可使用只读 `tools/list`，不提交付费任务。
 
+官网首页、政策页和工作台灵感库的页脚共用 `@lycoboai/site-content` 中的双语文案、导航、字标和样式。官网在当前语言页内导航，灵感库的示例、价格和 FAQ 链接到同语言的官网首页区块。
+
 ### Meshy 录制回放
 
 Astro 本地开发的 [Meshy 预览入口](http://localhost:4321/meshy) 会打开独立的 `meshy.localhost`。回放直接读取 PageTake 导出的 HTML、素材及浏览器脚本，保留原始资源路径。默认读取同级项目 `../page-take/recordings/meshy/source`，也可用 `MESHY_RECORDING_DIR` 指定包含 `serve.mjs` 的目录。

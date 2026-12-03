@@ -3,6 +3,8 @@ import {
   legalMessages,
   privacyMessages,
   refundMessages,
+  siteFeatureLabels,
+  siteFooterMessages,
   termsMessages,
 } from "@lycoboai/site-content";
 import { creationGuideMessages } from "./creation-guide-content";
@@ -16,37 +18,49 @@ export const features = {
     tool: "/dashboard/commerce/create",
     image: "/studio/tool-heroes/running-shoe-studio.webp",
     en: [
-      "Product Main Image",
+      siteFeatureLabels.en["product-main-image"],
       "Create white-background, studio, or lifestyle product photos from a reference image.",
     ],
-    "zh-CN": ["商品主图", "上传商品图，制作白底主图、棚拍图或商品场景图。"],
+    "zh-CN": [
+      siteFeatureLabels["zh-CN"]["product-main-image"],
+      "上传商品图，制作白底主图、棚拍图或商品场景图。",
+    ],
   },
   "product-image-set": {
     tool: "/dashboard/commerce/smart-variation",
     image: "/studio/tool-heroes/image-set-backpack.webp",
     en: [
-      "Product Image Set",
+      siteFeatureLabels.en["product-image-set"],
       "Plan each shot and generate a coordinated set of main images, lifestyle photos, and close-ups.",
     ],
-    "zh-CN": ["商品套图", "先规划每张图，再生成风格一致的商品主图、场景图和细节图。"],
+    "zh-CN": [
+      siteFeatureLabels["zh-CN"]["product-image-set"],
+      "先规划每张图，再生成风格一致的商品主图、场景图和细节图。",
+    ],
   },
   "style-match": {
     tool: "/dashboard/commerce/replica",
     image: "/studio/tool-heroes/style-match-headphones.webp",
     en: [
-      "Style Match",
+      siteFeatureLabels.en["style-match"],
       "Use a reference image to guide the framing, lighting, and color of your own product photos.",
     ],
-    "zh-CN": ["参考图风格匹配", "用参考图的构图、光线和色调重新展示自己的商品。"],
+    "zh-CN": [
+      siteFeatureLabels["zh-CN"]["style-match"],
+      "用参考图的构图、光线和色调重新展示自己的商品。",
+    ],
   },
   "textile-variations": {
     tool: "/dashboard/commerce/textile-set",
     image: "/landing/comforter-studio.webp",
     en: [
-      "Textile Variations",
+      siteFeatureLabels.en["textile-variations"],
       "Create front, overhead, and fabric-detail views for a bedding listing.",
     ],
-    "zh-CN": ["家纺套图", "为床品上架制作正面图、俯拍图和面料细节图。"],
+    "zh-CN": [
+      siteFeatureLabels["zh-CN"]["textile-variations"],
+      "为床品上架制作正面图、俯拍图和面料细节图。",
+    ],
   },
 } as const;
 
@@ -78,7 +92,7 @@ export const copy = {
   en: {
     home: "AI creative studio",
     tools: "Product Images",
-    pricing: "Pricing",
+    pricing: siteFooterMessages.en.pricing,
     pricingDescription: `Buy credits in one-time packs for image generation and editing. Each image uses ${imageUnitCredits} credits.`,
     regularPrices: "Standard pack prices",
     checkoutNote: "Current offers, taxes, and the final total appear at checkout.",
@@ -88,11 +102,11 @@ export const copy = {
     faqDescription:
       "Learn how to choose reference photos, plan product image sets, and use credits in Lycobo.",
     workspace: "Open workspace",
-    start: "Start creating",
+    start: siteFooterMessages.en.start,
     language: "简体中文",
     navigation: "Main navigation",
     legal: legalMessages.en,
-    examples: "Example product images",
+    examples: siteFooterMessages.en.examples,
     questions: [
       [
         "What can I create from one product photo?",
@@ -133,7 +147,7 @@ export const copy = {
   "zh-CN": {
     home: "AI 素材创作平台",
     tools: "商品图片",
-    pricing: "价格",
+    pricing: siteFooterMessages["zh-CN"].pricing,
     pricingDescription: `一次性购买积分，用于图片生成和编辑。每张图消耗 ${imageUnitCredits} 积分。`,
     regularPrices: "积分包常规价格",
     checkoutNote: "实际优惠、适用税费及付款金额以结账页为准。",
@@ -142,11 +156,11 @@ export const copy = {
     faq: "常见问题",
     faqDescription: "了解如何选参考图、规划商品套图，以及 Lycobo 积分如何使用。",
     workspace: "进入工作台",
-    start: "开始创作",
+    start: siteFooterMessages["zh-CN"].start,
     language: "English",
     navigation: "主导航",
     legal: legalMessages["zh-CN"],
-    examples: "商品图片示例",
+    examples: siteFooterMessages["zh-CN"].examples,
     questions: [
       [
         "一张商品图能做出哪些效果？",

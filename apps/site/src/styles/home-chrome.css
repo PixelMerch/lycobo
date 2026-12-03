@@ -55,8 +55,7 @@
   align-items: center;
   gap: 4px;
 }
-.home-header :is(a, summary):focus-visible,
-.home-footer a:focus-visible {
+.home-header :is(a, summary):focus-visible {
   outline-color: currentColor;
   outline-offset: 2px;
 }

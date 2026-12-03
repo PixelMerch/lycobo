@@ -4,5 +4,11 @@ export { legalMessages } from "./legal-messages";
 export { privacyMessages } from "./privacy-messages";
 export { refundMessages } from "./refund-messages";
 export { siteSupportEmail } from "./site-contact";
+export {
+  siteFeatureLabels,
+  siteFooterBrand,
+  siteFooterGroups,
+  siteFooterMessages,
+} from "./site-footer";
 export { sitePhotoExamples, sitePhotoUrl } from "./site-photos";
 export { termsMessages } from "./terms-messages";

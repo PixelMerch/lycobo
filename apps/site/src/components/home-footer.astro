@@ -1,8 +1,7 @@
 ---
-import { siteSupportEmail } from "@lycoboai/site-content";
-import { homeCopy } from "../home-content";
-import { appLink, copy, featureSlugs, features, type SiteLocale, type SiteSlug, sitePath } from "../site-pages";
-import "../styles/home-footer.css";
+import { siteFooterBrand, siteFooterGroups, siteFooterMessages, siteSupportEmail } from "@lycoboai/site-content";
+import { appLink, type SiteLocale, type SiteSlug, sitePath } from "../site-pages";
+import "@lycoboai/site-content/site-footer.css";
 
 /** 共用页脚：品牌说明、工具与资源导航、法律链接和随滚动升起的大字标。 */
 interface Props {
@@ -10,43 +9,32 @@ interface Props {
   slug?: SiteSlug;
 }
 const { locale, slug } = Astro.props;
-const homePath = slug ? sitePath(locale) : "";
-const home = homeCopy[locale];
-const t = copy[locale];
-const year = new Date().getFullYear();
+const homePath = sitePath(locale);
+const t = siteFooterMessages[locale];
 ---
 <footer class="home-footer" data-home-footer>
   <div class="home-footer-inner">
     <div class="home-footer-top">
       <div class="home-footer-brand">
-        <a class="home-brand" href={sitePath(locale)} aria-label="Lycobo"><img class="wordmark" src="/brand/lycobo-landing.svg" alt="Lycobo" width="112" height="33" loading="lazy" /></a>
-        <p>{home.footerDescription}</p>
-        <a class="home-button-primary home-footer-start" href={appLink(locale)}>{t.start}</a>
+        <a class="home-footer-logo" href={homePath}><img {...siteFooterBrand.logo} alt="Lycobo" loading="lazy" /></a>
+        <p>{t.description}</p>
+        <a class="home-footer-start" href={appLink(locale)}>{t.start}</a>
       </div>
-      <nav aria-label={home.footerTools}>
-        <h2>{home.footerTools}</h2>
-        {featureSlugs.map((key) => <a href={sitePath(locale, key)}>{features[key][locale][0]}</a>)}
-      </nav>
-      <nav aria-label={home.footerExplore}>
-        <h2>{home.footerExplore}</h2>
-        <a href={`${homePath}#examples`}>{t.examples}</a>
-        <a href={`${homePath}#pricing`}>{t.pricing}</a>
-        <a href={`${homePath}#questions`}>FAQ</a>
-      </nav>
-      <nav aria-label={t.legal.navigation}>
-        <h2>{t.legal.navigation}</h2>
-        <a href={sitePath(locale, "terms")} aria-current={slug === "terms" ? "page" : undefined}>{t.legal.names.terms}</a>
-        <a href={sitePath(locale, "privacy")} aria-current={slug === "privacy" ? "page" : undefined}>{t.legal.names.privacy}</a>
-        <a href={sitePath(locale, "refund-policy")} aria-current={slug === "refund-policy" ? "page" : undefined}>{t.legal.names.refunds}</a>
-      </nav>
+      {siteFooterGroups(locale).map(({ title, links }) => <nav aria-label={title}>
+        <h2>{title}</h2>
+        {links.map(({ path, label }) => <a
+          href={!slug && path.startsWith("#") ? path : homePath + path}
+          aria-current={path === `/${slug}` ? "page" : undefined}
+        >{label}</a>)}
+      </nav>)}
     </div>
     <div class="home-footer-bottom">
-      <p>© {year} Lycobo. {home.rights}</p>
+      <p>{t.copyright(new Date().getFullYear())}</p>
       <a class="home-footer-contact" href={`mailto:${siteSupportEmail}`}>{siteSupportEmail}</a>
     </div>
   </div>
   <div class="home-footer-mark" aria-hidden="true">
-    <img src="/brand/lycobo-footer-wordmark.svg" alt="" width="429" height="108" loading="lazy" data-footer-wordmark />
+    <img {...siteFooterBrand.wordmark} alt="" loading="lazy" data-footer-wordmark />
   </div>
 </footer>
 
