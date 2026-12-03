@@ -235,6 +235,10 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted?.prompt).toContain("区域 2：左上角 (307, 307)，宽 307，高 307");
   await viewer.getByRole("button", { name: "确认上次提交", exact: true }).click();
   await expect.poll(() => details).toBe(1);
+  const generatingButton = viewer.getByRole("button", { name: "正在生成", exact: true });
+  await expect(generatingButton).toHaveAttribute("data-submit-state", "loading");
+  await expect(generatingButton).toHaveText("正在生成");
+  await expect(generatingButton.locator('[data-slot="spinner"]')).toBeVisible();
   await new Promise((resolve) => setTimeout(resolve, 6500));
   expect(details).toBe(1);
   completed = true;

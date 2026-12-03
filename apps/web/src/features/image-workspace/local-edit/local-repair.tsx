@@ -134,6 +134,7 @@ export function LocalRepairPanel({
         <GenerateButton
           label={busy ? t.generating : submitLabel}
           submitting={generate.isPending}
+          processing={busy}
           submittingLabel={t.generating}
           isDisabled={
             !available ||

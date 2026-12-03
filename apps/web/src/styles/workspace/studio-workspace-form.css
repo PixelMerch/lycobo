@@ -208,7 +208,7 @@
   filter: brightness(1.04);
   box-shadow: var(--accent-glow);
 }
-.generation-submit.button:is(:disabled, [data-disabled="true"]) {
+.generation-submit.button:is(:disabled, [data-disabled="true"], [data-processing="true"]) {
   background: var(--fill-medium);
   color: #898989;
   filter: none;
@@ -218,7 +218,10 @@
   display: block;
 }
 /* 提交中保持原本亮度：HeroUI 会把进行中的按钮当作 aria-disabled 降低不透明度，这里恢复。 */
-.generation-submit.button:is([data-submitting="true"], [data-pending="true"]) {
+.generation-submit.button:not([data-processing="true"]):is(
+  [data-submitting="true"],
+  [data-pending="true"]
+) {
   background: var(--app-primary-gradient);
   color: var(--accent-foreground);
   filter: none;
