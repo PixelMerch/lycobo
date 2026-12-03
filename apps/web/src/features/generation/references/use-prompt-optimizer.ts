@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "../../../lib/toast";
 import { useRequireLogin } from "../../auth/login-prompt";
 import { refreshWithoutRealtime } from "../../realtime/availability";
@@ -19,17 +19,19 @@ function optimizationKey(attempt: Attempt | null, original: string, tool: Prompt
     : crypto.randomUUID();
 }
 
-/** Streams a rewrite into the field. The user's text comes back on stop, failure or undo. */
+/** 流式预览提示词润色，只有完整结果生效，停止或失败时保留原稿。 */
 export function usePromptOptimizer({
   value,
   onChange,
   maxLength,
   tool,
+  disabled = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   maxLength: number;
   tool: PromptOptimizeTool | undefined;
+  disabled?: boolean;
 }) {
   const client = useQueryClient();
   const requireLogin = useRequireLogin();
@@ -38,14 +40,26 @@ export function usePromptOptimizer({
   const retry = useRef<Attempt | null>(null);
   const [revision, setRevision] = useState<{ original: string; optimized: string } | null>(null);
   const controller = useRef<AbortController | null>(null);
+  const latest = useRef({ value, tool, disabled, onChange });
+  const canStart = !!tool && !running && !disabled && hasPromptDescription(value);
+  useLayoutEffect(() => {
+    latest.current = { value, tool, disabled, onChange };
+  }, [value, tool, disabled, onChange]);
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
     const attempt = retry.current;
     if (attempt && (attempt.original !== value || attempt.tool !== tool))
       controller.current?.abort();
   }, [tool, value]);
+  function applyResult(original: string, optimized: string, requestedTool: PromptOptimizeTool) {
+    // 区域外的草稿可能在等待时发生变化，用最新回调写回当前区域。
+    const current = latest.current;
+    if (current.value !== original || current.tool !== requestedTool || current.disabled) return;
+    current.onChange(optimized);
+    setRevision({ original, optimized });
+  }
   async function start() {
-    if (!tool || controller.current || !hasPromptDescription(value) || !requireLogin()) return;
+    if (!tool || !canStart || controller.current || !requireLogin()) return;
     const abort = new AbortController();
     const original = value;
     let preview = "";
@@ -69,8 +83,7 @@ export function usePromptOptimizer({
       const optimized = text.slice(0, maxLength);
       if (!optimized) throw new Error("EMPTY");
       retry.current = null;
-      onChange(optimized);
-      setRevision({ original, optimized });
+      applyResult(original, optimized, tool);
     } catch (error) {
       if (error instanceof PromptOptimizeRejected) retry.current = null;
       if (!abort.signal.aborted) toast.danger(promptOptimizeFailure(error));
@@ -84,9 +97,9 @@ export function usePromptOptimizer({
   return {
     running,
     preview,
-    canStart: !running && hasPromptDescription(value),
-    // Undo only applies to the rewrite itself; the user's later edits are theirs to keep.
-    canUndo: !running && revision?.optimized === value,
+    canStart,
+    // 仅撤销优化结果，保留用户之后手动修改的内容。
+    canUndo: !running && !disabled && revision?.optimized === value,
     start: () => void start(),
     stop: () => controller.current?.abort(),
     dismissUndo: () => setRevision(null),

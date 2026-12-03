@@ -1,5 +1,6 @@
 import { Button } from "@heroui/react";
 import { IconArrowLeft, IconPlus } from "@tabler/icons-react";
+import { useCallback, useState } from "react";
 import { DialogClose } from "../../../components/overlays/dialog-close";
 import { UiIcon } from "../../../components/ui-icon";
 import { GenerateButton } from "../../generation/composer/generate-button";
@@ -23,6 +24,11 @@ export function LocalRepairPanel({
   onPreview: (image: PreviewImage) => void;
 }) {
   const t = useMessages(imageWorkspaceMessages);
+  const [optimizingRegion, setOptimizingRegion] = useState<string | null>(null);
+  const onOptimizationChange = useCallback((id: string, running: boolean) => {
+    if (running) setOptimizingRegion(id);
+    else setOptimizingRegion((current) => (current === id ? null : current));
+  }, []);
   const {
     draft,
     image,
@@ -38,8 +44,6 @@ export function LocalRepairPanel({
     changeReferences,
     readingRegion,
     setReadingRegion,
-    job,
-    result,
     generate,
     selected,
     setSelected,
@@ -79,7 +83,16 @@ export function LocalRepairPanel({
             referenceLimit={
               (region.references?.length ?? 0) + Math.max(0, referenceLimit - referenceCount)
             }
-            referencesDisabled={locked || (readingRegion !== null && readingRegion !== region.id)}
+            referencesDisabled={
+              locked ||
+              optimizingRegion !== null ||
+              (readingRegion !== null && readingRegion !== region.id)
+            }
+            optimizationDisabled={
+              readingRegion !== null ||
+              (optimizingRegion !== null && optimizingRegion !== region.id)
+            }
+            onOptimizationChange={onOptimizationChange}
             onReferencesChange={(references, prompt) =>
               changeReferences(region.id, references, prompt)
             }
@@ -122,37 +135,60 @@ export function LocalRepairPanel({
           label={busy ? t.generating : submitLabel}
           submitting={generate.isPending}
           submittingLabel={t.generating}
-          isDisabled={!available || !image || busy || !canGenerate || (pending && !ownPending)}
+          isDisabled={
+            !available ||
+            !image ||
+            busy ||
+            !canGenerate ||
+            optimizingRegion !== null ||
+            (pending && !ownPending)
+          }
           cost={ownPending || busy ? undefined : models.data?.unitCredits}
           onPress={submit}
         />
-        {result?.output_asset_id && (
-          <Button
-            variant="secondary"
-            fullWidth
-            className="repair-result"
-            onPress={() => {
-              if (!result.output_asset_id || !job.data) return;
-              onPreview({
-                id: result.output_asset_id,
-                publicId: result.output_public_id,
-                width: result.width,
-                height: result.height,
-                meta: {
-                  taskId: job.data.id,
-                  taskPublicId: job.data.public_id,
-                  model: job.data.model,
-                  prompt: job.data.prompt,
-                  createdAt: job.data.created_at,
-                  references: job.data.input?.referenceAssetIds ?? [source.id],
-                },
-              });
-            }}
-          >
-            {t.viewEdited}
-          </Button>
-        )}
+        <RepairResultButton editor={editor} sourceId={source.id} onPreview={onPreview} />
       </div>
     </aside>
+  );
+}
+
+function RepairResultButton({
+  editor,
+  sourceId,
+  onPreview,
+}: {
+  editor: LocalRepairEditor;
+  sourceId: string;
+  onPreview: (image: PreviewImage) => void;
+}) {
+  const t = useMessages(imageWorkspaceMessages);
+  const { job, result } = editor;
+  const id = result?.output_asset_id;
+  const task = job.data;
+  if (!id || !task) return null;
+  return (
+    <Button
+      variant="secondary"
+      fullWidth
+      className="repair-result"
+      onPress={() =>
+        onPreview({
+          id,
+          publicId: result.output_public_id,
+          width: result.width,
+          height: result.height,
+          meta: {
+            taskId: task.id,
+            taskPublicId: task.public_id,
+            model: task.model,
+            prompt: task.prompt,
+            createdAt: task.created_at,
+            references: task.input?.referenceAssetIds ?? [sourceId],
+          },
+        })
+      }
+    >
+      {t.viewEdited}
+    </Button>
   );
 }

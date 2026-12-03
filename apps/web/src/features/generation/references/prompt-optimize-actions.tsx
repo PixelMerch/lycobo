@@ -28,27 +28,26 @@ export function PromptOptimizeActions({
 
   useEffect(() => {
     if (!isConfirming) return;
-    const document = actions.current?.ownerDocument;
-    if (!document) return;
+    const container = actions.current;
+    if (!container) return;
+    const document = container.ownerDocument;
     const closeOnOutsideClick = (event: MouseEvent) => {
       if (event.target instanceof Node && !actions.current?.contains(event.target))
         setConfirmingPrompt(null);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (
-        event.key === "Escape" &&
-        event.target instanceof Node &&
-        actions.current?.contains(event.target)
-      ) {
+      if (event.key === "Escape") {
+        // 优化确认位于图片编辑弹层内，Escape 只关闭当前确认。
         event.preventDefault();
+        event.stopPropagation();
         cancelAndRestoreFocus();
       }
     };
     document.addEventListener("click", closeOnOutsideClick, true);
-    document.addEventListener("keydown", closeOnEscape);
+    container.addEventListener("keydown", closeOnEscape);
     return () => {
       document.removeEventListener("click", closeOnOutsideClick, true);
-      document.removeEventListener("keydown", closeOnEscape);
+      container.removeEventListener("keydown", closeOnEscape);
     };
   }, [isConfirming, cancelAndRestoreFocus]);
 

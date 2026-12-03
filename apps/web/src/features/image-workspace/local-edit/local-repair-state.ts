@@ -90,7 +90,7 @@ export function repairPrompt(regions: RepairRegion[], width: number, height: num
           "区域说明中的 @图片编号只按该区域的参考图映射解释。",
         ]
       : []),
-    "在物体表面添加图案时，让图案随原表面的透视、褶皱、纹理和光影贴合，保留物体的轮廓和位置。",
+    "选区边缘与原图自然衔接。在物体表面添加图案时，让图案随原表面的透视、褶皱、纹理和光影贴合，保留物体的轮廓和位置。",
     `原图尺寸为 ${width}×${height}，坐标原点在左上角，x 向右、y 向下，单位为原图像素。不要绘制选框、编号或批注文字。`,
     ...regions.flatMap((region, index) => [
       `区域 ${index + 1}：左上角 (${Math.round(region.x)}, ${Math.round(region.y)})，宽 ${Math.round(region.width)}，高 ${Math.round(region.height)}。修改要求：${region.prompt.trim()}`,

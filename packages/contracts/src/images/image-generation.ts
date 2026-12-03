@@ -7,7 +7,6 @@ export const imageLimits = {
   outputBytes: 32 * 1024 * 1024,
   providerResponseBytes: 45 * 1024 * 1024,
 } as const;
-
 export const imageModelIds = [
   "gpt-image-2.6",
   "gpt-image-2.5",
@@ -29,6 +28,8 @@ export const imageQualitySchema = z.enum(["low", "medium", "high"]);
 export type ImageQuality = z.infer<typeof imageQualitySchema>;
 /** 局部编辑中除原图之外可添加的参考图数量。 */
 export const localEditReferenceLimit = 5;
+/** 单个局部编辑区域的说明上限，提交和优化使用相同限制。 */
+export const localEditPromptLimit = 900;
 export const imageLocalEditSchema = z
   .strictObject({
     sourceAssetId: z.uuid(),
@@ -42,7 +43,7 @@ export const imageLocalEditSchema = z
           y: z.number().finite().nonnegative(),
           width: z.number().finite().positive(),
           height: z.number().finite().positive(),
-          prompt: z.string().trim().min(1).max(900),
+          prompt: z.string().trim().min(1).max(localEditPromptLimit),
         }),
       )
       .min(1)

@@ -148,6 +148,13 @@
   border-color: #ffffff29;
   box-shadow: none;
 }
+.repair-prompt-actions .prompt-optimize {
+  position: static;
+  flex-wrap: wrap;
+}
+.repair-prompt-actions .prompt-optimize-confirmation {
+  flex-wrap: wrap;
+}
 .repair-add.button {
   width: 100%;
   height: 40px;
