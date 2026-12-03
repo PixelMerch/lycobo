@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { apiFixture, mockImageApi, mockImageEvents } from "./image-api-fixture";
 
@@ -42,6 +43,13 @@ test("multiple repair regions retain original coordinates, submit one image and 
   let submitted: Record<string, unknown> | undefined;
   let attempts = 0;
   let firstKey: string | undefined;
+  const uploaded: string[] = [];
+  await page.route("**/api/v1/image-assets", (route) => {
+    if (route.request().method() !== "POST") return route.fallback();
+    const uploadId = crypto.randomUUID();
+    uploaded.push(uploadId);
+    return route.fulfill({ status: 202, json: apiFixture({ uploadId }) });
+  });
   await page.route("**/api/v1/image-tasks", async (route) => {
     if (route.request().method() !== "POST")
       return route.fulfill({ json: apiFixture({ data: [] }) });
@@ -137,13 +145,53 @@ test("multiple repair regions retain original coordinates, submit one image and 
   await expect(viewer.getByLabel("画布缩放比例")).toHaveText("92%");
   await viewer.getByRole("button", { name: "添加区域", exact: true }).click();
   await viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true }).fill("去掉脚袋");
+  const firstArea = viewer.getByRole("region", { name: "区域 1", exact: true });
+  const secondArea = viewer.getByRole("region", { name: "区域 2", exact: true });
+  const firstInput = firstArea.locator("input[type=file]");
+  const secondInput = secondArea.locator("input[type=file]");
+  const files = ["angled-level", "angled-overhead", "bed-end", "close-up", "draped", "fabric"].map(
+    (name) => ({
+      name: `${name}.webp`,
+      mimeType: "image/webp",
+      buffer: readFileSync(
+        new URL(`../fixtures/studio/textile-views/${name}.webp`, import.meta.url),
+      ),
+    }),
+  );
+  await firstInput.setInputFiles(files.slice(0, 3));
+  await expect(firstArea.locator(".reference-tile")).toHaveCount(3);
+  await secondInput.setInputFiles(files.slice(3));
+  await expect(secondArea.getByRole("alert")).toContainText("最多添加 2 张参考图");
+  await expect(secondArea.locator(".reference-tile")).toHaveCount(0);
+  await secondInput.setInputFiles(files.slice(3, 5));
+  await expect(secondArea.locator(".reference-tile")).toHaveCount(2);
+  await expect(firstInput).toBeDisabled();
+  await expect(secondInput).toBeDisabled();
+  const secondNote = viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true });
+  await secondNote.fill("去掉脚袋，颜色参考 @图片2");
+  await secondArea
+    .getByRole("button", { name: /^移除参考图/ })
+    .first()
+    .click();
+  await expect(secondNote).toHaveValue("去掉脚袋，颜色参考 @图片1");
+  await secondInput.setInputFiles(files.slice(5));
+  await expect(secondArea.locator(".reference-tile")).toHaveCount(2);
+  await secondArea
+    .getByRole("button", { name: /^查看参考图/ })
+    .first()
+    .click();
+  await expect(page.locator(".browse-image-dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".browse-image-dialog")).toHaveCount(0);
   await viewer.getByRole("button", { name: "返回详情", exact: true }).click();
   await viewer.getByRole("button", { name: "关闭图片预览", exact: true }).click();
   await page.getByRole("button", { name: "查看图片：原始商品图", exact: true }).click();
   await viewer.getByRole("button", { name: "局部编辑", exact: true }).click();
   await expect(viewer.getByRole("textbox", { name: "区域 2 修改说明", exact: true })).toHaveValue(
-    "去掉脚袋",
+    "去掉脚袋，颜色参考 @图片1",
   );
+  await expect(firstArea.locator(".reference-tile")).toHaveCount(3);
+  await expect(secondArea.locator(".reference-tile")).toHaveCount(2);
   await viewer.getByRole("button", { name: "区域 2", exact: true }).click();
   await page.screenshot({ path: "/tmp/lycobo-local-repair-desktop.png" });
   await expect(generateButton).toBeEnabled();
@@ -152,10 +200,14 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(submitted).toMatchObject({
     model: "gpt-image-2.5",
     count: 1,
-    referenceAssetIds: [sourceId],
+    referenceAssetIds: expect.arrayContaining([sourceId, ...uploaded]),
     resolution: "1.5K",
     aspectRatio: "1:1",
   });
+  expect(uploaded).toHaveLength(5);
+  expect(submitted?.referenceAssetIds).toHaveLength(6);
+  expect(submitted).toHaveProperty("referenceAssetIds.0", sourceId);
+  expect(submitted?.prompt).toContain("区域 2 的参考图2（@图片2）是第6张图片");
   expect(submitted?.prompt).toContain("将标题改成柔软舒适");
   expect(submitted?.prompt).toContain("区域 2：");
   const firstRegion = String(submitted?.prompt).match(
@@ -211,6 +263,7 @@ test("multiple repair regions retain original coordinates, submit one image and 
   expect(top).toBeGreaterThanOrEqual(60);
   expect(top).toBeLessThan(180);
   expect(attempts).toBe(2);
+  expect(uploaded).toHaveLength(5);
 });
 
 test("repair regions remain usable on a narrow screen", async ({ page }) => {

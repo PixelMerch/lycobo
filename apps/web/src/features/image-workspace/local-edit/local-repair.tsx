@@ -10,7 +10,7 @@ import "./local-repair.css";
 import { useMessages } from "../../../i18n/messages";
 import { imageWorkspaceMessages } from "../image-workspace-messages";
 
-/** 局部编辑面板：框选区域并填写修改说明，确认后生成修改版。 */
+/** 局部编辑面板将各区域提示词和对应的参考图提交为一张修改版。 */
 export function LocalRepairPanel({
   source,
   editor,
@@ -33,6 +33,11 @@ export function LocalRepairPanel({
     pending,
     ownPending,
     canGenerate,
+    referenceLimit,
+    referenceCount,
+    changeReferences,
+    readingRegion,
+    setReadingRegion,
     job,
     result,
     generate,
@@ -58,6 +63,9 @@ export function LocalRepairPanel({
         </Button>
         <h2>{t.editImage}</h2>
         <p className="repair-lead">{t.editLead}</p>
+        {referenceLimit > 0 && (
+          <p className="repair-lead">{t.referenceUsage(referenceCount, referenceLimit)}</p>
+        )}
       </header>
       <div className="repair-regions">
         {draft.regions.map((region, index) => (
@@ -66,7 +74,19 @@ export function LocalRepairPanel({
             region={region}
             number={index + 1}
             selected={selected === region.id}
-            locked={!!locked}
+            locked={locked}
+            showReferences={referenceLimit > 0 || !!region.references?.length}
+            referenceLimit={
+              (region.references?.length ?? 0) + Math.max(0, referenceLimit - referenceCount)
+            }
+            referencesDisabled={locked || (readingRegion !== null && readingRegion !== region.id)}
+            onReferencesChange={(references, prompt) =>
+              changeReferences(region.id, references, prompt)
+            }
+            onReadingChange={(reading) => {
+              if (reading) setReadingRegion(region.id);
+              else setReadingRegion((current) => (current === region.id ? null : current));
+            }}
             onSelect={() => setSelected(region.id)}
             onRemove={() => change(draft.regions.filter((value) => value.id !== region.id))}
             onPrompt={(prompt) =>
@@ -92,6 +112,11 @@ export function LocalRepairPanel({
       </div>
       <div className="repair-submit">
         {!available && models.isSuccess && <p className="repair-message">{t.unsupported}</p>}
+        {referenceCount > referenceLimit && !ownPending && models.isSuccess && (
+          <p className="repair-message" role="status">
+            {t.referenceLimitChanged(referenceLimit)}
+          </p>
+        )}
         {pending && !ownPending && <p className="repair-message">{t.confirmElsewhere}</p>}
         <GenerateButton
           label={busy ? t.generating : submitLabel}
@@ -119,7 +144,7 @@ export function LocalRepairPanel({
                   model: job.data.model,
                   prompt: job.data.prompt,
                   createdAt: job.data.created_at,
-                  references: [source.id],
+                  references: job.data.input?.referenceAssetIds ?? [source.id],
                 },
               });
             }}

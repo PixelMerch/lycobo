@@ -52,7 +52,7 @@ export async function readProviderReferences(
   store: Pick<ImageStore, "read" | "prepareProviderReference">,
 ) {
   return mapProviderReferences(job, repository, (asset) =>
-    providerReferenceBytes(store, asset, !!job.input.localEdit),
+    providerReferenceBytes(store, asset, asset.id === job.input.localEdit?.sourceAssetId),
   );
 }
 

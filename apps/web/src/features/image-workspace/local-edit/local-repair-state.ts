@@ -1,5 +1,6 @@
 import { type ImageResolution, imageGenerationInputSchema } from "@lycoboai/contracts";
 import { create } from "zustand";
+import type { ReferenceImage } from "../../generation/studio-state";
 
 export type RepairRegion = {
   id: string;
@@ -8,6 +9,7 @@ export type RepairRegion = {
   width: number;
   height: number;
   prompt: string;
+  references?: ReferenceImage[];
 };
 export type RepairDraft = { regions: RepairRegion[]; jobId?: string };
 const empty: RepairDraft = { regions: [] };
@@ -75,13 +77,21 @@ export function repairOutput(
   };
 }
 
+/** 按发送顺序编排任务图片，使每个区域的编号只指向本区域的参考图。 */
 export function repairPrompt(regions: RepairRegion[], width: number, height: number) {
+  const hasReferences = regions.some((region) => region.references?.length);
+  const source = hasReferences ? "第1张图片（原图）" : "唯一参考图";
+  let position = 1;
   return [
-    `请基于唯一参考图生成一张局部修改版。原图坐标尺寸为 ${width}×${height}，坐标原点为左上角，x 向右、y 向下，单位为原图像素。`,
+    `请基于${source}生成一张局部修改版。原图坐标尺寸为 ${width}×${height}，坐标原点为左上角，x 向右、y 向下，单位为原图像素。`,
+    ...(hasReferences ? ["其余图片只用于它们所属的区域。@图片编号在每个区域内独立计算。"] : []),
     "按以下各区域说明修改，尽量保留区域外内容、人物身份、商品、构图和光线。不要绘制选框、编号或批注文字。",
-    ...regions.map(
-      (region, index) =>
-        `区域 ${index + 1}：左上角 (${Math.round(region.x)}, ${Math.round(region.y)})，宽 ${Math.round(region.width)}，高 ${Math.round(region.height)}。修改要求：${region.prompt.trim()}`,
-    ),
+    ...regions.flatMap((region, index) => [
+      `区域 ${index + 1}：左上角 (${Math.round(region.x)}, ${Math.round(region.y)})，宽 ${Math.round(region.width)}，高 ${Math.round(region.height)}。修改要求：${region.prompt.trim()}`,
+      ...(region.references ?? []).map(
+        (_, referenceIndex) =>
+          `区域 ${index + 1} 的参考图${referenceIndex + 1}（@图片${referenceIndex + 1}）是第${++position}张图片。`,
+      ),
+    ]),
   ].join("\n");
 }

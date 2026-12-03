@@ -1,7 +1,11 @@
 import { imageGenerationInputSchema, type StoredImage } from "@lycoboai/contracts";
 import type { ClaimedImage } from "@lycoboai/db";
 import { expect, it, vi } from "vitest";
-import { mapProviderReferences, providerReferenceBytes } from "./provider-references";
+import {
+  mapProviderReferences,
+  providerReferenceBytes,
+  readProviderReferences,
+} from "./provider-references";
 
 const asset = (): StoredImage => ({
   id: crypto.randomUUID(),
@@ -35,6 +39,43 @@ it("reads a reference again after a failed storage read", async () => {
   );
   expect(await providerReferenceBytes(store, reference, false)).toEqual(new Uint8Array([1]));
   expect(store.read).toHaveBeenCalledTimes(2);
+});
+it("keeps the local edit source exact and sends all five shared references in order", async () => {
+  const source = asset();
+  const references = Array.from({ length: 5 }, asset);
+  const ids = [source, ...references].map(({ id }) => id);
+  const input = imageGenerationInputSchema.parse({
+    model: "gpt-image-2.5",
+    prompt: "用 @图片5 修改选区",
+    referenceAssetIds: ids,
+    localEdit: {
+      sourceAssetId: source.id,
+      width: 1,
+      height: 1,
+      regions: [{ id: crypto.randomUUID(), x: 0, y: 0, width: 1, height: 1, prompt: "改材质" }],
+    },
+  });
+  const job: ClaimedImage = {
+    itemId: crypto.randomUUID(),
+    position: 0,
+    jobId: crypto.randomUUID(),
+    organizationId: crypto.randomUUID(),
+    userId: crypto.randomUUID(),
+    executionToken: crypto.randomUUID(),
+    input,
+    providerModel: input.model,
+  };
+  const maps = new Map([source, ...references].map((image) => [image.id, image]));
+  const repository = { asset: vi.fn(async (_scope: unknown, id: string) => maps.get(id) ?? null) };
+  const store = {
+    read: vi.fn(async (image: StoredImage) => new Uint8Array([ids.indexOf(image.id)])),
+    prepareProviderReference: vi.fn(async (bytes: Uint8Array) => bytes.map((value) => value + 10)),
+  };
+  expect((await readProviderReferences(job, repository, store)).map((bytes) => bytes[0])).toEqual([
+    0, 11, 12, 13, 14, 15,
+  ]);
+  expect(store.prepareProviderReference).toHaveBeenCalledTimes(5);
+  expect(repository.asset.mock.calls.map(([, id]) => id)).toEqual(ids);
 });
 it("reads only the images bound to a plan item and keeps legacy items on every image", async () => {
   const [product, sourceA, sourceB] = [asset(), asset(), asset()];
