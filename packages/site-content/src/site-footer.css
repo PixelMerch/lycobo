@@ -1,5 +1,4 @@
-/* 首页页脚。 */
-/* ---------- 页脚 ---------- */
+/* 官网和灵感库共用的页脚。 */
 footer.home-footer {
   position: relative;
   display: block;
@@ -7,12 +6,31 @@ footer.home-footer {
   padding: 0;
   border-radius: 32px 32px 0 0;
   background:
-    radial-gradient(ellipse 70% 55% at 28% 108%, var(--home-mint), transparent 66%),
-    radial-gradient(ellipse 50% 40% at 92% 0%, #f2ffd9, transparent 70%), var(--home-lime);
-  color: var(--home-ink);
-  font-size: 15px;
+    radial-gradient(ellipse 70% 55% at 28% 108%, var(--brand-accent-mint), transparent 66%),
+    radial-gradient(ellipse 50% 40% at 92% 0%, #f2ffd9, transparent 70%), var(--brand-accent-lime);
+  color: var(--brand-accent-ink);
+  font:
+    15px / 1.5 system-ui,
+    sans-serif;
 }
-.home-footer .wordmark {
+.home-footer :where(a) {
+  box-sizing: border-box;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 400;
+  text-decoration: none;
+}
+.home-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.home-footer-logo {
+  display: inline-flex;
+  align-items: center;
+}
+.home-footer-logo img {
+  display: block;
+  object-fit: contain;
   filter: brightness(0);
 }
 .home-footer-inner {
@@ -33,24 +51,35 @@ footer.home-footer {
   text-wrap: pretty;
 }
 .home-footer .home-footer-start {
-  background: var(--home-ink);
-  color: var(--home-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 20px;
+  border-radius: 12px;
+  background: var(--brand-accent-ink);
+  color: var(--brand-accent-lime);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: center;
   transition: background-color 250ms ease;
 }
 .home-footer .home-footer-start:hover {
-  background: var(--home-primary);
+  background: #334536;
   text-decoration: none;
 }
 .home-footer-top nav {
   display: grid;
   align-content: start;
   justify-items: start;
+  gap: 16px;
 }
 .home-footer-top nav h2 {
   margin: 0 0 10px;
   color: #3f5236;
   font-size: 13px;
   font-weight: 650;
+  line-height: 1.22;
   letter-spacing: 0.02em;
 }
 .home-footer-top nav a {
@@ -69,7 +98,7 @@ footer.home-footer {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 350ms var(--home-ease);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .home-footer-top nav a:hover {
   text-decoration: none;
@@ -96,7 +125,7 @@ footer.home-footer {
 .home-footer-contact {
   display: inline-flex;
   align-items: center;
-  color: var(--home-ink);
+  color: var(--brand-accent-ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -119,5 +148,12 @@ footer.home-footer {
   }
   .home-footer-brand {
     grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-footer-start,
+  .home-footer-top nav a::after {
+    transition: none;
   }
 }

@@ -143,11 +143,7 @@ export const homeCopy = {
     ],
     closingTitle: "Start with one product photo",
     closingIntro: "Choose a shooting style and generate your first image.",
-    rights: "All rights reserved.",
     menu: "Menu",
-    footerDescription: "Studio shots, lifestyle photos, and close-ups with a consistent look.",
-    footerTools: "Product tools",
-    footerExplore: "Resources",
     skip: "Skip to content",
   },
   "zh-CN": {
@@ -218,11 +214,7 @@ export const homeCopy = {
     ],
     closingTitle: "从一张商品原图开始",
     closingIntro: "选好拍摄风格，生成第一张商品图。",
-    rights: "保留所有权利。",
     menu: "菜单",
-    footerDescription: "白底主图、场景图、细节特写，整套风格一致。",
-    footerTools: "图片工具",
-    footerExplore: "资源",
     skip: "跳到正文",
   },
 } as const;

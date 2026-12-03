@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./brand-accent.css": "./src/brand-accent.css",
+    "./site-footer.css": "./src/site-footer.css",
     "./page-scrollbar": "./src/page-scrollbar.ts",
     "./page-scrollbar.css": "./src/page-scrollbar.css"
   },
