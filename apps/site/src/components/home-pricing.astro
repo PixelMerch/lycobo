@@ -67,19 +67,17 @@ const factIcons = [
             <span class="home-plan-bar"><span style={{ "--regular-width": `${(regular.savingsPercent ?? 0) / maxRegular * 100}%`, "--offer-width": `${(offer.savingsPercent ?? 0) / maxOffer * 100}%` }} data-plan-bar></span></span>
             <small>{periods.map(({phase, display}) => <span data-phase={phase}>{plan.id === "trial" ? copy.baseline : copy.save(display.savingsPercent ?? 0)}</span>)}</small>
           </div>
-          <a class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]} href={appLink(locale, `/checkout/buy?pack=${plan.id}`)} data-buy-pack={plan.id}>{copy.buy}</a>
+          <a class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]} href={appLink(locale, `/checkout/buy?pack=${plan.id}`)} data-buy-pack={plan.id} target="_blank" rel="noopener" referrerpolicy="origin">{copy.buy}</a>
         </li>
       );
     })}
   </ul>
-  <p class="home-pricing-note" role="alert" data-checkout-error data-failed={copy.checkoutError} data-unavailable={copy.unavailable} hidden></p>
   <p class="home-pricing-note">{copy.estimate(imageUnitCredits)}</p>
 </section>
 
 
 <script>
   import { unwrapApiData } from "@lycoboai/contracts";
-  import { bindHomeCheckout } from "../home-checkout";
 
   /** 静态首页默认显示常规价；公开接口确认活动后切换，跨截止时间自动恢复。 */
   async function syncPricing() {
@@ -109,5 +107,21 @@ const factIcons = [
     }
   }
   void syncPricing();
+  /** 在原生新标签导航前记录用户看到的价格与本次点击编号，保留当前首页。 */
+  function bindHomeCheckout() {
+    const pricing = document.querySelector(".home-pricing");
+    if (!pricing) return;
+    const addIntent = (event: Event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[data-buy-pack]");
+      if (!link) return;
+      const url = new URL(link.href);
+      url.searchParams.set("price", pricing.hasAttribute("data-offer-active") ? "offer" : "regular");
+      url.searchParams.set("intent", crypto.randomUUID());
+      link.href = url.href;
+    };
+    pricing.addEventListener("click", addIntent);
+    pricing.addEventListener("auxclick", addIntent);
+  }
   bindHomeCheckout();
 </script>
