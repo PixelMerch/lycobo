@@ -242,6 +242,9 @@ interface PricingCopy {
   perImage: (price: string) => string;
   save: (rate: number) => string;
   buy: string;
+  loading: string;
+  unavailable: string;
+  retry: string;
   baseline: string;
   bonus: (credits: string, rate: string) => string;
   estimate: (credits: number) => string;
@@ -274,6 +277,9 @@ export const pricingCopy: Record<"en" | "zh-CN", PricingCopy> = {
     perImage: (price) => `${price} / image`,
     save: (rate) => `${rate}% less per image`,
     buy: "Buy credits",
+    loading: "Checking current prices…",
+    unavailable: "Couldn’t load current prices.",
+    retry: "Retry",
     baseline: "Baseline cost per image",
     bonus: (credits, rate) => `${credits} bonus credits · +${rate}`,
     estimate: (credits) =>
@@ -304,6 +310,9 @@ export const pricingCopy: Record<"en" | "zh-CN", PricingCopy> = {
     perImage: (price) => `${price} / 张`,
     save: (rate) => `单张便宜 ${rate}%`,
     buy: "购买积分",
+    loading: "正在查询当前价格…",
+    unavailable: "暂时无法加载当前价格。",
+    retry: "重试",
     baseline: "单张成本比较基准",
     bonus: (credits, rate) => `赠 ${credits} 积分 · +${rate}`,
     estimate: (credits) =>

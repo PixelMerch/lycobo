@@ -73,32 +73,33 @@ const factIcons = [
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="pack" value={regular.checkoutKey} />
             <input type="hidden" name="key" value="" />
-            <button type="submit" class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]}>{copy.buy}</button>
+            <button type="submit" disabled class:list={["home-plan-action", featured ? "home-button-primary" : "home-button-secondary"]}>{copy.buy}</button>
           </form>
         </li>
       );
     })}
   </ul>
-  <p class="home-pricing-note">{copy.estimate(imageUnitCredits)}</p>
+  <div class="home-pricing-note">
+    <p role="status" data-pricing-note data-loading={copy.loading} data-ready={copy.estimate(imageUnitCredits)} data-unavailable={copy.unavailable}>{copy.loading}</p>
+    <button type="button" class="home-button-secondary home-pricing-retry" data-pricing-retry hidden>{copy.retry}</button>
+  </div>
 </section>
 
 
 <script>
   import { unwrapApiData } from "@lycoboai/contracts";
 
-  /** 静态首页默认显示常规价；公开接口确认活动后切换，跨截止时间自动恢复。 */
-  async function syncPricing() {
-    const section = document.querySelector<HTMLElement>(".home-pricing");
-    if (!section) return;
+  /** 读取并应用当前报价，定时跟进活动的结束时间。 */
+  async function syncPricing(section: HTMLElement) {
     try {
       const response = await fetch("/api/v1/credit-pricing", {
         credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(5000),
       });
-      if (!response.ok) return;
+      if (!response.ok) return false;
       const data = unwrapApiData(await response.json());
-      if (!data || typeof data !== "object" || !("offerEnd" in data) || typeof data.offerEnd !== "string") return;
+      if (!data || typeof data !== "object" || !("offerEnd" in data) || typeof data.offerEnd !== "string") return false;
       const end = Date.parse(data.offerEnd);
-      if (!Number.isFinite(end)) return;
+      if (!Number.isFinite(end)) return false;
       let timer: number;
       const update = () => {
         window.clearTimeout(timer);
@@ -109,12 +110,33 @@ const factIcons = [
       update();
       window.addEventListener("pageshow", update);
       document.addEventListener("visibilitychange", update);
+      return true;
     } catch {
-      // 接口暂不可用时沿用静态常规价，避免向访客承诺未确认的优惠。
+      // 报价读取失败时让用户在首页重试，避免使用静态常规价发起订单。
+      return false;
     }
   }
-  void syncPricing();
-  const pricing = document.querySelector(".home-pricing");
+
+  /** 先应用报价，再启用购买，防止刚打开首页时提交尚未确认的价格。 */
+  function bindPricingAvailability(section: HTMLElement) {
+    const buttons = section.querySelectorAll<HTMLButtonElement>("form[data-buy-pack] button");
+    const note = section.querySelector<HTMLElement>("[data-pricing-note]");
+    const retry = section.querySelector<HTMLButtonElement>("[data-pricing-retry]");
+    if (!note || !retry) return;
+    const load = async () => {
+      retry.disabled = true;
+      note.textContent = note.dataset.loading ?? "";
+      const ready = await syncPricing(section);
+      for (const button of buttons) button.disabled = !ready;
+      note.textContent = note.dataset[ready ? "ready" : "unavailable"] ?? "";
+      retry.hidden = ready;
+      retry.disabled = false;
+    };
+    retry.addEventListener("click", () => void load());
+    void load();
+  }
+
+  const pricing = document.querySelector<HTMLElement>(".home-pricing");
   pricing?.addEventListener("submit", ({ target }) => {
     if (!(target instanceof HTMLFormElement) || !target.hasAttribute("data-buy-pack")) return;
     const pack = target.querySelector<HTMLInputElement>('input[name="pack"]');
@@ -124,4 +146,5 @@ const factIcons = [
     pack.value = `${phase}:${target.dataset.buyPack}`;
     key.value = crypto.randomUUID();
   });
+  if (pricing) bindPricingAvailability(pricing);
 </script>
