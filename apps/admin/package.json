@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json"
   },
   "dependencies": {
-    "@heroui/react": "3.2.6",
-    "@heroui/styles": "3.2.6",
+    "@heroui/react": "3.2.8",
+    "@heroui/styles": "3.2.8",
     "@tabler/icons-react": "3.49.0",
     "@tanstack/react-query": "5.104.5",
     "motion": "14.7.1",
@@ -23,7 +23,7 @@
     "react-is": "19.3.1",
     "recharts": "3.10.1",
     "tailwind-variants": "3.3.1",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "zod": "4.6.7",
     "@aws-sdk/client-s3": "3.1158.0",
     "@hono/node-server": "2.1.5",
@@ -34,7 +34,7 @@
     "@lycoboai/storage": "workspace:*"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "4.3.3",
+    "@tailwindcss/vite": "4.3.5",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
