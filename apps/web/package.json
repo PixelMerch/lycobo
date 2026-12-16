@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@heroui/react": "3.2.8",
-    "@heroui/styles": "3.2.8",
+    "@heroui/styles": "3.2.9",
     "@lycoboai/contracts": "workspace:*",
     "@lycoboai/site-content": "workspace:*",
     "@rive-app/canvas-advanced": "2.54.0",
