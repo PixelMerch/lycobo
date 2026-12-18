@@ -6,16 +6,16 @@ const website = "https://lycobo.com";
 const trustedOrigins = [workspace, website];
 
 it.each([
-  { key: "offer:trial", offset: 60_000, amount: 299, credits: 102, bonusCredits: 2 },
-  { key: "regular:trial", offset: -60_000, amount: 449, credits: 102, bonusCredits: 0 },
-  { key: "offer:starter", offset: 60_000, amount: 1999, credits: 700, bonusCredits: 40 },
-  { key: "regular:starter", offset: -60_000, amount: 2999, credits: 700, bonusCredits: 0 },
-  { key: "offer:catalog", offset: 60_000, amount: 3999, credits: 1480, bonusCredits: 120 },
-  { key: "regular:catalog", offset: -60_000, amount: 5999, credits: 1480, bonusCredits: 0 },
-  { key: "offer:production", offset: 60_000, amount: 5999, credits: 2540, bonusCredits: 280 },
-  { key: "regular:production", offset: -60_000, amount: 8999, credits: 2540, bonusCredits: 0 },
-  { key: "offer:bulk", offset: 60_000, amount: 9999, credits: 4800, bonusCredits: 680 },
-  { key: "regular:bulk", offset: -60_000, amount: 14999, credits: 4800, bonusCredits: 0 },
+  { key: "offer:trial", offset: 60_000, amount: 299, credits: 102, bonusCredits: 13 },
+  { key: "regular:trial", offset: -60_000, amount: 449, credits: 102, bonusCredits: 11 },
+  { key: "offer:starter", offset: 60_000, amount: 1999, credits: 700, bonusCredits: 114 },
+  { key: "regular:starter", offset: -60_000, amount: 2999, credits: 700, bonusCredits: 70 },
+  { key: "offer:catalog", offset: 60_000, amount: 3999, credits: 1480, bonusCredits: 280 },
+  { key: "regular:catalog", offset: -60_000, amount: 5999, credits: 1480, bonusCredits: 148 },
+  { key: "offer:production", offset: 60_000, amount: 5999, credits: 2540, bonusCredits: 562 },
+  { key: "regular:production", offset: -60_000, amount: 8999, credits: 2540, bonusCredits: 254 },
+  { key: "offer:bulk", offset: 60_000, amount: 9999, credits: 4800, bonusCredits: 1228 },
+  { key: "regular:bulk", offset: -60_000, amount: 14999, credits: 4800, bonusCredits: 480 },
 ])("pins the actual delivery and local bonus for $key", async (pack) => {
   const customer = { customerId: "cust_fixture", accountId: "cca_fixture" };
   const orderId = crypto.randomUUID();

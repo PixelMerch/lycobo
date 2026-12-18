@@ -8,7 +8,7 @@ import {
 /** 人民币出图估算使用预留汇率波动空间的定价基准。 */
 export const cnyPerUsdEstimate = 6.8;
 
-/** 本地化显示基础积分、赠送、应付金额，以及按当前档位估算的图片数量与单价。 */
+/** 本地化显示总到账积分、赠送、应付金额，以及按当前档位估算的图片数量与单价。 */
 export function creditPackDisplay(
   pack: (typeof creditPacks)[number],
   locale: AccountLocale,
@@ -24,10 +24,10 @@ export function creditPackDisplay(
       minimumFractionDigits: digits,
       maximumFractionDigits: digits,
     });
-  const bonus = includeOffer ? pack.bonusCredits : 0;
   const {
     amount: amountMinor,
     credits: total,
+    bonusCredits: bonus,
     key: checkoutKey,
   } = pricedCreditPack(pack, includeOffer);
   const regularAmountMinor = pricedCreditPack(pack, false).amount;
@@ -47,9 +47,8 @@ export function creditPackDisplay(
     currencyDisplay: "narrowSymbol",
   });
   return {
-    credits: number.format(pack.credits),
+    credits: number.format(total),
     bonus: number.format(bonus),
-    bonusRate: new Intl.NumberFormat(locale, { style: "percent" }).format(bonus / pack.credits),
     checkoutKey,
     savingsPercent,
     amount,

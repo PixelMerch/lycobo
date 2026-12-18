@@ -59,7 +59,6 @@ export function CreditPacks() {
       id: pack.id,
       featured: featuredPacks[pack.id],
       display,
-      hasBonus: offer.includeOffer && pack.bonusCredits > 0,
       canBuy: checkoutOptions?.packs.includes(display.checkoutKey) === true,
       pending: checkout.isOpening && selected,
       checkoutUrl: selected ? checkout.url : undefined,
@@ -77,85 +76,79 @@ export function CreditPacks() {
       {offer.includeOffer && <CreditOffer seconds={offer.seconds} />}
       <section aria-label={t.packs}>
         <ul className="credit-pack-grid">
-          {packs.map(
-            ({ id, featured, display, hasBonus, canBuy, pending, checkoutUrl, errorMessage }) => (
-              <li key={id} className="credit-pack" data-pack={id} data-featured={featured}>
-                <div
-                  className="credit-pack-surface"
-                  data-pricing-highlight={featured}
-                  onPointerMove={moveSpotlight}
-                >
-                  <div className="credit-pack-intro">
-                    <div className="credit-pack-title">
-                      <h2>{t.packNames[id]}</h2>
-                      {featured && (
-                        <span className="credit-pack-recommendation">
-                          {featured === "recommended" ? t.recommendedPack : t.bulkPack}
-                        </span>
-                      )}
-                    </div>
-                    <p className="credit-pack-description">{t.packDescriptions[id]}</p>
-                  </div>
-                  <div className="credit-pack-amount">
-                    <div className="credit-pack-prices">
-                      <CreditPackPrice amount={display.amount} price={display.price} />
-                      {offer.includeOffer && (
-                        <s className="credit-pack-regular">
-                          <span className="visually-hidden">{t.regularPrice}</span>
-                          {display.regularPrice}
-                        </s>
-                      )}
-                    </div>
-                    <div className="credit-pack-credits">
-                      <strong>
-                        {display.credits} {t.creditUnits}
-                      </strong>
-                      {hasBonus && <span>{t.bonusCredits(display.bonus, display.bonusRate)}</span>}
-                    </div>
-                  </div>
-                  <div className="credit-pack-estimate">
-                    <span>{t.aboutImages(display.images)}</span>
-                    {display.imageRate !== null && display.cnyImageRate !== null && (
-                      <span>{t.perImage(display.imageRate, display.cnyImageRate)}</span>
-                    )}
-                  </div>
-                  {display.savingsPercent !== null && (
-                    <div className="credit-pack-saving">
-                      <meter
-                        aria-hidden="true"
-                        min={0}
-                        max={maxSaving}
-                        value={Math.max(0, display.savingsPercent)}
-                      />
-                      <span>
-                        {id === "trial" ? t.trialRate : t.savings(display.savingsPercent)}
+          {packs.map(({ id, featured, display, canBuy, pending, checkoutUrl, errorMessage }) => (
+            <li key={id} className="credit-pack" data-pack={id} data-featured={featured}>
+              <div
+                className="credit-pack-surface"
+                data-pricing-highlight={featured}
+                onPointerMove={moveSpotlight}
+              >
+                <div className="credit-pack-intro">
+                  <div className="credit-pack-title">
+                    <h2>{t.packNames[id]}</h2>
+                    {featured && (
+                      <span className="credit-pack-recommendation">
+                        {featured === "recommended" ? t.recommendedPack : t.bulkPack}
                       </span>
-                    </div>
-                  )}
-                  <div className="credit-pack-buy-area">
-                    <CheckoutAction
-                      url={checkoutUrl}
-                      focus={checkout.focusCheckout}
-                      label={t.buyPack(display.credits)}
-                      buy={canBuy ? t.buyNow : t.packUnavailable}
-                      pending={pending}
-                      disabled={!pending && (!canBuy || checkout.isOpening)}
-                      onBuy={() => checkout.buy(display.checkoutKey)}
-                    />
-                    {errorMessage && (
-                      <p className="credit-pack-error" role="alert">
-                        {errorMessage}
-                      </p>
                     )}
+                  </div>
+                  <p className="credit-pack-description">{t.packDescriptions[id]}</p>
+                </div>
+                <div className="credit-pack-amount">
+                  <div className="credit-pack-prices">
+                    <CreditPackPrice amount={display.amount} price={display.price} />
+                    {offer.includeOffer && (
+                      <s className="credit-pack-regular">
+                        <span className="visually-hidden">{t.regularPrice}</span>
+                        {display.regularPrice}
+                      </s>
+                    )}
+                  </div>
+                  <div className="credit-pack-credits">
+                    <strong>
+                      {display.credits} {t.creditUnits}
+                    </strong>
+                    <span>{t.bonusCredits(display.bonus)}</span>
                   </div>
                 </div>
-              </li>
-            ),
-          )}
+                <div className="credit-pack-estimate">
+                  <span>{t.aboutImages(display.images)}</span>
+                  {display.imageRate !== null && display.cnyImageRate !== null && (
+                    <span>{t.perImage(display.imageRate, display.cnyImageRate)}</span>
+                  )}
+                </div>
+                {display.savingsPercent !== null && (
+                  <div className="credit-pack-saving">
+                    <meter
+                      aria-hidden="true"
+                      min={0}
+                      max={maxSaving}
+                      value={Math.max(0, display.savingsPercent)}
+                    />
+                    <span>{id === "trial" ? t.trialRate : t.savings(display.savingsPercent)}</span>
+                  </div>
+                )}
+                <div className="credit-pack-buy-area">
+                  <CheckoutAction
+                    url={checkoutUrl}
+                    focus={checkout.focusCheckout}
+                    label={t.buyPack(display.credits)}
+                    buy={canBuy ? t.buyNow : t.packUnavailable}
+                    pending={pending}
+                    disabled={!pending && (!canBuy || checkout.isOpening)}
+                    onBuy={() => checkout.buy(display.checkoutKey)}
+                  />
+                  {errorMessage && (
+                    <p className="credit-pack-error" role="alert">
+                      {errorMessage}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
         </ul>
-        <p className="credit-recharge-note">
-          {t.rechargeNote(unit, cnyPerUsdEstimate, offer.includeOffer)}
-        </p>
+        <p className="credit-recharge-note">{t.rechargeNote(unit, cnyPerUsdEstimate)}</p>
       </section>
     </>
   );

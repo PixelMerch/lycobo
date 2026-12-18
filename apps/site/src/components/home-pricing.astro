@@ -58,8 +58,9 @@ const factIcons = [
             {periods.map(({phase, display}) => <span data-phase={phase} data-count-to={display.amount.toFixed(2)}>{display.amount.toFixed(2)}</span>)}
             <s data-phase="offer">{regular.price}</s>
           </p>
-          <p class="home-plan-credits">{regular.credits} {copy.credits}
-            <small data-phase="offer">{copy.bonus(offer.bonus, offer.bonusRate)}</small>
+          <p class="home-plan-credits">
+            {periods.map(({phase, display}) => <span data-phase={phase}>{display.credits} {copy.credits}</span>)}
+            {periods.map(({phase, display}) => <small data-phase={phase}>{copy.bonus(display.bonus)}</small>)}
           </p>
           <ul class="home-plan-meta">
             <li>{periods.map(({phase, display}) => <span data-phase={phase}>{copy.images(display.images)}</span>)}</li>
