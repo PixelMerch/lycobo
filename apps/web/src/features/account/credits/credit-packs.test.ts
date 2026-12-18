@@ -26,7 +26,7 @@ it("marks the clicked pack pending and blocks the other buy buttons", () => {
   expect(html).toContain("正在打开支付页面");
   expect(html.match(/data-pending="true"/g)).toHaveLength(1);
   expect(html).toContain('data-slot="spinner"');
-  expect(html).toMatch(/<button(?=[^>]*aria-label="购买 6,028 积分")(?=[^>]* disabled="")[^>]*>/);
+  expect(html).toMatch(/<button(?=[^>]*aria-label="购买 4,800 积分")(?=[^>]* disabled="")[^>]*>/);
 });
 
 it("surfaces the payment error inside the recharge dialog content", () => {
@@ -52,7 +52,7 @@ it("shows all five tiers in price order and only enables available Creem tiers",
   ]);
   const buttons = html.match(/<button\b[^>]*>/g) ?? [];
   expect(buttons.filter((button) => !button.includes(" disabled="))).toHaveLength(2);
-  for (const credits of ["115", "6,028"]) {
+  for (const credits of ["102", "4,800"]) {
     expect(buttons.find((button) => button.includes(`购买 ${credits} 积分`))).not.toContain(
       " disabled=",
     );

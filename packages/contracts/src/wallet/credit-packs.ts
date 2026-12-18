@@ -37,13 +37,9 @@ export function creditOfferEnd(value: unknown) {
 
 /** 生成可售价格和到账积分，活动与常规定价用稳定套餐编号区分。 */
 export function pricedCreditPack(pack: (typeof creditPacks)[number], includeOffer: boolean) {
-  const offerBonus = includeOffer ? pack.bonusCredits : 0;
-  // 在原到账总额上多赠 10%，向上取整保证每档至少多赠一成。
-  const bonusCredits = offerBonus + Math.ceil((pack.credits + offerBonus) / 10);
   return {
     key: `${includeOffer ? "offer" : "regular"}:${pack.id}`,
-    credits: pack.credits + bonusCredits,
-    bonusCredits,
+    credits: pack.credits + (includeOffer ? pack.bonusCredits : 0),
     amount: includeOffer ? pack.offerAmountMinor : Math.round((pack.offerAmountMinor * 3) / 2),
   };
 }

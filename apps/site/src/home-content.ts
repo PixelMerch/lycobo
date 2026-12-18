@@ -216,7 +216,7 @@ interface PricingCopy {
   unavailable: string;
   retry: string;
   baseline: string;
-  bonus: (credits: string) => string;
+  bonus: (credits: string, rate: string) => string;
   estimate: (credits: number) => string;
 }
 
@@ -251,7 +251,7 @@ export const pricingCopy: Record<"en" | "zh-CN", PricingCopy> = {
     unavailable: "Couldn’t load current prices.",
     retry: "Retry",
     baseline: "Baseline cost per image",
-    bonus: (credits) => `Includes ${credits} bonus credits`,
+    bonus: (credits, rate) => `${credits} bonus credits · +${rate}`,
     estimate: (credits) =>
       `Image counts assume ${credits} credits per image and include any bonus credits. Taxes and the final total appear at checkout.`,
   },
@@ -284,8 +284,8 @@ export const pricingCopy: Record<"en" | "zh-CN", PricingCopy> = {
     unavailable: "暂时无法加载当前价格。",
     retry: "重试",
     baseline: "单张成本比较基准",
-    bonus: (credits) => `含赠送 ${credits} 积分`,
+    bonus: (credits, rate) => `赠 ${credits} 积分 · +${rate}`,
     estimate: (credits) =>
-      `按每张 ${credits} 积分估算，张数包含赠送积分。税费及最终金额以结账页为准。`,
+      `按每张 ${credits} 积分估算，活动期间包含赠送积分。税费及最终金额以结账页为准。`,
   },
 };
