@@ -9,7 +9,7 @@ export const creditPacks = [
   { id: "bulk", credits: 4800, offerAmountMinor: 9999, bonusCredits: 680 },
 ] as const;
 
-export const defaultCreditOfferEnd = "2026-12-06T16:00:00Z";
+export const defaultCreditOfferEnd = "2027-01-16T16:00:00Z";
 export const checkoutPackSchema = z
   .string()
   .regex(/^(offer|regular):(trial|starter|catalog|production|bulk)$/);
