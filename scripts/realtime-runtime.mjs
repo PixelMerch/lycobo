@@ -5,8 +5,26 @@ import { createRequire } from "node:module";
 const requireWrangler = createRequire(import.meta.resolve("wrangler"));
 const { WebSocket } = requireWrangler("ws");
 
+async function verifyStorageReads(url) {
+  const response = await fetch(`${url}/fixture/realtime-storage`, {
+    signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  console.info("Local workerd realtime SQL rows read and retention boundaries", result);
+  assert.deepEqual(result.empty, { first: null, last: null });
+  assert.deepEqual(result.bounds, { first: 51, last: 1050 });
+  assert.deepEqual(result.oldBounds, result.bounds);
+  assert.equal(result.firstReceipt, 3);
+  assert.equal(result.firstSession, 4);
+  assert.ok(result.scan >= 30000 && result.cleanup <= 2);
+  assert.ok(result.oldRange >= 1000 && result.range <= 2);
+  assert.ok(result.receipts <= 6 && result.sessions <= 9);
+}
+
 /** 在真实 workerd 中验证握手中间件、休眠心跳、租户隔离、去重和断线回放。 */
 export async function verifyRealtimeRuntime(url) {
+  await verifyStorageReads(url);
   const publish = async (input) => {
     const response = await fetch(`${url}/fixture/publish`, {
       method: "POST",

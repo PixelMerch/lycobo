@@ -25,6 +25,8 @@ API 写操作结束、提示词优化 SSE 关闭、上传或生图 Queue 消费�
 
 ## 避免重复读取
 
+每次写入新事件时，`RealtimeHub` 通过 `receipts(created_at)` 索引清理超过 30 天的投递凭证。撤销会话时通过 `revoked_sessions(expires_at)` 索引清理到期记录。握手时按主键正序和倒序各读一个游标，避免遍历整个回放窗口。主站更新后，各实例首次初始化会为已有数据补建索引，后续写入也会维护索引，无需手动迁移。排查读取量时，可按实例对比相近投递量下的 `rowsRead`，同时观察索引带来的额外写入。
+
 钱包、消息事件在 150ms 内按资源合并；私人 WebSocket 完成握手后，提交回执、提示词优化结束和已读回执不再重复刷新相同资源。连接中断时，操作回执仍负责按需校准。任务状态事件不推测扣费或退款，账本事件是钱包更新的唯一推送来源。提交任务不会提前刷新尚未产生结果的素材列表，任务详情只在输出素材发生变化时校准素材缓存。
 
 同一窗口内的任务事件按 ID 去重，通过 `GET /api/v1/image-tasks/status?ids=...` 每批读取最多 50 个任务。结果同步到详情和已加载的历史，减少批量生成时的 HTTP 调用与重复刷新。正常连接的主工作台空闲时不轮询；自由画布仍使用原有的结果读取流程。
@@ -58,7 +60,7 @@ node --env-file=.env --env-file=.env.cloudflare packages/db/scripts/publish-rele
 ## 验证与发布顺序
 
 1. `pnpm check`：代码、类型、单元测试、Vite 构建及两个 Worker dry run。
-2. `pnpm test:cloudflare`：独立本地 workerd、SQLite DO、R2、Images 和 Queue；覆盖同源握手拒绝、自动心跳、组织隔离、去重、游标回放、撤销会话关闭，以及提示词 SSE 所用运行时选项。使用临时持久目录，不使用线上绑定或模型。
+2. `pnpm test:cloudflare` 使用临时目录运行独立的本地 workerd、SQLite DO、R2、Images 和 Queue，覆盖同源握手拒绝、自动心跳、组织隔离、去重、游标回放、撤销会话关闭，以及提示词 SSE 所用运行时选项。独立实例用 3 万条模拟凭证和 1000 条事件验证过期边界及 [SQL 游标的读取行数](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/)，不使用线上绑定或模型。
 3. `ALLOW_LOCAL_INTEGRATION=true ... pnpm test:integration`：独立 PostgreSQL 库验证完整迁移、事务回滚、账本事件、消息隔离、已读幂等与分页。不会修改生产用户或调用付费模型。
 4. 先执行数据库迁移，再部署主站（创建 SQLite DO 命名空间及迁移），之后部署图片消费者的跨 Worker DO 绑定，最后发布摘要。
 5. `NODE_USE_ENV_PROXY=1 pnpm cf:check:config` 同时检查控制台设置与 100% 活动版本，线上只读验证连接和页面；实际生图由用户线上测试。
