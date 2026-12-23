@@ -18,6 +18,15 @@ type Connection = z.infer<typeof attachmentSchema>;
 type StoredEvent = { cursor: number; event_id: string; user_id: string | null; payload: string };
 const revokedSessionRetention = 24 * 60 * 60 * 1000;
 
+/** 用主键分别读取两端游标，避免 SQLite 同时聚合 min 和 max 时遍历整个回放窗口。 */
+export const realtimeQueries = {
+  bounds: `SELECT
+    (SELECT cursor FROM events ORDER BY cursor ASC LIMIT 1) AS first,
+    (SELECT cursor FROM events ORDER BY cursor DESC LIMIT 1) AS last`,
+  expireReceipts: "DELETE FROM receipts WHERE created_at<?",
+  expireSessions: "DELETE FROM revoked_sessions WHERE expires_at<=?",
+};
+
 /** 每个组织独立的可休眠连接与短期消息日志，不在空闲时持有数据库连接。 */
 export class RealtimeHub extends DurableObject<CloudflareEnv> {
   constructor(ctx: DurableObjectState, env: CloudflareEnv) {
@@ -29,6 +38,13 @@ export class RealtimeHub extends DurableObject<CloudflareEnv> {
     );
     this.ctx.storage.sql.exec(
       `CREATE TABLE IF NOT EXISTS revoked_sessions (id TEXT PRIMARY KEY,expires_at INTEGER NOT NULL)`,
+    );
+    // 旧实例首次唤醒时也会补建索引。每次投递只定位过期凭证，避免扫描整月的去重记录。
+    this.ctx.storage.sql.exec(
+      "CREATE INDEX IF NOT EXISTS receipts_created_at ON receipts(created_at)",
+    );
+    this.ctx.storage.sql.exec(
+      "CREATE INDEX IF NOT EXISTS revoked_sessions_expires_at ON revoked_sessions(expires_at)",
     );
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
   }
@@ -73,9 +89,7 @@ export class RealtimeHub extends DurableObject<CloudflareEnv> {
     this.ctx.acceptWebSocket(server, [connection.userId]);
     server.serializeAttachment(connection);
     const range = this.ctx.storage.sql
-      .exec<{ first: number | null; last: number | null }>(
-        "SELECT min(cursor) AS first,max(cursor) AS last FROM events",
-      )
+      .exec<{ first: number | null; last: number | null }>(realtimeQueries.bounds)
       .one();
     const last = String(range.last ?? 0);
     const resync =
@@ -144,10 +158,7 @@ export class RealtimeHub extends DurableObject<CloudflareEnv> {
         )
         .one();
       this.ctx.storage.sql.exec("DELETE FROM events WHERE cursor<=?", saved.cursor - 1000);
-      this.ctx.storage.sql.exec(
-        "DELETE FROM receipts WHERE created_at<?",
-        Date.now() - 30 * 86400000,
-      );
+      this.ctx.storage.sql.exec(realtimeQueries.expireReceipts, Date.now() - 30 * 86400000);
       return saved;
     });
     if (!row) return;
@@ -173,7 +184,7 @@ export class RealtimeHub extends DurableObject<CloudflareEnv> {
   /** 关闭被替换的会话，重复投递和晚到的消息只会影响同一个会话编号。 */
   private closeRevokedSession(userId: string, sessionId: string) {
     const now = Date.now();
-    this.ctx.storage.sql.exec("DELETE FROM revoked_sessions WHERE expires_at<=?", now);
+    this.ctx.storage.sql.exec(realtimeQueries.expireSessions, now);
     this.ctx.storage.sql.exec(
       "INSERT OR IGNORE INTO revoked_sessions (id,expires_at) VALUES (?,?)",
       sessionId,

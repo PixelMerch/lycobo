@@ -1,6 +1,6 @@
 import { realtimeRuntime } from "./realtime-runtime.mjs";
 
-export { RealtimeHub } from "../../apps/api/src/features/realtime/object";
+export { RealtimeHub } from "./realtime-runtime.mjs";
 
 import { hashPassword, verifyPassword } from "../../apps/api/src/features/auth/password";
 import { verifyPasswordTurnstile } from "../../apps/api/src/features/auth/password-turnstile";
